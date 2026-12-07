@@ -46,6 +46,8 @@ oclzip test "C:\elsewhere\My Folder.ocpk"
 
 `oclzip benchgpu <files...>` loads one batch of 8,192 chunks (256 MiB) from the files into memory. It then times the CPU encoder and every GPU kernel version on it, with no disk involved, and checks that all outputs are identical. `BENCH_CHUNKS` and `BENCH_REPS` change the batch size and the number of runs.
 
+`--device` also takes a `+` list of devices that work together on one archive, like `ALL` but with only the devices named: `CPU+Intel` (CPU and integrated GPU), `Intel+NVIDIA` (both GPUs, no CPU encoder) or `CPU+NVIDIA`. Each part is `CPU`, `GPU` (the best GPU) or part of a GPU name. The output is byte-identical to every other device choice. `pack --level deflate:CPU+Intel` works the same way.
+
 `--device ALL`, or **"All — CPU + all GPUs together"** in the window, makes the CPU and every GPU compress the same archive at the same time. It applies to compression only. Restoring an old `.oclr` with `ALL` uses the single best device.
 
 ## Solid archives (`.ocpk`)

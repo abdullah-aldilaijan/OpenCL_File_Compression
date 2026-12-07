@@ -1,0 +1,216 @@
+<meta charset="utf-8">
+<title>oclzip Collections Matrix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: one reading column; wide tables scroll in their own box. Device colors are fixed across every table. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b2127; --muted:#5b6670; --line:#dde2e6;
+  --cpu:#2f6fb3; --gpu:#3d9a5c; --igpu:#178f97; --cpu-igpu:#6a5acd; --cpu-gpu:#c0457a; --igpu-gpu:#8c7a12; --all:#c46a1f; --ocpk:#6b7682;
+  --best:#e8f1fb; --ok:#2e7d4f;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161a; --surface:#1a2026; --fg:#e4e8eb; --muted:#93a0ab; --line:#2c353d;
+  --cpu:#6ea7e6; --gpu:#6cc58b; --igpu:#4fc3cb; --cpu-igpu:#a197ef; --cpu-gpu:#eb7fab; --igpu-gpu:#d2bd4c; --all:#eb9a55; --ocpk:#a3adb6;
+  --best:#1d2c3c; --ok:#6cc58b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161a; --surface:#1a2026; --fg:#e4e8eb; --muted:#93a0ab; --line:#2c353d;
+  --cpu:#6ea7e6; --gpu:#6cc58b; --igpu:#4fc3cb; --cpu-igpu:#a197ef; --cpu-gpu:#eb7fab; --igpu-gpu:#d2bd4c; --all:#eb9a55; --ocpk:#a3adb6;
+  --best:#1d2c3c; --ok:#6cc58b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);margin:0}
+main{max-width:1180px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1{font:600 2rem/1.15 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:600 1.3rem/1.2 var(--display);margin:0 0 6px;text-wrap:balance}
+p{margin:0;max-width:72ch}
+.sub{color:var(--muted);margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font:500 13px var(--mono)}
+.facts span b{color:var(--ok);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--muted)}
+section{display:grid;gap:12px;min-width:0}
+ul.find{margin:0;padding-left:20px;display:grid;gap:6px;max-width:76ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.ctrl button{font:500 13px var(--mono);padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:4px;cursor:pointer}
+.ctrl button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ctrl button:focus-visible{outline:2px solid var(--cpu);outline-offset:2px}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 11.5px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);vertical-align:bottom}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);text-align:right}
+.cell{display:grid;grid-template-columns:3.6em 1fr;gap:6px;align-items:center;min-width:112px}
+.cell span{font-family:var(--mono);text-align:right}
+.cell small{grid-column:1/-1;font:12px var(--mono);color:var(--muted);text-align:right;margin-top:-4px}
+.bar{height:8px;border-radius:2px;background:var(--c);opacity:.85}
+td.best{background:var(--best)}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.split{display:flex;height:12px;border-radius:2px;overflow:hidden;min-width:180px}
+.split i{display:block;height:100%;background:var(--c)}
+.note{font-size:13px;color:var(--muted);max-width:80ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid2>div{min-width:0}
+h3{font:600 13px var(--sans);margin:0 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+@media (prefers-reduced-motion:no-preference){.bar{transition:width .25s ease}}
+.muted{color:var(--muted)}
+</style>
+
+<main>
+<header>
+  <h1>oclzip test matrix: real folders on every device set</h1>
+  <p class="sub"><!--MACHINE--></p>
+  <div class="legend" id="legend"></div>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section>
+  <h2>What the runs show</h2>
+  <ul class="find">
+<!--FINDINGS-->
+  </ul>
+</section>
+
+<section>
+  <h2>ZIP speed by source</h2>
+  <p class="note">MB/s, total wall time including OpenCL start-up (<!--REPS-->). The fastest device set for each source is highlighted.</p>
+  <div class="ctrl" role="group" aria-label="ZIP chunk size">Chunk size:<span id="chunkBtns" style="display:contents"></span></div>
+  <div class="scroll"><table id="speed"></table></div>
+</section>
+
+<section>
+  <h2>Who did the work</h2>
+  <p class="note">Share of chunks each device compressed when devices work together on one ZIP. Every device takes the next batch as soon as it is free, so a faster device does more.</p>
+  <div class="ctrl" role="group" aria-label="ZIP chunk size for work split">Chunk size:<span id="splitBtns" style="display:contents"></span></div>
+  <div class="scroll"><table id="split"></table></div>
+</section>
+
+<section>
+  <h2>Against Windows' own ZIP</h2>
+  <p class="note">Windows ZIP is Explorer's "Send to &gt; Compressed (zipped) folder" (zipfldr.dll), scripted, timed inside PowerShell. oclzip is its fastest device set and chunk size for that collection.</p>
+  <div class="scroll"><table id="win"></table></div>
+</section>
+
+<section>
+  <h2>Space saved by chunk size</h2>
+  <p class="note">Every device set writes the same ZIP at a given chunk size, so space saved depends only on the chunk size.</p>
+  <div class="scroll"><table id="saved"></table></div>
+</section>
+
+<section>
+  <h2>Every option, one source at a time</h2>
+  <p class="note">MB/s with the wall time under each bar. The fastest option for the source is highlighted.</p>
+  <div class="ctrl" role="group" aria-label="Source"><span id="srcBtns" style="display:contents"></span></div>
+  <div class="scroll"><table id="detail"></table></div>
+</section>
+
+<p class="note"><!--HOWTESTED--></p>
+</main>
+
+<script>
+const D = /*DATA*/null;
+const DEV = {
+  CPU:["CPU","var(--cpu)"], GPU:["GPU","var(--gpu)"], iGPU:["iGPU","var(--igpu)"],
+  CPU_iGPU:["CPU + iGPU","var(--cpu-igpu)"], CPU_GPU:["CPU + GPU","var(--cpu-gpu)"],
+  iGPU_GPU:["iGPU + GPU","var(--igpu-gpu)"], ALL:["ALL","var(--all)"]};
+const OCPK = "var(--ocpk)";
+const ORDER = Object.keys(DEV);
+const present = p => ORDER.filter(d => D.sources.some(s => Object.keys(s.m).some(k => k.startsWith(p + d + "-"))));
+const ZDEVS = present("zip-");
+const CHUNKS = ["1k","2k","4k","8k","16k","32k","64k","128k","256k","512k","1024k"];
+const gib = b => b >= 2**30 ? (b/2**30).toFixed(b>=10*2**30?1:2)+" GiB" : Math.round(b/2**20)+" MiB";
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const kib = k => k === "1024k" ? "1 MiB" : k.replace("k"," KiB");
+const secs = t => t >= 100 ? t.toFixed(0)+" s" : t >= 10 ? t.toFixed(1)+" s" : t.toFixed(2)+" s";
+function bar(v, max, c, t){ return v == null ? '<span class="note">not run</span>' :
+  `<div class="cell" style="--c:${c}"><span>${Math.round(v).toLocaleString()}</span><div class="bar" style="width:${Math.max(2,100*v/max)}%"></div>${t!=null?`<small>${secs(t)}</small>`:""}</div>`; }
+const M = (s, k, i) => s.m[k] ? s.m[k][i] : null;
+const pct = v => v == null ? "not run" : v.toFixed(2) + "%";
+const head = (d, extra="") => `<th><span class="key" style="--c:${DEV[d][1]}"></span>${esc(DEV[d][0])}${extra}</th>`;
+
+document.getElementById("legend").innerHTML = ZDEVS.map(d => `<span><span class="key" style="--c:${DEV[d][1]}"></span>${esc(DEV[d][0])}${D.devnames && D.devnames[d] ? ": " + esc(D.devnames[d]) : ""}</span>`).join("");
+document.getElementById("facts").innerHTML =
+  `<span>${D.runs.toLocaleString()} oclzip runs, <b>${D.failed} failed</b></span><span>${D.verified.toLocaleString()} archives fully verified</span>` +
+  `<span>${D.groups} identity groups across device sets, <b>${D.mism} differ</b></span>` + (D.winruns ? `<span>${D.winruns} Windows ZIP runs</span>` : "");
+
+let chunk = "32k", schunk = "32k", srcKey = D.sources[0].key;
+function buttons(id, items, cur, set){
+  const el = document.getElementById(id);
+  el.innerHTML = items.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (b) set(b.dataset.k); };
+}
+const has = (pre, list) => list.filter(x => D.sources.some(s => Object.keys(s.m).some(k => k.startsWith(pre) && k.endsWith("-" + x))));
+function speedTable(id, cols){  // cols: [headerHtml, mode, color]
+  const vals = D.sources.map(s => cols.map(c => M(s, c[1], 1)));
+  const max = Math.max(...vals.flat().filter(v => v != null));
+  let h = `<thead><tr><th>Source</th><th>Size</th>${cols.map(c=>c[0]).join("")}</tr></thead><tbody>`;
+  D.sources.forEach((s, r) => {
+    const best = Math.max(...vals[r].filter(v => v != null));
+    h += `<tr><td>${esc(s.label)}</td><td class="num">${gib(s.bytes)}</td>` +
+      vals[r].map((v,i) => `<td class="${v===best?'best':''}">${bar(v,max,cols[i][2])}</td>`).join("") + `</tr>`;
+  });
+  document.getElementById(id).innerHTML = h + "</tbody>";
+}
+function renderSpeed(){
+  buttons("chunkBtns", has("zip-", CHUNKS).map(k=>[k,kib(k)]), chunk, k=>{chunk=k;renderSpeed();});
+  speedTable("speed", ZDEVS.map(d => [head(d, " MB/s"), `zip-${d}-${chunk}`, DEV[d][1]]));
+}
+function renderSplit(){
+  buttons("splitBtns", has("zip-", CHUNKS).map(k=>[k,kib(k)]), schunk, k=>{schunk=k;renderSplit();});
+  const multi = ZDEVS.filter(d => d.includes("_") || d === "ALL");
+  const part = n => /NVIDIA|GeForce|Radeon RX|Arc A/i.test(n) ? "GPU" : /^CPU/.test(n) ? "CPU" : "iGPU";
+  let h = `<thead><tr><th>Source</th>${multi.map(d => head(d)).join("")}</tr></thead><tbody>`;
+  for (const s of D.sources){
+    h += `<tr><td>${esc(s.label)}</td>` + multi.map(d => {
+      const sp = s.split && s.split[`zip-${d}-${schunk}`];
+      if (!sp) return `<td class="note">not run</td>`;
+      const segs = Object.entries(sp).map(([n,p]) => [part(n), p, n]);
+      const title = segs.map(([k,p,n]) => `${n}: ${p.toFixed(1)}%`).join("\n");
+      return `<td title="${esc(title)}"><div class="split">${segs.map(([k,p]) => `<i style="--c:${DEV[k][1]};width:${p}%"></i>`).join("")}</div>` +
+        `<small class="note">${segs.map(([k,p]) => `${DEV[k][0]} ${Math.round(p)}%`).join(" · ")}</small></td>`;
+    }).join("") + "</tr>";
+  }
+  document.getElementById("split").innerHTML = h + "</tbody>";
+}
+function renderWin(){
+  const rows = D.sources.filter(s => D.win[s.key]);
+  if (!rows.length){ document.getElementById("win").closest("section").hidden = true; return; }
+  let h = `<thead><tr><th>Collection</th><th>Size</th><th style="text-align:right">Windows time</th><th style="text-align:right">Windows MB/s</th><th style="text-align:right">Windows saved</th>` +
+    `<th>oclzip fastest</th><th style="text-align:right">oclzip time</th><th style="text-align:right">oclzip MB/s</th><th style="text-align:right">oclzip saved</th><th style="text-align:right">oclzip is</th></tr></thead><tbody>`;
+  for (const s of rows){
+    const w = D.win[s.key];
+    const fast = w.ocl ? `<span class="key" style="--c:${DEV[w.ocl.dev][1]}"></span>${esc(DEV[w.ocl.dev][0])}, ${kib(w.ocl.chunk)}` : "";
+    h += `<tr><td>${esc(s.label)}</td><td class="num">${gib(s.bytes)}</td>` +
+      (w.ok ? `<td class="num">${secs(w.t)}</td><td class="num">${Math.round(w.mbs).toLocaleString()}</td><td class="num">${pct(w.saved)}</td>`
+            : `<td colspan="3" class="muted">failed: ${esc(w.err||"")}</td>`) +
+      `<td>${fast}</td><td class="num">${w.ocl?secs(w.ocl.t):""}</td><td class="num">${w.ocl?Math.round(w.ocl.mbs).toLocaleString():""}</td><td class="num">${w.ocl?pct(w.ocl.saved):""}</td>` +
+      `<td class="num"><b>${w.ok&&w.ocl?(w.t/w.ocl.t).toFixed(1)+"× faster":""}</b></td></tr>`;
+  }
+  document.getElementById("win").innerHTML = h + "</tbody>";
+}
+function renderSaved(){
+  const cs = has("zip-", CHUNKS);
+  let h = `<thead><tr><th>Source</th>${cs.map(k=>`<th style="text-align:right">ZIP ${kib(k)}</th>`).join("")}<th style="text-align:right">Windows ZIP</th></tr></thead><tbody>`;
+  const any = (s, pre, suf) => { for (const d of ORDER){ const v = M(s, `${pre}${d}-${suf}`, 2); if (v != null) return v; } return null; };
+  for (const s of D.sources){
+    h += `<tr><td>${esc(s.label)}</td>` + cs.map(k => `<td class="num">${pct(any(s,"zip-",k))}</td>`).join("") +
+      `<td class="num">${pct(M(s,"win-explorer-zip",2))}</td></tr>`;
+  }
+  document.getElementById("saved").innerHTML = h + "</tbody>";
+}
+function renderDetail(){
+  buttons("srcBtns", D.sources.map(s=>[s.key,s.label]), srcKey, k=>{srcKey=k;renderDetail();});
+  const s = D.sources.find(x => x.key === srcKey);
+  const max = Math.max(...Object.values(s.m).map(v=>v[1]));
+  const fastest = Math.min(...Object.values(s.m).map(v=>v[0]));
+  const cell = (k, c) => { const v = s.m[k]; return v ? `<td class="${v[0]===fastest?'best':''}">${bar(v[1],max,c,v[0])}</td>` : `<td>${bar(null)}</td>`; };
+  let h = `<thead><tr><th>Option</th>${ZDEVS.map(d=>head(d)).join("")}<th style="text-align:right">Saved</th></tr></thead><tbody>`;
+  for (const k of has("zip-", CHUNKS)){
+    const sv = ZDEVS.map(d => M(s,`zip-${d}-${k}`,2)).find(v => v != null);
+    h += `<tr><td>ZIP ${kib(k)}</td>` + ZDEVS.map(d => cell(`zip-${d}-${k}`, DEV[d][1])).join("") + `<td class="num">${pct(sv)}</td></tr>`;
+  }
+  if (s.m["win-explorer-zip"]) h += `<tr><td>Windows ZIP</td><td class="${s.m["win-explorer-zip"][0]===fastest?'best':''}">${bar(s.m["win-explorer-zip"][1],max,"var(--ocpk)",s.m["win-explorer-zip"][0])}</td><td colspan="${ZDEVS.length-1}" class="muted" style="text-align:center">Explorer's own ZIP (one run, no device choice)</td><td class="num">${pct(s.m["win-explorer-zip"][2])}</td></tr>`;
+  document.getElementById("detail").innerHTML = h + "</tbody>";
+}
+renderSpeed(); renderSplit(); renderWin(); renderSaved(); renderDetail();
+</script>

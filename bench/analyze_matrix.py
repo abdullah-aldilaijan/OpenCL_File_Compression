@@ -19,6 +19,12 @@ MODES = []
 for r in rows:
     if r["mode"] not in MODES:
         MODES.append(r["mode"])
+# Device sets and .ocpk levels in the order they first appear (CPU, GPU, iGPU, CPU_iGPU, ...).
+ORDER = ["CPU", "GPU", "iGPU", "CPU_iGPU", "CPU_GPU", "iGPU_GPU", "ALL"]
+DEVS = sorted({m.split("-")[1] for m in MODES if m.startswith("zip-")},
+              key=lambda d: ORDER.index(d) if d in ORDER else 99)
+PACKS = sorted({m.split("-")[1] for m in MODES if m.startswith("ocpk-")},
+               key=lambda d: -1 if d == "fast" else ORDER.index(d) if d in ORDER else 99)
 
 
 def med(key, src, mode):
@@ -72,17 +78,17 @@ for src in SOURCES:
     best = min(s["modes"].items(), key=lambda kv: kv[1]["wall"]) if s["modes"] else None
     print(f"\n== {src}: {s.get('src_files')} files, {s.get('src_bytes', 0)/2**30:.2f} GiB"
           + (f"  fastest: {best[0]} {best[1]['wall']}s" if best else ""))
-    print(f"{'chunk':>6} | " + " | ".join(f"{d:>18}" for d in ["CPU", "GPU", "ALL"]) + " | saved")
+    print(f"{'chunk':>6} | " + " | ".join(f"{d:>18}" for d in DEVS) + " | saved")
     for kb in ["1k", "2k", "4k", "8k", "16k", "32k", "64k", "128k", "256k", "512k", "1024k"]:
         cells = []
         saved = ""
-        for d in ["CPU", "GPU", "ALL"]:
+        for d in DEVS:
             m = s["modes"].get(f"zip-{d}-{kb}")
             cells.append(f"{m['wall']:7.2f}s {m['mb_s']:7.0f}MB/s" if m else " " * 18)
             if m:
                 saved = f"{m['saved_pct']:.2f}%"
         print(f"{kb:>6} | " + " | ".join(cells) + f" | {saved}")
-    for lvl in ["fast", "gpu", "all", "cpu"]:
+    for lvl in PACKS:
         for mb in ["1m", "2m", "4m", "8m", "16m", "32m", "64m"]:
             m = s["modes"].get(f"ocpk-{lvl}-{mb}")
             if m:

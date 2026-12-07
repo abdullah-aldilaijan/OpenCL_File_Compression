@@ -22,11 +22,21 @@ RESULTS = os.path.join(OUT, "matrix.jsonl")
 SETS = ["s010M", "s050M", "s100M", "s500M", "s001G", "s010G"]
 # MATRIX_CHUNKS=2,512 runs only those chunk sizes (finished runs are skipped either way).
 CHUNKS = [int(x) for x in os.environ.get("MATRIX_CHUNKS", "4,8,16,32,64,128,256").split(",")]
-# MATRIX_GPU: part of the GPU name as `oclzip devices` shows it (NVIDIA, AMD, Intel, ...).
-DEVICES = [("CPU", "CPU"), ("GPU", os.environ.get("MATRIX_GPU", "NVIDIA")), ("ALL", "ALL")]
+# MATRIX_GPU / MATRIX_IGPU: part of the discrete / integrated GPU's name as `oclzip devices` shows
+# it (NVIDIA, AMD, Intel, ...). With MATRIX_IGPU empty, only CPU, GPU and ALL run (the original set).
+GPU = os.environ.get("MATRIX_GPU", "NVIDIA")
+IGPU = os.environ.get("MATRIX_IGPU", "")
+if IGPU:
+    # Every combination of the three devices; "+" lists run them together on one archive.
+    DEVICES = [("CPU", "CPU"), ("GPU", GPU), ("iGPU", IGPU), ("CPU_iGPU", f"CPU+{IGPU}"),
+               ("CPU_GPU", f"CPU+{GPU}"), ("iGPU_GPU", f"{IGPU}+{GPU}"), ("ALL", "ALL")]
+else:
+    DEVICES = [("CPU", "CPU"), ("GPU", GPU), ("ALL", "ALL")]
 BLOCKS = [int(x) for x in os.environ.get("MATRIX_BLOCKS", "1,4,16").split(",")]
-# .ocpk levels: Windows XPRESS on the CPU, and the ZIP encoder's DEFLATE on GPU, GPU + CPU and CPU.
-PACK_LEVELS = [("fast", "fast"), ("gpu", "gpu"), ("all", "all"), ("cpu", "deflate")]
+# .ocpk levels: Windows XPRESS on the CPU, and the ZIP encoder's DEFLATE on every device set above.
+PACK_LEVELS = [("fast", "fast")] + [(label, "deflate:" + dev) for label, dev in DEVICES]
+# An integrated GPU takes 1,024 chunks (32 MiB) per batch; bigger .ocpk blocks need bigger batches.
+IGPU_BATCH = 1024
 
 
 def sources(root):
@@ -49,7 +59,11 @@ def modes():
             out.append((f"zip-{label}-{kb}k", "zip", dev, {"OCLZIP_CHUNK_KB": str(kb)}))
     for label, level in PACK_LEVELS:
         for mb in BLOCKS:
-            out.append((f"ocpk-{label}-{mb}m", "pack", level, {"OCLZIP_PACK_BLOCK_MB": str(mb)}))
+            env = {"OCLZIP_PACK_BLOCK_MB": str(mb)}
+            if "iGPU" in label or label == "ALL" and IGPU:
+                if mb * 32 > IGPU_BATCH:  # 32 KiB chunks per block
+                    env["OCLZIP_BATCH_CHUNKS"] = str(mb * 32)
+            out.append((f"ocpk-{label}-{mb}m", "pack", level, env))
     return out
 
 

@@ -35,6 +35,8 @@ All scripts are Python 3 (standard library only) and run on Windows. Run them wi
 |---|---|---|
 | `OCLZIP_BENCH_OUT` | folder for results (`*.jsonl`) and temporary archives; needs free space ≥ the largest source | `bench_out` next to `bench/` |
 | `MATRIX_GPU` | part of the GPU's name as `oclzip devices` prints it (`NVIDIA`, `AMD`, `Intel`, ...) | `NVIDIA` |
+| `MATRIX_IGPU` | part of the integrated GPU's name (`Intel`, `AMD Radeon(TM) Graphics`...). When set, every ZIP chunk size and every .ocpk DEFLATE block runs on all 7 device sets: CPU, GPU, iGPU, CPU+iGPU, CPU+GPU, iGPU+GPU and ALL. `units.py` adds iGPU batch sizes | none (CPU, GPU and ALL only) |
+| `UNITS_THREADS` | CPU thread counts for `units.py` | `1,2,4,8,12,16` |
 | `MATRIX_CHUNKS` | ZIP chunk sizes in KiB to run | `4,8,16,32,64,128,256` — set it to the full list below |
 | `MATRIX_BLOCKS` | .ocpk block sizes in MiB to run | `1,4,16` — set it to the full list below |
 | `MATRIX_EXTRA` | extra sources outside the sizes folder: `name=path;name=path` | none |
@@ -93,7 +95,7 @@ python -I bench/units.py  build\oclzip.exe <OUT>\sizes 2
 
 ```
 python -I bench/analyze_matrix.py --json <scratch>/matrix_summary.json
-python -I bench/build_report.py <scratch>/matrix_summary.json bench/findings.html
+python -I bench/build_report.py <scratch>/matrix_summary.json bench/findings.html [page-text.json [out.html]]
 ```
 
 (set `PYTHONIOENCODING=utf-8` if the console cannot print × or –)

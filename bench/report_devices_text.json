@@ -1,0 +1,14 @@
+{
+ "machine": "i9-13900H laptop (14 cores, 20 threads), RTX 5060 Laptop GPU, Intel Iris Xe (integrated), one 1 TB Kingston NVMe drive. Test files built from 4 MiB slices of C:\\Program Files (163,135 files, 43.3 GB: programs, libraries, installers and some media), so every file mixes the same kinds of data. 43.3 GiB of test data in total.",
+ "reps": "median of 3 runs per cell on the 13 standard sources; 4 × 10 GiB and the 100 GiB mix ran once",
+ "devnames": {
+  "CPU": "i9-13900H",
+  "GPU": "RTX 5060 Laptop",
+  "iGPU": "Iris Xe",
+  "CPU_iGPU": "CPU + Iris Xe",
+  "CPU_GPU": "CPU + RTX 5060",
+  "iGPU_GPU": "Iris Xe + RTX 5060",
+  "ALL": "CPU + Iris Xe + RTX 5060"
+ },
+ "how_tested": "How it was tested: 15 sources (one file and the whole folder for each size set, plus all sets together) × 133 options: ZIP on 7 device sets (CPU, GPU, iGPU, CPU + iGPU, CPU + GPU, iGPU + GPU and ALL) at 1/2/4/8/16/32/64/128/256/512 KiB and 1 MiB chunks, .ocpk XPRESS, and .ocpk DEFLATE on the same 7 device sets, at 1/2/4/8/16/32/64 MiB blocks. Each option ran three times on the 13 standard sources (once on the two largest), one compression at a time. Every archive's CRC was compared across the 7 device sets; on sources up to 16 GiB each CPU ZIP was fully decompressed and each .ocpk passed <code>oclzip test</code>. Device sets with + use the new <code>--device A+B</code> option; the iGPU's .ocpk runs at 64 MiB blocks use 2,048-chunk batches so a whole block fits. Two larger sources were added: 4 × 10 GiB and a 100 GiB mix (1,591 files from 1 MiB to 10 GiB); on them archives are CRC-compared but not decompressed. Every 1 MiB-chunk iGPU/ALL ZIP was re-run with the fixed build. Runs 2 and 3 used the fixed build throughout. 5,453 runs in total, none failed."
+}

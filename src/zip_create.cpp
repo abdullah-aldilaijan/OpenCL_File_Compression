@@ -282,7 +282,13 @@ public:
         runtime_.set_arg(compact_, 2, *offsets_);
         runtime_.set_arg(compact_, 3, *packed_);
         runtime_.set_arg(compact_, 4, BLOCK * 2);
+        done_ = std::make_unique<ocl::Buffer>(runtime_, ocl::CL_MEM_READ_WRITE, sizeof(uint32_t) * capacity);
+        runtime_.set_arg(compact_, 6, *done_);
         packed_offsets_.resize(capacity);
+        done_flags_.resize(capacity);
+        // The Intel driver can also drop a long packing launch (about 1 GiB at 1 MiB chunks), so
+        // integrated GPUs pack at most 64 MiB of chunk slots per launch.
+        compact_slice_ = device.unified ? std::max(1u, uint32_t((64u << 20) / BLOCK)) : capacity;
     }
 
     void encode(Batch& b) override {
@@ -336,7 +342,33 @@ public:
             total += b.sizes[i];
         }
         runtime_.write(*offsets_, packed_offsets_.data(), sizeof(uint32_t) * n);
-        runtime_.run(compact_, size_t(n) * kCompactGroup, 0, kCompactGroup);  // one work-group per chunk
+        // Each work-group marks its chunk as done; a dropped launch leaves zeros, which are checked
+        // here so a packed buffer the driver never filled is never written to the archive.
+        for (uint32_t slice = std::min(compact_slice_, n), attempt = 0;; attempt++) {
+            std::fill(done_flags_.begin(), done_flags_.begin() + n, 0u);
+            runtime_.write(*done_, done_flags_.data(), sizeof(uint32_t) * n);
+            for (uint32_t first = 0; first < n; first += slice) {  // one work-group per chunk
+                uint32_t count = std::min(slice, n - first);
+                runtime_.set_arg(compact_, 5, first);
+                runtime_.run(compact_, size_t(count) * kCompactGroup, 0, kCompactGroup);
+            }
+            runtime_.read(*done_, done_flags_.data(), sizeof(uint32_t) * n);
+            uint32_t missing = uint32_t(std::count(done_flags_.begin(), done_flags_.begin() + n, 0u));
+            if (!missing) break;
+            if (attempt == 0 && slice > 1) {
+                slice = std::max(1u, slice / 8);
+                compact_slice_ = slice;  // keep the smaller packing launches for the rest of the run
+                say("Warning: the GPU driver dropped packing of " + commas(missing) + " chunks; retrying with " +
+                    commas(slice) + "-chunk launches.");
+                continue;
+            }
+            // Packing keeps failing: download the unpacked chunk slots instead (same output bytes).
+            say("Warning: the GPU did not pack " + commas(missing) + " chunks; downloading them unpacked.");
+            runtime_.read(*dst_, b.output.data(), size_t(BLOCK) * 2 * n);
+            b.slot_offsets();
+            dispatches++;
+            return;
+        }
         runtime_.read(*packed_, b.output.data(), total);
         dispatches++;
     }
@@ -371,6 +403,9 @@ private:
     uint32_t table_entry_ = 2;  // hash table entry size in bytes
     uint32_t group_ = 32;       // work-group size for the v2/v3 kernels
     static constexpr size_t kCompactGroup = 128;
+    std::unique_ptr<ocl::Buffer> done_;
+    std::vector<uint32_t> done_flags_;
+    uint32_t compact_slice_ = 0;
     std::unique_ptr<ocl::Buffer> src_, dst_, lengths_, sizes_, tables_, offsets_, packed_;
     ocl::cl_kernel kernel_ = nullptr, compact_ = nullptr;
     std::vector<uint32_t> packed_offsets_;
@@ -648,36 +683,74 @@ uint64_t compare_encoders(const std::vector<std::vector<uint8_t>>& samples) {
     return bad;
 }
 
-// "ALL": the CPU plus every usable GPU work on the same archive at once.
-std::vector<std::unique_ptr<Encoder>> make_all_encoders() {
-    std::vector<std::unique_ptr<Encoder>> engines;
-    for (auto& d : ocl::devices(ocl::CL_DEVICE_TYPE_GPU)) {
+// The best usable GPU whose name contains want (any GPU when want is empty): discrete first,
+// then the one with the most memory. Returns nullptr when none matches.
+const ocl::Device* find_gpu(const std::vector<ocl::Device>& all, const std::string& want) {
+    std::string w = utf8(fold_case(wide(want)));
+    const ocl::Device* best = nullptr;
+    for (auto& d : all) {
         if (!d.available || !d.compiler) continue;
-        try {
-            engines.push_back(std::make_unique<GpuEncoder>(d));
-        } catch (const std::exception& e) {
-            say("Warning: skipping " + d.name + ": " + e.what());
+        if (utf8(fold_case(wide(d.name))).find(w) == std::string::npos) continue;
+        if (!best || (best->unified && !d.unified) || (best->unified == d.unified && d.global_mem > best->global_mem))
+            best = &d;
+    }
+    return best;
+}
+
+// More than one device on the same archive: "ALL" (the CPU plus every usable GPU) or a
+// '+'-separated list such as "CPU+Intel", "Intel+NVIDIA" or "CPU+NVIDIA".
+bool is_multi_device(const std::string& device) {
+    return _stricmp(device.c_str(), "ALL") == 0 || device.find('+') != std::string::npos;
+}
+
+std::vector<std::unique_ptr<Encoder>> make_multi_encoders(const std::string& device) {
+    auto all = ocl::devices(ocl::CL_DEVICE_TYPE_GPU);
+    std::vector<const ocl::Device*> gpus;
+    bool with_cpu = false;
+    if (_stricmp(device.c_str(), "ALL") == 0) {
+        with_cpu = true;
+        for (auto& d : all)
+            if (d.available && d.compiler) gpus.push_back(&d);
+    } else {
+        for (size_t start = 0; start <= device.size();) {
+            size_t end = device.find('+', start);
+            if (end == std::string::npos) end = device.size();
+            std::string part = device.substr(start, end - start);
+            start = end + 1;
+            if (part.empty()) throw Failure("Empty device name in --device " + device);
+            if (_stricmp(part.c_str(), "CPU") == 0) {
+                with_cpu = true;
+                continue;
+            }
+            const ocl::Device* d = find_gpu(all, _stricmp(part.c_str(), "GPU") == 0 ? std::string() : part);
+            if (!d) throw Failure("No usable OpenCL GPU matches \"" + part + "\" in --device " + device);
+            if (std::find(gpus.begin(), gpus.end(), d) != gpus.end())
+                throw Failure("\"" + part + "\" names the same GPU twice in --device " + device);
+            gpus.push_back(d);
         }
     }
-    // Leave threads free for reading, writing and feeding each GPU.
-    unsigned hw = std::max(1u, std::thread::hardware_concurrency());
-    unsigned reserved = 2 + unsigned(engines.size());
-    engines.push_back(std::make_unique<CpuEncoder>(hw > reserved + 1 ? hw - reserved : 1));
+    std::vector<std::unique_ptr<Encoder>> engines;
+    for (auto* d : gpus) {
+        try {
+            engines.push_back(std::make_unique<GpuEncoder>(*d));
+        } catch (const std::exception& e) {
+            say("Warning: skipping " + d->name + ": " + e.what());
+        }
+    }
+    if (with_cpu) {
+        // Leave threads free for reading, writing and feeding each GPU.
+        unsigned hw = std::max(1u, std::thread::hardware_concurrency());
+        unsigned reserved = 2 + unsigned(engines.size());
+        engines.push_back(std::make_unique<CpuEncoder>(hw > reserved + 1 ? hw - reserved : 1));
+    }
+    if (engines.empty()) throw Failure("No usable device in --device " + device);
     return engines;
 }
 
 std::unique_ptr<Encoder> make_encoder(const std::string& device) {
     if (device == "CPU") return std::make_unique<CpuEncoder>();
-    std::string want = utf8(fold_case(wide(device)));
-    const ocl::Device* best = nullptr;
     auto all = ocl::devices(ocl::CL_DEVICE_TYPE_GPU);
-    for (auto& d : all) {
-        if (!d.available || !d.compiler) continue;
-        if (utf8(fold_case(wide(d.name))).find(want) == std::string::npos) continue;
-        // Prefer discrete GPUs, then the one with the most memory.
-        if (!best || (best->unified && !d.unified) || (best->unified == d.unified && d.global_mem > best->global_mem))
-            best = &d;
-    }
+    const ocl::Device* best = find_gpu(all, device);
     if (!best) throw Failure("Selected OpenCL GPU is not available");
     return std::make_unique<GpuEncoder>(*best);
 }
@@ -717,7 +790,7 @@ uint32_t deflate_chunk_size() { return BLOCK; }
 
 std::vector<std::unique_ptr<ChunkCompressor>> make_chunk_compressors(const std::string& device, uint32_t min_chunks) {
     std::vector<std::unique_ptr<Encoder>> engines;
-    if (device == "ALL") engines = make_all_encoders();
+    if (is_multi_device(device)) engines = make_multi_encoders(device);
     else engines.push_back(make_encoder(device == "GPU" ? std::string() : device));
     std::vector<std::unique_ptr<ChunkCompressor>> out;
     for (auto& e : engines) {
@@ -1033,9 +1106,9 @@ void create_zip(const std::wstring& source_in, const std::wstring& target_in, co
     if (exists(target)) throw Failure("Choose a new archive name");
     if (source_is_dir && is_within(target, source)) throw Failure("Save the archive outside the source folder");
 
-    bool all = device == "ALL", cpu = device == "CPU";
+    bool all = is_multi_device(device), cpu = device == "CPU";
     std::vector<std::unique_ptr<Encoder>> engines;
-    if (all) engines = make_all_encoders();
+    if (all) engines = make_multi_encoders(device);
     else engines.push_back(make_encoder(device));
     uint32_t capacity = engines[0]->capacity;
     if (all) {

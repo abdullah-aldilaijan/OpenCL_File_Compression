@@ -362,10 +362,12 @@ __kernel void deflate_blocks(__global const uchar *src,__global uchar *dst,
 // One work-group per chunk; its work-items copy the chunk's bytes together (coalesced).
 inline const char* kCompactKernel = R"CLC(
 __kernel void compact(__global const uchar *slots,__global const uint *sizes,
- __global const uint *offsets,__global uchar *packed,uint slot){
- uint c=get_group_id(0),n=sizes[c];
+ __global const uint *offsets,__global uchar *packed,uint slot,uint first,__global uint *done){
+ uint c=first+get_group_id(0),n=sizes[c];
  __global const uchar *from=slots+(size_t)c*slot;
  __global uchar *to=packed+offsets[c];
  for(uint j=get_local_id(0);j<n;j+=get_local_size(0))to[j]=from[j];
+ barrier(CLK_GLOBAL_MEM_FENCE);
+ if(get_local_id(0)==0)done[c]=1u;
 }
 )CLC";

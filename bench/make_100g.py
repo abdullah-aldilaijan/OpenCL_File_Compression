@@ -21,7 +21,16 @@ for d, dirs, names in os.walk(src):
     dirs.sort()
     for n in sorted(names):
         p = os.path.join(d, n)
-        files.append((p, os.path.getsize(p)))
+        try:  # skip files that are locked, access-denied or links (same rule as make_sizes.py)
+            if os.path.islink(p):
+                continue
+            with open(p, "rb") as h:
+                h.read(1)
+            size = os.path.getsize(p)
+        except OSError:
+            continue
+        if size:
+            files.append((p, size))
 starts, at = [], 0
 for _, s in files:
     starts.append(at)

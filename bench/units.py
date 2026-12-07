@@ -12,13 +12,19 @@ RESULTS = os.path.join(OUT, "units.jsonl")
 
 def configs():
     out = []
-    for t in [1, 2, 4, 8, 12, 16]:
+    # UNITS_THREADS: CPU thread counts to try (default fits an 8-core / 16-thread CPU).
+    threads = [int(x) for x in os.environ.get("UNITS_THREADS", "1,2,4,8,12,16").split(",")]
+    for t in threads:
         out.append((f"zip-CPU-threads{t}", "zip", "CPU", {"OCLZIP_CPU_THREADS": str(t)}))
     for c in [512, 1024, 2048, 4096, 8192, 16384]:
         out.append((f"zip-GPU-batch{c}", "zip", os.environ.get("MATRIX_GPU", "NVIDIA"), {"OCLZIP_BATCH_CHUNKS": str(c), "OCLZIP_LAUNCH_CHUNKS": str(c)}))
-    for t in [1, 4, 8, 13]:
+    igpu = os.environ.get("MATRIX_IGPU", "")
+    if igpu:
+        for c in [256, 512, 1024, 2048, 4096]:
+            out.append((f"zip-iGPU-batch{c}", "zip", igpu, {"OCLZIP_BATCH_CHUNKS": str(c), "OCLZIP_LAUNCH_CHUNKS": str(min(c, 512))}))
+    for t in [1, 4, 8] + [t for t in threads if t > 8][-1:]:
         out.append((f"zip-ALL-cputhreads{t}", "zip", "ALL", {"OCLZIP_CPU_THREADS": str(t)}))
-    for t in [1, 2, 4, 8, 16]:
+    for t in [t for t in threads if t != 12]:
         out.append((f"ocpk-fast-threads{t}", "pack", "fast", {"OCLZIP_PACK_THREADS": str(t)}))
     return out
 
