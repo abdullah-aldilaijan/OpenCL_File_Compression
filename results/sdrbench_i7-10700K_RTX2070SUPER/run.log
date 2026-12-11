@@ -1,0 +1,512 @@
+device sets: CPU=CPU, GPU=NVIDIA GeForce RTX 2070 SUPER, CPU_GPU=CPU+NVIDIA GeForce RTX 2070 SUPER; 510 runs, 0 already done
+[1/510] basilisk-turbulence      zip-CPU-1k               342.73s    134.7 MB/s  -0.39% writing the ZIP to disk      True
+[2/510] basilisk-turbulence      zip-GPU-1k               158.67s    291.0 MB/s  -0.39% writing the ZIP to disk      True
+[3/510] basilisk-turbulence      zip-CPU_GPU-1k           110.53s    417.8 MB/s  -0.39% writing the ZIP to disk      True
+[4/510] basilisk-turbulence      zip-CPU-2k                59.69s    773.7 MB/s  -0.15% writing the ZIP to disk      True
+[5/510] basilisk-turbulence      zip-GPU-2k               160.58s    287.6 MB/s  -0.15% writing the ZIP to disk      True
+[6/510] basilisk-turbulence      zip-CPU_GPU-2k           121.82s    379.1 MB/s  -0.15% writing the ZIP to disk      True
+[7/510] basilisk-turbulence      zip-CPU-4k               112.13s    411.9 MB/s  -0.03% writing the ZIP to disk      True
+[8/510] basilisk-turbulence      zip-GPU-4k               114.66s    402.8 MB/s  -0.03% compression (the devices are True
+[9/510] basilisk-turbulence      zip-CPU_GPU-4k            81.22s    568.6 MB/s  -0.03% writing the ZIP to disk      True
+[10/510] basilisk-turbulence      zip-CPU-8k                81.04s    569.9 MB/s   0.03% writing the ZIP to disk      True
+[11/510] basilisk-turbulence      zip-GPU-8k               106.53s    433.5 MB/s   0.03% compression (the devices are True
+[12/510] basilisk-turbulence      zip-CPU_GPU-8k            98.81s    467.3 MB/s   0.03% writing the ZIP to disk      True
+[13/510] basilisk-turbulence      zip-CPU-16k               59.75s    772.8 MB/s   0.06% writing the ZIP to disk      True
+[14/510] basilisk-turbulence      zip-GPU-16k              102.15s    452.1 MB/s   0.06% compression (the devices are True
+[15/510] basilisk-turbulence      zip-CPU_GPU-16k          104.64s    441.3 MB/s   0.06% writing the ZIP to disk      True
+[16/510] basilisk-turbulence      zip-CPU-32k              113.00s    408.7 MB/s   0.07% writing the ZIP to disk      True
+[17/510] basilisk-turbulence      zip-GPU-32k              102.82s    449.1 MB/s   0.07% compression (the devices are True
+[18/510] basilisk-turbulence      zip-CPU_GPU-32k           77.81s    593.5 MB/s   0.07% writing the ZIP to disk      True
+[19/510] basilisk-turbulence      zip-CPU-64k               83.96s    550.0 MB/s   0.07% writing the ZIP to disk      True
+[20/510] basilisk-turbulence      zip-GPU-64k              115.46s    400.0 MB/s   0.07% compression (the devices are True
+[21/510] basilisk-turbulence      zip-CPU_GPU-64k           61.96s    745.3 MB/s   0.07% writing the ZIP to disk      True
+[22/510] basilisk-turbulence      zip-CPU-128k              68.05s    678.6 MB/s   0.08% writing the ZIP to disk      True
+[23/510] basilisk-turbulence      zip-GPU-128k             125.64s    367.6 MB/s   0.08% compression (the devices are True
+[24/510] basilisk-turbulence      zip-CPU_GPU-128k          92.54s    499.0 MB/s   0.08% writing the ZIP to disk      True
+[25/510] basilisk-turbulence      zip-CPU-256k              70.18s    658.0 MB/s   0.08% writing the ZIP to disk      True
+[26/510] basilisk-turbulence      zip-GPU-256k             145.47s    317.4 MB/s   0.08% compression (the devices are True
+[27/510] basilisk-turbulence      zip-CPU_GPU-256k          60.60s    762.0 MB/s   0.08% writing the ZIP to disk      True
+[28/510] basilisk-turbulence      zip-CPU-512k              65.33s    706.9 MB/s   0.08% writing the ZIP to disk      True
+[29/510] basilisk-turbulence      zip-GPU-512k             152.51s    302.8 MB/s   0.08% compression (the devices are True
+[30/510] basilisk-turbulence      zip-CPU_GPU-512k          61.72s    748.2 MB/s   0.08% writing the ZIP to disk      True
+[31/510] basilisk-turbulence      zip-CPU-1024k             83.16s    555.3 MB/s   0.08% writing the ZIP to disk      True
+[32/510] basilisk-turbulence      zip-GPU-1024k            153.40s    301.0 MB/s   0.08% compression (the devices are True
+[33/510] basilisk-turbulence      zip-CPU_GPU-1024k         62.32s    741.0 MB/s   0.08% writing the ZIP to disk      True
+[34/510] brown-samples            zip-CPU-1k                 0.55s   1451.6 MB/s  18.60% compression (the devices are True
+[35/510] brown-samples            zip-GPU-1k                 1.82s    442.4 MB/s  18.60% compression (the devices are True
+[36/510] brown-samples            zip-CPU_GPU-1k             2.36s    341.9 MB/s  18.60% writing the ZIP to disk      True
+[37/510] brown-samples            zip-CPU-2k                 0.79s   1023.4 MB/s  19.09% writing the ZIP to disk      True
+[38/510] brown-samples            zip-GPU-2k                 1.84s    437.1 MB/s  19.09% compression (the devices are True
+[39/510] brown-samples            zip-CPU_GPU-2k             0.86s    934.2 MB/s  19.09% writing the ZIP to disk      True
+[40/510] brown-samples            zip-CPU-4k                 0.48s   1683.5 MB/s  19.35% compression (the devices are True
+[41/510] brown-samples            zip-GPU-4k                 1.85s    436.1 MB/s  19.35% compression (the devices are True
+[42/510] brown-samples            zip-CPU_GPU-4k             0.65s   1240.9 MB/s  19.35% compression (the devices are True
+[43/510] brown-samples            zip-CPU-8k                 0.53s   1521.7 MB/s  19.48% compression (the devices are True
+[44/510] brown-samples            zip-GPU-8k                 1.93s    417.9 MB/s  19.48% compression (the devices are True
+[45/510] brown-samples            zip-CPU_GPU-8k             0.68s   1193.0 MB/s  19.48% compression (the devices are True
+[46/510] brown-samples            zip-CPU-16k                0.51s   1589.2 MB/s  19.53% compression (the devices are True
+[47/510] brown-samples            zip-GPU-16k                2.02s    398.5 MB/s  19.53% compression (the devices are True
+[48/510] brown-samples            zip-CPU_GPU-16k            0.71s   1127.4 MB/s  19.53% compression (the devices are True
+[49/510] brown-samples            zip-CPU-32k                0.56s   1435.5 MB/s  19.56% writing the ZIP to disk      True
+[50/510] brown-samples            zip-GPU-32k                2.36s    340.8 MB/s  19.56% no single stage (well balanc True
+[51/510] brown-samples            zip-CPU_GPU-32k            0.75s   1077.3 MB/s  19.56% writing the ZIP to disk      True
+[52/510] brown-samples            zip-CPU-64k                0.59s   1365.8 MB/s  19.57% writing the ZIP to disk      True
+[53/510] brown-samples            zip-GPU-64k                2.78s    289.2 MB/s  19.57% no single stage (well balanc True
+[54/510] brown-samples            zip-CPU_GPU-64k            0.87s    929.8 MB/s  19.57% compression (the devices are True
+[55/510] brown-samples            zip-CPU-128k               1.24s    648.1 MB/s  19.57% writing the ZIP to disk      True
+[56/510] brown-samples            zip-GPU-128k               2.89s    279.0 MB/s  19.57% no single stage (well balanc True
+[57/510] brown-samples            zip-CPU_GPU-128k           1.02s    787.1 MB/s  19.57% no single stage (well balanc True
+[58/510] brown-samples            zip-CPU-256k               0.68s   1188.4 MB/s  19.57% writing the ZIP to disk      True
+[59/510] brown-samples            zip-GPU-256k               2.98s    269.9 MB/s  19.57% no single stage (well balanc True
+[60/510] brown-samples            zip-CPU_GPU-256k           1.46s    552.1 MB/s  19.57% no single stage (well balanc True
+[61/510] brown-samples            zip-CPU-512k               0.77s   1052.0 MB/s  19.58% no single stage (well balanc True
+[62/510] brown-samples            zip-GPU-512k               3.19s    252.5 MB/s  19.58% no single stage (well balanc True
+[63/510] brown-samples            zip-CPU_GPU-512k           2.33s    346.1 MB/s  19.58% no single stage (well balanc True
+[64/510] brown-samples            zip-CPU-1024k              0.99s    811.6 MB/s  19.58% no single stage (well balanc True
+[65/510] brown-samples            zip-GPU-1024k              3.86s    208.8 MB/s  19.58% no single stage (well balanc True
+[66/510] brown-samples            zip-CPU_GPU-1024k          3.67s    219.3 MB/s  19.58% no single stage (well balanc True
+[67/510] cesm-atm                 zip-CPU-1k                33.24s    790.7 MB/s  13.25% writing the ZIP to disk      True
+[68/510] cesm-atm                 zip-GPU-1k                54.92s    478.6 MB/s  13.25% compression (the devices are True
+[69/510] cesm-atm                 zip-CPU_GPU-1k            35.07s    749.4 MB/s  13.25% writing the ZIP to disk      True
+[70/510] cesm-atm                 zip-CPU-2k                30.27s    868.3 MB/s  13.55% writing the ZIP to disk      True
+[71/510] cesm-atm                 zip-GPU-2k                54.10s    485.8 MB/s  13.55% compression (the devices are True
+[72/510] cesm-atm                 zip-CPU_GPU-2k            30.54s    860.5 MB/s  13.55% writing the ZIP to disk      True
+[73/510] cesm-atm                 zip-CPU-4k                34.84s    754.5 MB/s  13.69% writing the ZIP to disk      True
+[74/510] cesm-atm                 zip-GPU-4k                53.76s    488.9 MB/s  13.69% compression (the devices are True
+[75/510] cesm-atm                 zip-CPU_GPU-4k            35.03s    750.3 MB/s  13.69% writing the ZIP to disk      True
+[76/510] cesm-atm                 zip-CPU-8k                30.12s    872.7 MB/s  13.74% writing the ZIP to disk      True
+[77/510] cesm-atm                 zip-GPU-8k                53.89s    487.7 MB/s  13.74% compression (the devices are True
+[78/510] cesm-atm                 zip-CPU_GPU-8k            30.83s    852.4 MB/s  13.74% writing the ZIP to disk      True
+[79/510] cesm-atm                 zip-CPU-16k               34.67s    758.2 MB/s  13.76% writing the ZIP to disk      True
+[80/510] cesm-atm                 zip-GPU-16k               53.19s    494.2 MB/s  13.76% compression (the devices are True
+[81/510] cesm-atm                 zip-CPU_GPU-16k           34.97s    751.5 MB/s  13.76% writing the ZIP to disk      True
+[82/510] cesm-atm                 zip-CPU-32k               30.31s    867.3 MB/s  13.77% writing the ZIP to disk      True
+[83/510] cesm-atm                 zip-GPU-32k               53.17s    494.3 MB/s  13.77% compression (the devices are True
+[84/510] cesm-atm                 zip-CPU_GPU-32k           32.52s    808.3 MB/s  13.77% writing the ZIP to disk      True
+[85/510] cesm-atm                 zip-CPU-64k               35.19s    746.8 MB/s  13.77% writing the ZIP to disk      True
+[86/510] cesm-atm                 zip-GPU-64k               54.89s    478.8 MB/s  13.77% compression (the devices are True
+[87/510] cesm-atm                 zip-CPU_GPU-64k           35.75s    735.2 MB/s  13.77% writing the ZIP to disk      True
+[88/510] cesm-atm                 zip-CPU-128k              34.04s    772.0 MB/s  13.77% writing the ZIP to disk      True
+[89/510] cesm-atm                 zip-GPU-128k              63.28s    415.3 MB/s  13.77% compression (the devices are True
+[90/510] cesm-atm                 zip-CPU_GPU-128k          35.85s    733.1 MB/s  13.77% writing the ZIP to disk      True
+[91/510] cesm-atm                 zip-CPU-256k              34.60s    759.7 MB/s  13.76% writing the ZIP to disk      True
+[92/510] cesm-atm                 zip-GPU-256k              72.44s    362.8 MB/s  13.76% compression (the devices are True
+[93/510] cesm-atm                 zip-CPU_GPU-256k          35.77s    734.8 MB/s  13.76% writing the ZIP to disk      True
+[94/510] cesm-atm                 zip-CPU-512k              32.28s    814.2 MB/s  13.76% writing the ZIP to disk      True
+[95/510] cesm-atm                 zip-GPU-512k              74.97s    350.6 MB/s  13.76% compression (the devices are True
+[96/510] cesm-atm                 zip-CPU_GPU-512k          36.05s    729.1 MB/s  13.76% reading the source files fro True
+[97/510] cesm-atm                 zip-CPU-1024k             32.08s    819.3 MB/s  13.74% writing the ZIP to disk      True
+[98/510] cesm-atm                 zip-GPU-1024k             76.74s    342.5 MB/s  13.74% compression (the devices are True
+[99/510] cesm-atm                 zip-CPU_GPU-1024k         36.91s    712.1 MB/s  13.74% reading the source files fro True
+[100/510] exaalt                   zip-CPU-1k                 3.76s   1179.5 MB/s   2.04% compression (the devices are True
+[101/510] exaalt                   zip-GPU-1k                10.51s    422.2 MB/s   2.04% compression (the devices are True
+[102/510] exaalt                   zip-CPU_GPU-1k             3.07s   1447.6 MB/s   2.04% compression (the devices are True
+[103/510] exaalt                   zip-CPU-2k                 4.04s   1098.2 MB/s   2.56% writing the ZIP to disk      True
+[104/510] exaalt                   zip-GPU-2k                10.45s    424.8 MB/s   2.56% compression (the devices are True
+[105/510] exaalt                   zip-CPU_GPU-2k             3.03s   1465.7 MB/s   2.56% compression (the devices are True
+[106/510] exaalt                   zip-CPU-4k                 2.89s   1536.4 MB/s   2.87% compression (the devices are True
+[107/510] exaalt                   zip-GPU-4k                10.46s    424.1 MB/s   2.87% compression (the devices are True
+[108/510] exaalt                   zip-CPU_GPU-4k             3.09s   1434.2 MB/s   2.87% compression (the devices are True
+[109/510] exaalt                   zip-CPU-8k                 2.97s   1494.0 MB/s   3.08% compression (the devices are True
+[110/510] exaalt                   zip-GPU-8k                11.49s    386.1 MB/s   3.08% compression (the devices are True
+[111/510] exaalt                   zip-CPU_GPU-8k            14.00s    317.0 MB/s   3.08% writing the ZIP to disk      True
+[112/510] exaalt                   zip-CPU-16k                8.65s    513.0 MB/s   3.22% writing the ZIP to disk      True
+[113/510] exaalt                   zip-GPU-16k               30.90s    143.6 MB/s   3.22% writing the ZIP to disk      True
+[114/510] exaalt                   zip-CPU_GPU-16k           13.95s    318.1 MB/s   3.22% writing the ZIP to disk      True
+[115/510] exaalt                   zip-CPU-32k                8.22s    539.7 MB/s   3.33% writing the ZIP to disk      True
+[116/510] exaalt                   zip-GPU-32k               10.68s    415.4 MB/s   3.33% compression (the devices are True
+[117/510] exaalt                   zip-CPU_GPU-32k            3.18s   1396.0 MB/s   3.33% writing the ZIP to disk      True
+[118/510] exaalt                   zip-CPU-64k               15.86s    279.8 MB/s   3.38% writing the ZIP to disk      True
+[119/510] exaalt                   zip-GPU-64k               11.23s    395.1 MB/s   3.38% compression (the devices are True
+[120/510] exaalt                   zip-CPU_GPU-64k            3.27s   1355.5 MB/s   3.38% writing the ZIP to disk      True
+[121/510] exaalt                   zip-CPU-128k               4.38s   1012.8 MB/s   3.41% writing the ZIP to disk      True
+[122/510] exaalt                   zip-GPU-128k              12.76s    347.6 MB/s   3.41% compression (the devices are True
+[123/510] exaalt                   zip-CPU_GPU-128k           3.59s   1237.7 MB/s   3.41% writing the ZIP to disk      True
+[124/510] exaalt                   zip-CPU-256k               3.51s   1264.0 MB/s   3.42% writing the ZIP to disk      True
+[125/510] exaalt                   zip-GPU-256k              13.86s    320.3 MB/s   3.42% compression (the devices are True
+[126/510] exaalt                   zip-CPU_GPU-256k           4.08s   1087.9 MB/s   3.42% writing the ZIP to disk      True
+[127/510] exaalt                   zip-CPU-512k               3.54s   1252.1 MB/s   3.43% writing the ZIP to disk      True
+[128/510] exaalt                   zip-GPU-512k              14.71s    301.6 MB/s   3.43% compression (the devices are True
+[129/510] exaalt                   zip-CPU_GPU-512k           4.61s    962.4 MB/s   3.43% writing the ZIP to disk      True
+[130/510] exaalt                   zip-CPU-1024k              3.41s   1299.9 MB/s   3.43% writing the ZIP to disk      True
+[131/510] exaalt                   zip-GPU-1024k             15.66s    283.3 MB/s   3.43% compression (the devices are True
+[132/510] exaalt                   zip-CPU_GPU-1024k          6.37s    696.3 MB/s   3.43% no single stage (well balanc True
+[133/510] exafel                   zip-CPU-1k                 9.00s   1154.9 MB/s  -0.29% writing the ZIP to disk      True
+[134/510] exafel                   zip-GPU-1k                24.57s    423.2 MB/s  -0.29% compression (the devices are True
+[135/510] exafel                   zip-CPU_GPU-1k             7.59s   1370.5 MB/s  -0.29% compression (the devices are True
+[136/510] exafel                   zip-CPU-2k                 9.49s   1095.6 MB/s  -0.03% writing the ZIP to disk      True
+[137/510] exafel                   zip-GPU-2k                24.59s    422.7 MB/s  -0.03% compression (the devices are True
+[138/510] exafel                   zip-CPU_GPU-2k             6.79s   1532.0 MB/s  -0.03% compression (the devices are True
+[139/510] exafel                   zip-CPU-4k                 9.48s   1096.9 MB/s   0.11% writing the ZIP to disk      True
+[140/510] exafel                   zip-GPU-4k                24.54s    423.6 MB/s   0.11% compression (the devices are True
+[141/510] exafel                   zip-CPU_GPU-4k             7.51s   1383.9 MB/s   0.11% compression (the devices are True
+[142/510] exafel                   zip-CPU-8k                 9.47s   1097.8 MB/s   0.60% writing the ZIP to disk      True
+[143/510] exafel                   zip-GPU-8k                24.00s    433.2 MB/s   0.60% compression (the devices are True
+[144/510] exafel                   zip-CPU_GPU-8k             6.94s   1498.7 MB/s   0.60% compression (the devices are True
+[145/510] exafel                   zip-CPU-16k                6.75s   1540.7 MB/s   1.31% writing the ZIP to disk      True
+[146/510] exafel                   zip-GPU-16k               24.11s    431.2 MB/s   1.31% compression (the devices are True
+[147/510] exafel                   zip-CPU_GPU-16k            6.69s   1553.6 MB/s   1.31% writing the ZIP to disk      True
+[148/510] exafel                   zip-CPU-32k                6.94s   1498.7 MB/s   1.76% writing the ZIP to disk      True
+[149/510] exafel                   zip-GPU-32k               23.75s    437.8 MB/s   1.76% compression (the devices are True
+[150/510] exafel                   zip-CPU_GPU-32k            6.75s   1541.0 MB/s   1.76% writing the ZIP to disk      True
+[151/510] exafel                   zip-CPU-64k                7.88s   1318.5 MB/s   1.99% writing the ZIP to disk      True
+[152/510] exafel                   zip-GPU-64k               24.51s    424.2 MB/s   1.99% compression (the devices are True
+[153/510] exafel                   zip-CPU_GPU-64k            6.89s   1509.3 MB/s   1.99% writing the ZIP to disk      True
+[154/510] exafel                   zip-CPU-128k               7.58s   1370.7 MB/s   2.10% writing the ZIP to disk      True
+[155/510] exafel                   zip-GPU-128k              27.78s    374.2 MB/s   2.10% compression (the devices are True
+[156/510] exafel                   zip-CPU_GPU-128k           7.20s   1443.5 MB/s   2.10% writing the ZIP to disk      True
+[157/510] exafel                   zip-CPU-256k               7.54s   1379.3 MB/s   2.16% writing the ZIP to disk      True
+[158/510] exafel                   zip-GPU-256k              30.47s    341.1 MB/s   2.16% compression (the devices are True
+[159/510] exafel                   zip-CPU_GPU-256k           8.36s   1243.3 MB/s   2.16% writing the ZIP to disk      True
+[160/510] exafel                   zip-CPU-512k               7.92s   1312.7 MB/s   2.18% writing the ZIP to disk      True
+[161/510] exafel                   zip-GPU-512k              31.96s    325.3 MB/s   2.18% compression (the devices are True
+[162/510] exafel                   zip-CPU_GPU-512k           9.14s   1137.2 MB/s   2.18% writing the ZIP to disk      True
+[163/510] exafel                   zip-CPU-1024k              7.75s   1340.7 MB/s   2.19% writing the ZIP to disk      True
+[164/510] exafel                   zip-GPU-1024k             33.74s    308.1 MB/s   2.19% compression (the devices are True
+[165/510] exafel                   zip-CPU_GPU-1024k         10.79s    963.3 MB/s   2.19% writing the ZIP to disk      True
+[166/510] hacc                     zip-CPU-1k               715.75s    209.8 MB/s  10.23% writing the ZIP to disk      True
+[167/510] hacc                     zip-GPU-1k               408.94s    367.2 MB/s  10.23% compression (the devices are True
+[168/510] hacc                     zip-CPU_GPU-1k           305.47s    491.6 MB/s  10.23% writing the ZIP to disk      True
+[169/510] hacc                     zip-CPU-2k               238.84s    628.7 MB/s  11.04% writing the ZIP to disk      True
+[170/510] hacc                     zip-GPU-2k               380.28s    394.9 MB/s  11.04% compression (the devices are True
+[171/510] hacc                     zip-CPU_GPU-2k           241.15s    622.7 MB/s  11.04% writing the ZIP to disk      True
+[172/510] hacc                     zip-CPU-4k               237.18s    633.1 MB/s  11.59% writing the ZIP to disk      True
+[173/510] hacc                     zip-GPU-4k               342.65s    438.2 MB/s  11.59% compression (the devices are True
+[174/510] hacc                     zip-CPU_GPU-4k           287.67s    522.0 MB/s  11.59% writing the ZIP to disk      True
+[175/510] hacc                     zip-CPU-8k               224.93s    667.6 MB/s  11.97% writing the ZIP to disk      True
+[176/510] hacc                     zip-GPU-8k               367.05s    409.1 MB/s  11.97% compression (the devices are True
+[177/510] hacc                     zip-CPU_GPU-8k           248.24s    604.9 MB/s  11.97% writing the ZIP to disk      True
+[178/510] hacc                     zip-CPU-16k              249.06s    602.9 MB/s  12.15% writing the ZIP to disk      True
+[179/510] hacc                     zip-GPU-16k              334.43s    449.0 MB/s  12.15% compression (the devices are True
+[180/510] hacc                     zip-CPU_GPU-16k          218.89s    686.0 MB/s  12.15% writing the ZIP to disk      True
+[181/510] hacc                     zip-CPU-32k              232.01s    647.2 MB/s  12.22% writing the ZIP to disk      True
+[182/510] hacc                     zip-GPU-32k              355.71s    422.2 MB/s  12.22% compression (the devices are True
+[183/510] hacc                     zip-CPU_GPU-32k          248.30s    604.8 MB/s  12.22% writing the ZIP to disk      True
+[184/510] hacc                     zip-CPU-64k              205.36s    731.2 MB/s  12.25% writing the ZIP to disk      True
+[185/510] hacc                     zip-GPU-64k              327.44s    458.6 MB/s  12.25% compression (the devices are True
+[186/510] hacc                     zip-CPU_GPU-64k          215.18s    697.9 MB/s  12.25% writing the ZIP to disk      True
+[187/510] hacc                     zip-CPU-128k             229.87s    653.3 MB/s  12.26% writing the ZIP to disk      True
+[188/510] hacc                     zip-GPU-128k             344.31s    436.1 MB/s  12.26% compression (the devices are True
+[189/510] hacc                     zip-CPU_GPU-128k         246.06s    610.3 MB/s  12.26% writing the ZIP to disk      True
+[190/510] hacc                     zip-CPU-256k             238.88s    628.6 MB/s  12.27% writing the ZIP to disk      True
+[191/510] hacc                     zip-GPU-256k             363.74s    412.8 MB/s  12.27% compression (the devices are True
+[192/510] hacc                     zip-CPU_GPU-256k         233.18s    644.0 MB/s  12.27% writing the ZIP to disk      True
+[193/510] hacc                     zip-CPU-512k             220.97s    679.6 MB/s  12.27% writing the ZIP to disk      True
+[194/510] hacc                     zip-GPU-512k             368.55s    407.4 MB/s  12.27% compression (the devices are True
+[195/510] hacc                     zip-CPU_GPU-512k         229.32s    654.8 MB/s  12.27% writing the ZIP to disk      True
+[196/510] hacc                     zip-CPU-1024k            239.82s    626.1 MB/s  12.26% writing the ZIP to disk      True
+[197/510] hacc                     zip-GPU-1024k            394.42s    380.7 MB/s  12.26% compression (the devices are True
+[198/510] hacc                     zip-CPU_GPU-1024k        234.21s    641.2 MB/s  12.26% writing the ZIP to disk      True
+[199/510] hurricane-isabel         zip-CPU-1k               129.54s    719.5 MB/s  32.54% compression (the devices are True
+[200/510] hurricane-isabel         zip-GPU-1k               169.57s    549.6 MB/s  32.54% compression (the devices are True
+[201/510] hurricane-isabel         zip-CPU_GPU-1k           108.02s    862.8 MB/s  32.54% writing the ZIP to disk      True
+[202/510] hurricane-isabel         zip-CPU-2k               105.86s    880.4 MB/s  32.76% writing the ZIP to disk      True
+[203/510] hurricane-isabel         zip-GPU-2k               164.83s    565.4 MB/s  32.76% compression (the devices are True
+[204/510] hurricane-isabel         zip-CPU_GPU-2k           109.36s    852.3 MB/s  32.76% writing the ZIP to disk      True
+[205/510] hurricane-isabel         zip-CPU-4k               106.07s    878.7 MB/s  32.96% writing the ZIP to disk      True
+[206/510] hurricane-isabel         zip-GPU-4k               165.24s    564.0 MB/s  32.96% compression (the devices are True
+[207/510] hurricane-isabel         zip-CPU_GPU-4k           108.03s    862.7 MB/s  32.96% writing the ZIP to disk      True
+[208/510] hurricane-isabel         zip-CPU-8k               105.61s    882.5 MB/s  33.09% writing the ZIP to disk      True
+[209/510] hurricane-isabel         zip-GPU-8k               165.14s    564.4 MB/s  33.09% compression (the devices are True
+[210/510] hurricane-isabel         zip-CPU_GPU-8k           107.43s    867.6 MB/s  33.09% writing the ZIP to disk      True
+[211/510] hurricane-isabel         zip-CPU-16k              105.92s    879.9 MB/s  33.16% writing the ZIP to disk      True
+[212/510] hurricane-isabel         zip-GPU-16k              164.67s    566.0 MB/s  33.16% compression (the devices are True
+[213/510] hurricane-isabel         zip-CPU_GPU-16k          105.74s    881.4 MB/s  33.16% writing the ZIP to disk      True
+[214/510] hurricane-isabel         zip-CPU-32k              107.41s    867.7 MB/s  33.19% writing the ZIP to disk      True
+[215/510] hurricane-isabel         zip-GPU-32k              165.95s    561.6 MB/s  33.19% compression (the devices are True
+[216/510] hurricane-isabel         zip-CPU_GPU-32k          107.30s    868.6 MB/s  33.19% writing the ZIP to disk      True
+[217/510] hurricane-isabel         zip-CPU-64k              108.54s    858.7 MB/s  33.19% writing the ZIP to disk      True
+[218/510] hurricane-isabel         zip-GPU-64k              173.60s    536.9 MB/s  33.19% compression (the devices are True
+[219/510] hurricane-isabel         zip-CPU_GPU-64k          114.95s    810.8 MB/s  33.19% writing the ZIP to disk      True
+[220/510] hurricane-isabel         zip-CPU-128k             113.80s    819.0 MB/s  33.16% writing the ZIP to disk      True
+[221/510] hurricane-isabel         zip-GPU-128k             191.87s    485.7 MB/s  33.16% compression (the devices are True
+[222/510] hurricane-isabel         zip-CPU_GPU-128k         116.70s    798.6 MB/s  33.16% writing the ZIP to disk      True
+[223/510] hurricane-isabel         zip-CPU-256k             119.58s    779.4 MB/s  33.11% writing the ZIP to disk      True
+[224/510] hurricane-isabel         zip-GPU-256k             215.30s    432.9 MB/s  33.11% compression (the devices are True
+[225/510] hurricane-isabel         zip-CPU_GPU-256k         122.98s    757.8 MB/s  33.11% writing the ZIP to disk      True
+[226/510] hurricane-isabel         zip-CPU-512k             117.64s    792.3 MB/s  33.00% writing the ZIP to disk      True
+[227/510] hurricane-isabel         zip-GPU-512k             218.88s    425.8 MB/s  33.00% compression (the devices are True
+[228/510] hurricane-isabel         zip-CPU_GPU-512k         118.73s    785.0 MB/s  33.00% writing the ZIP to disk      True
+[229/510] hurricane-isabel         zip-CPU-1024k            118.07s    789.3 MB/s  32.92% writing the ZIP to disk      True
+[230/510] hurricane-isabel         zip-GPU-1024k            228.52s    407.8 MB/s  32.92% compression (the devices are True
+[231/510] hurricane-isabel         zip-CPU_GPU-1024k        120.52s    773.3 MB/s  32.92% writing the ZIP to disk      True
+[232/510] miranda                  zip-CPU-1k               117.29s   1006.7 MB/s  45.88% compression (the devices are True
+[233/510] miranda                  zip-GPU-1k               192.35s    613.9 MB/s  45.88% compression (the devices are True
+[234/510] miranda                  zip-CPU_GPU-1k           120.35s    981.1 MB/s  45.88% compression (the devices are True
+[235/510] miranda                  zip-CPU-2k               115.99s   1018.0 MB/s  46.08% compression (the devices are True
+[236/510] miranda                  zip-GPU-2k               188.80s    625.4 MB/s  46.08% compression (the devices are True
+[237/510] miranda                  zip-CPU_GPU-2k           118.58s    995.8 MB/s  46.08% compression (the devices are True
+[238/510] miranda                  zip-CPU-4k               116.11s   1016.9 MB/s  46.15% compression (the devices are True
+[239/510] miranda                  zip-GPU-4k               186.60s    632.8 MB/s  46.15% compression (the devices are True
+[240/510] miranda                  zip-CPU_GPU-4k           121.14s    974.7 MB/s  46.15% reading the source files fro True
+[241/510] miranda                  zip-CPU-8k               116.52s   1013.4 MB/s  46.18% compression (the devices are True
+[242/510] miranda                  zip-GPU-8k               186.39s    633.5 MB/s  46.18% compression (the devices are True
+[243/510] miranda                  zip-CPU_GPU-8k           119.05s    991.8 MB/s  46.18% reading the source files fro True
+[244/510] miranda                  zip-CPU-16k              117.14s   1008.0 MB/s  46.22% compression (the devices are True
+[245/510] miranda                  zip-GPU-16k              187.47s    629.9 MB/s  46.22% compression (the devices are True
+[246/510] miranda                  zip-CPU_GPU-16k          119.13s    991.2 MB/s  46.22% reading the source files fro True
+[247/510] miranda                  zip-CPU-32k              116.43s   1014.2 MB/s  46.25% compression (the devices are True
+[248/510] miranda                  zip-GPU-32k              181.93s    649.0 MB/s  46.25% compression (the devices are True
+[249/510] miranda                  zip-CPU_GPU-32k          119.65s    986.9 MB/s  46.25% reading the source files fro True
+[250/510] miranda                  zip-CPU-64k              119.45s    988.6 MB/s  46.27% reading the source files fro True
+[251/510] miranda                  zip-GPU-64k              185.54s    636.4 MB/s  46.27% compression (the devices are True
+[252/510] miranda                  zip-CPU_GPU-64k          122.26s    965.8 MB/s  46.27% writing the ZIP to disk      True
+[253/510] miranda                  zip-CPU-128k             126.67s    932.2 MB/s  46.27% writing the ZIP to disk      True
+[254/510] miranda                  zip-GPU-128k             206.13s    572.8 MB/s  46.27% compression (the devices are True
+[255/510] miranda                  zip-CPU_GPU-128k         123.21s    958.3 MB/s  46.27% writing the ZIP to disk      True
+[256/510] miranda                  zip-CPU-256k             132.61s    890.4 MB/s  46.28% writing the ZIP to disk      True
+[257/510] miranda                  zip-GPU-256k             225.97s    522.5 MB/s  46.28% compression (the devices are True
+[258/510] miranda                  zip-CPU_GPU-256k         122.33s    965.2 MB/s  46.28% reading the source files fro True
+[259/510] miranda                  zip-CPU-512k             124.00s    952.2 MB/s  46.27% writing the ZIP to disk      True
+[260/510] miranda                  zip-GPU-512k             234.42s    503.7 MB/s  46.27% compression (the devices are True
+[261/510] miranda                  zip-CPU_GPU-512k         122.37s    965.0 MB/s  46.27% reading the source files fro True
+[262/510] miranda                  zip-CPU-1024k            120.15s    982.7 MB/s  46.27% reading the source files fro True
+[263/510] miranda                  zip-GPU-1024k            245.51s    480.9 MB/s  46.27% compression (the devices are True
+[264/510] miranda                  zip-CPU_GPU-1024k        122.58s    963.3 MB/s  46.27% reading the source files fro True
+[265/510] nstx-gpi                 zip-CPU-1k                 2.19s   2031.4 MB/s  34.02% compression (the devices are True
+[266/510] nstx-gpi                 zip-GPU-1k                 7.08s    627.6 MB/s  34.02% compression (the devices are True
+[267/510] nstx-gpi                 zip-CPU_GPU-1k             2.18s   2035.6 MB/s  34.02% compression (the devices are True
+[268/510] nstx-gpi                 zip-CPU-2k                 1.84s   2408.6 MB/s  35.70% compression (the devices are True
+[269/510] nstx-gpi                 zip-GPU-2k                 6.58s    675.3 MB/s  35.70% compression (the devices are True
+[270/510] nstx-gpi                 zip-CPU_GPU-2k             2.06s   2161.5 MB/s  35.70% compression (the devices are True
+[271/510] nstx-gpi                 zip-CPU-4k                 1.95s   2282.4 MB/s  36.98% compression (the devices are True
+[272/510] nstx-gpi                 zip-GPU-4k                 6.18s    719.0 MB/s  36.98% compression (the devices are True
+[273/510] nstx-gpi                 zip-CPU_GPU-4k             2.22s   2002.6 MB/s  36.98% writing the ZIP to disk      True
+[274/510] nstx-gpi                 zip-CPU-8k                 2.02s   2197.5 MB/s  37.90% writing the ZIP to disk      True
+[275/510] nstx-gpi                 zip-GPU-8k                 6.05s    734.8 MB/s  37.90% compression (the devices are True
+[276/510] nstx-gpi                 zip-CPU_GPU-8k             2.09s   2128.1 MB/s  37.90% writing the ZIP to disk      True
+[277/510] nstx-gpi                 zip-CPU-16k                2.02s   2199.7 MB/s  38.52% writing the ZIP to disk      True
+[278/510] nstx-gpi                 zip-GPU-16k                5.74s    774.5 MB/s  38.52% compression (the devices are True
+[279/510] nstx-gpi                 zip-CPU_GPU-16k            2.05s   2162.5 MB/s  38.52% writing the ZIP to disk      True
+[280/510] nstx-gpi                 zip-CPU-32k                1.91s   2328.9 MB/s  38.91% writing the ZIP to disk      True
+[281/510] nstx-gpi                 zip-GPU-32k                5.83s    761.6 MB/s  38.91% compression (the devices are True
+[282/510] nstx-gpi                 zip-CPU_GPU-32k            2.17s   2043.6 MB/s  38.91% writing the ZIP to disk      True
+[283/510] nstx-gpi                 zip-CPU-64k                2.10s   2117.6 MB/s  39.12% writing the ZIP to disk      True
+[284/510] nstx-gpi                 zip-GPU-64k                6.13s    724.3 MB/s  39.12% compression (the devices are True
+[285/510] nstx-gpi                 zip-CPU_GPU-64k            2.24s   1981.8 MB/s  39.12% writing the ZIP to disk      True
+[286/510] nstx-gpi                 zip-CPU-128k               2.14s   2074.7 MB/s  39.23% writing the ZIP to disk      True
+[287/510] nstx-gpi                 zip-GPU-128k               6.22s    713.9 MB/s  39.23% compression (the devices are True
+[288/510] nstx-gpi                 zip-CPU_GPU-128k           2.41s   1845.5 MB/s  39.23% writing the ZIP to disk      True
+[289/510] nstx-gpi                 zip-CPU-256k               2.35s   1894.2 MB/s  39.28% writing the ZIP to disk      True
+[290/510] nstx-gpi                 zip-GPU-256k               6.08s    730.4 MB/s  39.28% compression (the devices are True
+[291/510] nstx-gpi                 zip-CPU_GPU-256k           2.68s   1655.6 MB/s  39.28% no single stage (well balanc True
+[292/510] nstx-gpi                 zip-CPU-512k               2.74s   1623.9 MB/s  39.31% writing the ZIP to disk      True
+[293/510] nstx-gpi                 zip-GPU-512k               6.22s    714.3 MB/s  39.31% compression (the devices are True
+[294/510] nstx-gpi                 zip-CPU_GPU-512k           3.18s   1396.6 MB/s  39.31% no single stage (well balanc True
+[295/510] nstx-gpi                 zip-CPU-1024k              2.69s   1651.1 MB/s  39.32% no single stage (well balanc True
+[296/510] nstx-gpi                 zip-GPU-1024k              7.24s    613.6 MB/s  39.32% compression (the devices are True
+[297/510] nstx-gpi                 zip-CPU_GPU-1024k          4.36s   1018.0 MB/s  39.32% no single stage (well balanc True
+[298/510] nwchem                   zip-CPU-1k                28.21s    687.9 MB/s   0.65% writing the ZIP to disk      True
+[299/510] nwchem                   zip-GPU-1k                44.64s    434.7 MB/s   0.65% compression (the devices are True
+[300/510] nwchem                   zip-CPU_GPU-1k            21.16s    917.2 MB/s   0.65% writing the ZIP to disk      True
+[301/510] nwchem                   zip-CPU-2k                20.70s    937.4 MB/s   0.82% writing the ZIP to disk      True
+[302/510] nwchem                   zip-GPU-2k                43.59s    445.1 MB/s   0.82% compression (the devices are True
+[303/510] nwchem                   zip-CPU_GPU-2k            23.56s    823.7 MB/s   0.82% writing the ZIP to disk      True
+[304/510] nwchem                   zip-CPU-4k                22.53s    861.1 MB/s   0.81% writing the ZIP to disk      True
+[305/510] nwchem                   zip-GPU-4k                43.44s    446.7 MB/s   0.81% compression (the devices are True
+[306/510] nwchem                   zip-CPU_GPU-4k            22.54s    861.0 MB/s   0.81% writing the ZIP to disk      True
+[307/510] nwchem                   zip-CPU-8k                21.81s    889.5 MB/s   0.73% writing the ZIP to disk      True
+[308/510] nwchem                   zip-GPU-8k                43.01s    451.2 MB/s   0.73% compression (the devices are True
+[309/510] nwchem                   zip-CPU_GPU-8k            28.28s    686.2 MB/s   0.73% writing the ZIP to disk      True
+[310/510] nwchem                   zip-CPU-16k               21.87s    887.3 MB/s   0.65% writing the ZIP to disk      True
+[311/510] nwchem                   zip-GPU-16k               43.20s    449.2 MB/s   0.65% compression (the devices are True
+[312/510] nwchem                   zip-CPU_GPU-16k           22.31s    869.6 MB/s   0.65% writing the ZIP to disk      True
+[313/510] nwchem                   zip-CPU-32k               21.49s    902.9 MB/s   0.61% writing the ZIP to disk      True
+[314/510] nwchem                   zip-GPU-32k               43.43s    446.8 MB/s   0.61% compression (the devices are True
+[315/510] nwchem                   zip-CPU_GPU-32k           22.69s    855.3 MB/s   0.61% writing the ZIP to disk      True
+[316/510] nwchem                   zip-CPU-64k               21.90s    885.9 MB/s   0.59% writing the ZIP to disk      True
+[317/510] nwchem                   zip-GPU-64k               45.30s    428.3 MB/s   0.59% compression (the devices are True
+[318/510] nwchem                   zip-CPU_GPU-64k           23.49s    826.0 MB/s   0.59% writing the ZIP to disk      True
+[319/510] nwchem                   zip-CPU-128k              29.06s    667.7 MB/s   0.58% writing the ZIP to disk      True
+[320/510] nwchem                   zip-GPU-128k              52.25s    371.4 MB/s   0.58% compression (the devices are True
+[321/510] nwchem                   zip-CPU_GPU-128k          24.05s    806.8 MB/s   0.58% writing the ZIP to disk      True
+[322/510] nwchem                   zip-CPU-256k              24.72s    785.0 MB/s   0.57% writing the ZIP to disk      True
+[323/510] nwchem                   zip-GPU-256k              62.26s    311.7 MB/s   0.57% compression (the devices are True
+[324/510] nwchem                   zip-CPU_GPU-256k          23.97s    809.4 MB/s   0.57% writing the ZIP to disk      True
+[325/510] nwchem                   zip-CPU-512k              23.23s    835.4 MB/s   0.56% writing the ZIP to disk      True
+[326/510] nwchem                   zip-GPU-512k              64.88s    299.1 MB/s   0.56% compression (the devices are True
+[327/510] nwchem                   zip-CPU_GPU-512k          24.20s    801.9 MB/s   0.56% writing the ZIP to disk      True
+[328/510] nwchem                   zip-CPU-1024k             25.65s    756.6 MB/s   0.54% writing the ZIP to disk      True
+[329/510] nwchem                   zip-GPU-1024k             65.47s    296.4 MB/s   0.54% compression (the devices are True
+[330/510] nwchem                   zip-CPU_GPU-1024k         25.37s    765.0 MB/s   0.54% writing the ZIP to disk      True
+[331/510] nyx                      zip-CPU-1k                 3.84s   1676.3 MB/s  -0.46% compression (the devices are True
+[332/510] nyx                      zip-GPU-1k                14.76s    436.4 MB/s  -0.46% compression (the devices are True
+[333/510] nyx                      zip-CPU_GPU-1k             4.34s   1483.3 MB/s  -0.46% compression (the devices are True
+[334/510] nyx                      zip-CPU-2k                 3.87s   1663.2 MB/s  -0.23% compression (the devices are True
+[335/510] nyx                      zip-GPU-2k                14.37s    448.2 MB/s  -0.23% compression (the devices are True
+[336/510] nyx                      zip-CPU_GPU-2k             4.22s   1525.5 MB/s  -0.23% compression (the devices are True
+[337/510] nyx                      zip-CPU-4k                 4.20s   1533.0 MB/s  -0.10% compression (the devices are True
+[338/510] nyx                      zip-GPU-4k                14.41s    447.2 MB/s  -0.10% compression (the devices are True
+[339/510] nyx                      zip-CPU_GPU-4k             4.35s   1479.8 MB/s  -0.10% compression (the devices are True
+[340/510] nyx                      zip-CPU-8k                 4.25s   1517.4 MB/s  -0.04% compression (the devices are True
+[341/510] nyx                      zip-GPU-8k                14.54s    443.1 MB/s  -0.04% compression (the devices are True
+[342/510] nyx                      zip-CPU_GPU-8k             4.36s   1477.2 MB/s  -0.04% compression (the devices are True
+[343/510] nyx                      zip-CPU-16k                4.27s   1508.9 MB/s  -0.01% writing the ZIP to disk      True
+[344/510] nyx                      zip-GPU-16k               14.79s    435.7 MB/s  -0.01% compression (the devices are True
+[345/510] nyx                      zip-CPU_GPU-16k            4.30s   1499.8 MB/s  -0.01% writing the ZIP to disk      True
+[346/510] nyx                      zip-CPU-32k                4.42s   1458.5 MB/s  -0.00% writing the ZIP to disk      True
+[347/510] nyx                      zip-GPU-32k               15.16s    424.9 MB/s  -0.00% compression (the devices are True
+[348/510] nyx                      zip-CPU_GPU-32k            4.43s   1454.6 MB/s  -0.00% writing the ZIP to disk      True
+[349/510] nyx                      zip-CPU-64k                4.67s   1380.9 MB/s  -0.00% writing the ZIP to disk      True
+[350/510] nyx                      zip-GPU-64k               16.05s    401.5 MB/s  -0.00% compression (the devices are True
+[351/510] nyx                      zip-CPU_GPU-64k            4.71s   1368.8 MB/s  -0.00% writing the ZIP to disk      True
+[352/510] nyx                      zip-CPU-128k               4.75s   1357.4 MB/s  -0.00% writing the ZIP to disk      True
+[353/510] nyx                      zip-GPU-128k              18.36s    351.0 MB/s  -0.00% compression (the devices are True
+[354/510] nyx                      zip-CPU_GPU-128k           4.90s   1314.6 MB/s  -0.00% writing the ZIP to disk      True
+[355/510] nyx                      zip-CPU-256k               8.70s    740.9 MB/s  -0.00% writing the ZIP to disk      True
+[356/510] nyx                      zip-GPU-256k              21.36s    301.7 MB/s  -0.00% compression (the devices are True
+[357/510] nyx                      zip-CPU_GPU-256k           5.33s   1209.5 MB/s  -0.00% writing the ZIP to disk      True
+[358/510] nyx                      zip-CPU-512k               4.94s   1304.3 MB/s  -0.01% writing the ZIP to disk      True
+[359/510] nyx                      zip-GPU-512k              22.50s    286.3 MB/s  -0.01% compression (the devices are True
+[360/510] nyx                      zip-CPU_GPU-512k           6.59s    977.5 MB/s  -0.01% writing the ZIP to disk      True
+[361/510] nyx                      zip-CPU-1024k              4.83s   1332.9 MB/s  -0.01% writing the ZIP to disk      True
+[362/510] nyx                      zip-GPU-1024k             23.01s    280.0 MB/s  -0.01% compression (the devices are True
+[363/510] nyx                      zip-CPU_GPU-1024k          7.77s    829.5 MB/s  -0.01% no single stage (well balanc True
+[364/510] qmcpack                  zip-CPU-1k                 0.47s   1335.8 MB/s  -0.46% compression (the devices are True
+[365/510] qmcpack                  zip-GPU-1k                 1.73s    364.6 MB/s  -0.46% compression (the devices are True
+[366/510] qmcpack                  zip-CPU_GPU-1k             0.65s    963.6 MB/s  -0.46% compression (the devices are True
+[367/510] qmcpack                  zip-CPU-2k                 0.43s   1450.7 MB/s  -0.24% compression (the devices are True
+[368/510] qmcpack                  zip-GPU-2k                 1.71s    368.3 MB/s  -0.24% compression (the devices are True
+[369/510] qmcpack                  zip-CPU_GPU-2k             0.61s   1029.2 MB/s  -0.24% compression (the devices are True
+[370/510] qmcpack                  zip-CPU-4k                 0.58s   1088.5 MB/s  -0.12% compression (the devices are True
+[371/510] qmcpack                  zip-GPU-4k                 1.76s    358.9 MB/s  -0.12% compression (the devices are True
+[372/510] qmcpack                  zip-CPU_GPU-4k             0.67s    945.5 MB/s  -0.12% compression (the devices are True
+[373/510] qmcpack                  zip-CPU-8k                 0.48s   1322.8 MB/s  -0.06% compression (the devices are True
+[374/510] qmcpack                  zip-GPU-8k                 1.82s    345.7 MB/s  -0.06% compression (the devices are True
+[375/510] qmcpack                  zip-CPU_GPU-8k             0.63s    993.8 MB/s  -0.06% compression (the devices are True
+[376/510] qmcpack                  zip-CPU-16k                0.49s   1293.5 MB/s  -0.03% compression (the devices are True
+[377/510] qmcpack                  zip-GPU-16k                1.97s    319.6 MB/s  -0.03% no single stage (well balanc True
+[378/510] qmcpack                  zip-CPU_GPU-16k            0.67s    940.2 MB/s  -0.03% writing the ZIP to disk      True
+[379/510] qmcpack                  zip-CPU-32k                0.48s   1319.3 MB/s  -0.01% writing the ZIP to disk      True
+[380/510] qmcpack                  zip-GPU-32k                2.23s    282.5 MB/s  -0.01% no single stage (well balanc True
+[381/510] qmcpack                  zip-CPU_GPU-32k            0.74s    852.8 MB/s  -0.01% compression (the devices are True
+[382/510] qmcpack                  zip-CPU-64k                0.57s   1108.7 MB/s  -0.01% writing the ZIP to disk      True
+[383/510] qmcpack                  zip-GPU-64k                2.72s    231.8 MB/s  -0.01% no single stage (well balanc True
+[384/510] qmcpack                  zip-CPU_GPU-64k            0.82s    766.5 MB/s  -0.01% compression (the devices are True
+[385/510] qmcpack                  zip-CPU-128k               0.59s   1071.3 MB/s  -0.01% writing the ZIP to disk      True
+[386/510] qmcpack                  zip-GPU-128k               2.87s    220.0 MB/s  -0.01% no single stage (well balanc True
+[387/510] qmcpack                  zip-CPU_GPU-128k           1.06s    595.7 MB/s  -0.01% no single stage (well balanc True
+[388/510] qmcpack                  zip-CPU-256k               0.61s   1036.5 MB/s  -0.01% no single stage (well balanc True
+[389/510] qmcpack                  zip-GPU-256k               3.09s    204.0 MB/s  -0.01% no single stage (well balanc True
+[390/510] qmcpack                  zip-CPU_GPU-256k           1.45s    436.2 MB/s  -0.01% no single stage (well balanc True
+[391/510] qmcpack                  zip-CPU-512k               0.76s    833.0 MB/s  -0.01% no single stage (well balanc True
+[392/510] qmcpack                  zip-GPU-512k               3.25s    193.8 MB/s  -0.01% no single stage (well balanc True
+[393/510] qmcpack                  zip-CPU_GPU-512k           2.32s    272.3 MB/s  -0.01% no single stage (well balanc True
+[394/510] qmcpack                  zip-CPU-1024k              0.96s    653.7 MB/s  -0.01% no single stage (well balanc True
+[395/510] qmcpack                  zip-GPU-1024k              3.91s    161.4 MB/s  -0.01% no single stage (well balanc True
+[396/510] qmcpack                  zip-CPU_GPU-1024k          3.97s    158.8 MB/s  -0.01% no single stage (well balanc True
+[397/510] s3d                      zip-CPU-1k                64.15s    857.4 MB/s   7.52% compression (the devices are True
+[398/510] s3d                      zip-GPU-1k               124.03s    443.4 MB/s   7.52% compression (the devices are True
+[399/510] s3d                      zip-CPU_GPU-1k            65.58s    838.6 MB/s   7.52% compression (the devices are True
+[400/510] s3d                      zip-CPU-2k                62.28s    883.1 MB/s   7.54% compression (the devices are True
+[401/510] s3d                      zip-GPU-2k               121.89s    451.2 MB/s   7.54% compression (the devices are True
+[402/510] s3d                      zip-CPU_GPU-2k            62.85s    875.1 MB/s   7.54% reading the source files fro True
+[403/510] s3d                      zip-CPU-4k                64.80s    848.7 MB/s   7.58% reading the source files fro True
+[404/510] s3d                      zip-GPU-4k               119.39s    460.7 MB/s   7.58% compression (the devices are True
+[405/510] s3d                      zip-CPU_GPU-4k            66.22s    830.6 MB/s   7.58% reading the source files fro True
+[406/510] s3d                      zip-CPU-8k                63.00s    873.0 MB/s   7.65% reading the source files fro True
+[407/510] s3d                      zip-GPU-8k               123.80s    444.3 MB/s   7.65% compression (the devices are True
+[408/510] s3d                      zip-CPU_GPU-8k            78.92s    696.9 MB/s   7.65% reading the source files fro True
+[409/510] s3d                      zip-CPU-16k               63.05s    872.4 MB/s   7.67% reading the source files fro True
+[410/510] s3d                      zip-GPU-16k              118.76s    463.1 MB/s   7.67% compression (the devices are True
+[411/510] s3d                      zip-CPU_GPU-16k           70.71s    777.8 MB/s   7.67% reading the source files fro True
+[412/510] s3d                      zip-CPU-32k               62.80s    875.7 MB/s   7.67% reading the source files fro True
+[413/510] s3d                      zip-GPU-32k              119.45s    460.4 MB/s   7.67% compression (the devices are True
+[414/510] s3d                      zip-CPU_GPU-32k           68.98s    797.4 MB/s   7.67% reading the source files fro True
+[415/510] s3d                      zip-CPU-64k               63.19s    870.3 MB/s   7.66% writing the ZIP to disk      True
+[416/510] s3d                      zip-GPU-64k              122.15s    450.3 MB/s   7.66% compression (the devices are True
+[417/510] s3d                      zip-CPU_GPU-64k           63.76s    862.7 MB/s   7.66% reading the source files fro True
+[418/510] s3d                      zip-CPU-128k              89.20s    616.6 MB/s   7.65% writing the ZIP to disk      True
+[419/510] s3d                      zip-GPU-128k             138.05s    398.4 MB/s   7.65% compression (the devices are True
+[420/510] s3d                      zip-CPU_GPU-128k          65.30s    842.2 MB/s   7.65% reading the source files fro True
+[421/510] s3d                      zip-CPU-256k              70.67s    778.3 MB/s   7.65% writing the ZIP to disk      True
+[422/510] s3d                      zip-GPU-256k             150.75s    364.9 MB/s   7.65% compression (the devices are True
+[423/510] s3d                      zip-CPU_GPU-256k          68.33s    804.9 MB/s   7.65% reading the source files fro True
+[424/510] s3d                      zip-CPU-512k              84.73s    649.1 MB/s   7.64% reading the source files fro True
+[425/510] s3d                      zip-GPU-512k             156.55s    351.3 MB/s   7.64% compression (the devices are True
+[426/510] s3d                      zip-CPU_GPU-512k          70.68s    778.2 MB/s   7.64% reading the source files fro True
+[427/510] s3d                      zip-CPU-1024k             64.58s    851.6 MB/s   7.64% reading the source files fro True
+[428/510] s3d                      zip-GPU-1024k            161.67s    340.2 MB/s   7.64% compression (the devices are True
+[429/510] s3d                      zip-CPU_GPU-1024k         72.38s    759.9 MB/s   7.64% reading the source files fro True
+[430/510] scale-letkf              zip-CPU-1k                 7.36s   1841.4 MB/s  11.46% compression (the devices are True
+[431/510] scale-letkf              zip-GPU-1k                28.88s    469.0 MB/s  11.46% compression (the devices are True
+[432/510] scale-letkf              zip-CPU_GPU-1k             9.56s   1417.3 MB/s  11.46% compression (the devices are True
+[433/510] scale-letkf              zip-CPU-2k                 9.62s   1408.7 MB/s  11.85% compression (the devices are True
+[434/510] scale-letkf              zip-GPU-2k                28.24s    479.6 MB/s  11.85% compression (the devices are True
+[435/510] scale-letkf              zip-CPU_GPU-2k             9.94s   1362.8 MB/s  11.85% compression (the devices are True
+[436/510] scale-letkf              zip-CPU-4k                 9.98s   1357.7 MB/s  12.10% compression (the devices are True
+[437/510] scale-letkf              zip-GPU-4k                27.83s    486.8 MB/s  12.10% compression (the devices are True
+[438/510] scale-letkf              zip-CPU_GPU-4k            10.23s   1324.1 MB/s  12.10% writing the ZIP to disk      True
+[439/510] scale-letkf              zip-CPU-8k                10.18s   1330.6 MB/s  12.34% compression (the devices are True
+[440/510] scale-letkf              zip-GPU-8k                31.49s    430.3 MB/s  12.34% compression (the devices are True
+[441/510] scale-letkf              zip-CPU_GPU-8k            25.76s    526.0 MB/s  12.34% writing the ZIP to disk      True
+[442/510] scale-letkf              zip-CPU-16k               24.89s    544.2 MB/s  12.46% writing the ZIP to disk      True
+[443/510] scale-letkf              zip-GPU-16k               27.36s    495.2 MB/s  12.46% compression (the devices are True
+[444/510] scale-letkf              zip-CPU_GPU-16k           14.68s    922.8 MB/s  12.46% writing the ZIP to disk      True
+[445/510] scale-letkf              zip-CPU-32k                9.05s   1497.0 MB/s  12.51% writing the ZIP to disk      True
+[446/510] scale-letkf              zip-GPU-32k               27.65s    490.0 MB/s  12.51% compression (the devices are True
+[447/510] scale-letkf              zip-CPU_GPU-32k           10.25s   1321.6 MB/s  12.51% writing the ZIP to disk      True
+[448/510] scale-letkf              zip-CPU-64k                9.16s   1479.8 MB/s  12.53% writing the ZIP to disk      True
+[449/510] scale-letkf              zip-GPU-64k               28.83s    470.0 MB/s  12.53% compression (the devices are True
+[450/510] scale-letkf              zip-CPU_GPU-64k           10.15s   1334.9 MB/s  12.53% writing the ZIP to disk      True
+[451/510] scale-letkf              zip-CPU-128k               9.32s   1452.9 MB/s  12.53% writing the ZIP to disk      True
+[452/510] scale-letkf              zip-GPU-128k              32.50s    416.8 MB/s  12.53% compression (the devices are True
+[453/510] scale-letkf              zip-CPU_GPU-128k          10.66s   1270.7 MB/s  12.53% writing the ZIP to disk      True
+[454/510] scale-letkf              zip-CPU-256k              10.16s   1333.2 MB/s  12.52% writing the ZIP to disk      True
+[455/510] scale-letkf              zip-GPU-256k              35.98s    376.5 MB/s  12.52% compression (the devices are True
+[456/510] scale-letkf              zip-CPU_GPU-256k          11.17s   1212.7 MB/s  12.52% writing the ZIP to disk      True
+[457/510] scale-letkf              zip-CPU-512k              10.20s   1327.9 MB/s  12.50% writing the ZIP to disk      True
+[458/510] scale-letkf              zip-GPU-512k              37.52s    361.0 MB/s  12.50% compression (the devices are True
+[459/510] scale-letkf              zip-CPU_GPU-512k          11.50s   1178.3 MB/s  12.50% writing the ZIP to disk      True
+[460/510] scale-letkf              zip-CPU-1024k             13.47s   1005.7 MB/s  12.47% writing the ZIP to disk      True
+[461/510] scale-letkf              zip-GPU-1024k             39.93s    339.3 MB/s  12.47% compression (the devices are True
+[462/510] scale-letkf              zip-CPU_GPU-1024k         17.92s    755.9 MB/s  12.47% reading the source files fro True
+[463/510] xgc                      zip-CPU-1k                 1.68s   1823.9 MB/s  14.85% compression (the devices are True
+[464/510] xgc                      zip-GPU-1k                 6.35s    483.0 MB/s  14.85% compression (the devices are True
+[465/510] xgc                      zip-CPU_GPU-1k             2.00s   1530.7 MB/s  14.85% compression (the devices are True
+[466/510] xgc                      zip-CPU-2k                 1.69s   1817.3 MB/s  15.13% compression (the devices are True
+[467/510] xgc                      zip-GPU-2k                 6.32s    485.4 MB/s  15.13% compression (the devices are True
+[468/510] xgc                      zip-CPU_GPU-2k             1.95s   1574.2 MB/s  15.13% compression (the devices are True
+[469/510] xgc                      zip-CPU-4k                 1.82s   1681.4 MB/s  15.24% compression (the devices are True
+[470/510] xgc                      zip-GPU-4k                 6.41s    478.5 MB/s  15.24% compression (the devices are True
+[471/510] xgc                      zip-CPU_GPU-4k             2.02s   1515.3 MB/s  15.24% compression (the devices are True
+[472/510] xgc                      zip-CPU-8k                 1.96s   1567.6 MB/s  15.26% compression (the devices are True
+[473/510] xgc                      zip-GPU-8k                 6.53s    469.4 MB/s  15.26% compression (the devices are True
+[474/510] xgc                      zip-CPU_GPU-8k             2.01s   1527.2 MB/s  15.26% compression (the devices are True
+[475/510] xgc                      zip-CPU-16k                1.79s   1710.4 MB/s  15.19% compression (the devices are True
+[476/510] xgc                      zip-GPU-16k                6.74s    455.2 MB/s  15.19% compression (the devices are True
+[477/510] xgc                      zip-CPU_GPU-16k            2.01s   1525.4 MB/s  15.19% compression (the devices are True
+[478/510] xgc                      zip-CPU-32k                1.86s   1653.5 MB/s  14.98% writing the ZIP to disk      True
+[479/510] xgc                      zip-GPU-32k                7.02s    437.0 MB/s  14.98% compression (the devices are True
+[480/510] xgc                      zip-CPU_GPU-32k            2.07s   1484.3 MB/s  14.98% writing the ZIP to disk      True
+[481/510] xgc                      zip-CPU-64k                2.11s   1450.2 MB/s  14.51% writing the ZIP to disk      True
+[482/510] xgc                      zip-GPU-64k                7.67s    399.8 MB/s  14.51% compression (the devices are True
+[483/510] xgc                      zip-CPU_GPU-64k            2.16s   1418.8 MB/s  14.51% writing the ZIP to disk      True
+[484/510] xgc                      zip-CPU-128k               2.33s   1318.0 MB/s  13.54% writing the ZIP to disk      True
+[485/510] xgc                      zip-GPU-128k               8.72s    351.8 MB/s  13.54% compression (the devices are True
+[486/510] xgc                      zip-CPU_GPU-128k           2.33s   1314.2 MB/s  13.54% writing the ZIP to disk      True
+[487/510] xgc                      zip-CPU-256k               2.07s   1482.6 MB/s  13.30% writing the ZIP to disk      True
+[488/510] xgc                      zip-GPU-256k               9.75s    314.6 MB/s  13.30% compression (the devices are True
+[489/510] xgc                      zip-CPU_GPU-256k           2.82s   1089.3 MB/s  13.30% writing the ZIP to disk      True
+[490/510] xgc                      zip-CPU-512k               2.52s   1216.7 MB/s  13.30% writing the ZIP to disk      True
+[491/510] xgc                      zip-GPU-512k              10.13s    302.7 MB/s  13.30% compression (the devices are True
+[492/510] xgc                      zip-CPU_GPU-512k           4.09s    750.1 MB/s  13.30% no single stage (well balanc True
+[493/510] xgc                      zip-CPU-1024k              9.12s    336.4 MB/s  13.29% writing the ZIP to disk      True
+[494/510] xgc                      zip-GPU-1024k             11.10s    276.4 MB/s  13.29% writing the ZIP to disk      True
+[495/510] xgc                      zip-CPU_GPU-1024k          5.25s    584.0 MB/s  13.29% no single stage (well balanc True
+[496/510] basilisk-turbulence      win-explorer-zip        1949.43s     23.7 MB/s   8.72%                              True
+[497/510] brown-samples            win-explorer-zip          28.91s     27.9 MB/s  31.10%                              True
+[498/510] cesm-atm                 win-explorer-zip         952.79s     27.6 MB/s  23.98%                              True
+[499/510] exaalt                   win-explorer-zip         191.99s     23.1 MB/s  19.08%                              True
+[500/510] exafel                   win-explorer-zip         451.98s     23.0 MB/s  25.27%                              True
+[501/510] hacc                     win-explorer-zip        8857.84s     17.0 MB/s  30.36%                              True
+[502/510] hurricane-isabel         win-explorer-zip        2712.20s     34.4 MB/s  41.53%                              True
+[503/510] miranda                  win-explorer-zip        3031.04s     39.0 MB/s  54.70%                              True
+[504/510] nstx-gpi                 win-explorer-zip         162.60s     27.3 MB/s  61.65%                              True
+[505/510] nwchem                   win-explorer-zip         642.49s     30.2 MB/s   5.52%                              True
+[506/510] nyx                      win-explorer-zip         278.12s     23.2 MB/s  10.18%                              True
+[507/510] qmcpack                  win-explorer-zip          22.55s     28.0 MB/s   6.80%                              True
+[508/510] s3d                      win-explorer-zip        1905.47s     28.9 MB/s  15.48%                              True
+[509/510] scale-letkf              win-explorer-zip         536.08s     25.3 MB/s  25.77%                              True
+[510/510] xgc                      win-explorer-zip          95.93s     32.0 MB/s  19.13%                              True
+== all runs done

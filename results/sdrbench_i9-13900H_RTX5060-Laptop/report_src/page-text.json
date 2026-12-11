@@ -1,0 +1,24 @@
+{
+ "machine": "SDRBench, 15 datasets, 551.8 GB in 3,001 files &middot; Acer Nitro ANV15-52 &middot; Intel Core i9-13900H (14 cores, 20 threads) &middot; NVIDIA GeForce RTX 5060 Laptop GPU (8 GB) &middot; 32 GiB RAM &middot; one 1 TB Kingston NVMe &middot; Windows 11 Home 10.0.26300",
+ "how_tested": "<b>PC:</b> Acer Nitro ANV15-52, Intel Core i9-13900H (14 cores / 20 threads; oclzip used 17 CPU threads), NVIDIA GeForce RTX 5060 Laptop GPU (8 GB, driver 32.0.16.2147), 32 GiB RAM (2 modules, 3200 MT/s), one Kingston NVMe OM8PGP41024Q-AA (1 TB), Windows 11 Home 10.0.26300. <b>iGPU excluded:</b> the integrated Intel Iris Xe GPU was left out on purpose; no run used it and <code>--device ALL</code> was not used. <b>Code:</b> the local copy of oclzip, built before these runs; not downloaded from GitHub. <b>Data:</b> all 15 SDRBench datasets. 13 came from the Hugging Face mirror (sdrbench/&lt;name&gt;): every file was written as .part and kept only when its size matched and, for every LFS file, its SHA-256 matched the published lfs.oid. NSTX GPI and Brown Samples came from the SDRBench Globus server (size checked); Brown was unpacked with Python tarfile filter=\"data\" and the .tar.gz deleted. HACC region 5 (multi-timesteps/4507) is missing: it returns HTTP 404 on the SDRBench server and is not on the mirror, so HACC has 1,547 files (150.2 GB). No file or folder name had <code>..</code> or non-ASCII characters, so nothing was renamed. Nothing downloaded was ever run. <b>Drive:</b> this PC has one drive, so data and archives were on the same NVMe (C:&#92;SDRBench). There was not room for all 551.8 GB at once, so HACC was downloaded and run first (its 33 oclzip runs and its Windows ZIP, 4&ndash;5 Dec 2026), its results saved and its data deleted; then the other 14 datasets were downloaded and run (5&ndash;6 Dec). No download ran during any run. <b>Runs:</b> <code>oclzip compress</code> (ZIP only, no .ocpk) on each dataset folder at 11 chunk sizes (1 KiB to 1 MiB) on CPU, GPU and CPU + GPU, one run per cell, one compression at a time, each archive deleted after its run. <b>Windows' own ZIP:</b> Explorer's Send to &gt; Compressed (zipped) folder (zipfldr.dll), scripted with winbuiltin.ps1 and timed inside PowerShell, after all oclzip runs of the same batch, with TEMP and TMP on the data drive (cleared after each run) and a stop after 3 minutes without CPU use (never needed). <b>Checks:</b> at each chunk size the CPU, GPU and CPU + GPU archives were compared by CRC-32 of the whole file and had to be byte-identical; the CPU ZIPs of the 8 datasets up to 16 GiB were fully decompressed with every member's CRC checked; every ZIP had to list exactly one entry per source file.",
+ "reps": "one run per cell",
+ "first_col": "dataset",
+ "replace": {
+  "<title>oclzip Collections Matrix</title>": "<title>oclzip on SDRBench</title>",
+  "oclzip on real collections: CPU, GPU and CPU + GPU": "oclzip on the SDRBench datasets: CPU, GPU and CPU + GPU",
+  "its fastest setting on that collection": "its fastest setting on that dataset",
+  "ZIP speed by source": "ZIP speed by dataset",
+  "for each source is highlighted": "for each dataset is highlighted",
+  "Every option, one source at a time": "Every option, one dataset at a time",
+  "The fastest option for the source is highlighted": "The fastest option for the dataset is highlighted",
+  "<p class=\"note\"><b>PC:</b>": "<section><h2>How it was tested</h2><p class=\"note\"><b>PC:</b>",
+  "every ZIP had to list exactly one entry per source file.</p>": "every ZIP had to list exactly one entry per source file.</p></section>",
+  "--bg:#f6f7f8; --surface:#ffffff; --fg:#1b2127; --muted:#5b6670; --line:#dde2e6;\n  --cpu:#2f6fb3; --gpu:#3d9a5c; --igpu:#178f97; --cpu-igpu:#6a5acd; --cpu-gpu:#c0457a; --igpu-gpu:#8c7a12; --all:#c46a1f; --ocpk:#6b7682;\n  --best:#e8f1fb; --ok:#2e7d4f;": "--bg:#12161a; --surface:#1a2026; --fg:#e4e8eb; --muted:#93a0ab; --line:#2c353d;\n  --cpu:#6ea7e6; --gpu:#6cc58b; --igpu:#4fc3cb; --cpu-igpu:#a197ef; --cpu-gpu:#eb7fab; --igpu-gpu:#d2bd4c; --all:#eb9a55; --ocpk:#a3adb6;\n  --best:#1d2c3c; --ok:#6cc58b; color-scheme:dark;",
+  "@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){": "@media (prefers-color-scheme:dark){:root{"
+ },
+ "devnames": {
+  "CPU": "13th Gen Intel(R) Core(TM) i9-13900H",
+  "GPU": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "CPU_GPU": "13th Gen Intel(R) Core(TM) i9-13900H + NVIDIA GeForce RTX 5060 Laptop GPU"
+ }
+}

@@ -6,3 +6,6 @@ __pycache__/
 *.jsonl
 .tools/
 bench_out/
+
+# keep the raw benchmark records of the paper
+!results/**/*.jsonl

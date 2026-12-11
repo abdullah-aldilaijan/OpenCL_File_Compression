@@ -1,0 +1,225 @@
+<meta charset="utf-8">
+<title>oclzip Collections Matrix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: one reading column; wide tables scroll in their own box. Device colors are fixed across every table. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b2127; --muted:#5b6670; --line:#dde2e6;
+  --cpu:#2f6fb3; --gpu:#3d9a5c; --igpu:#178f97; --cpu-igpu:#6a5acd; --cpu-gpu:#c0457a; --igpu-gpu:#8c7a12; --all:#c46a1f; --ocpk:#6b7682;
+  --best:#e8f1fb; --ok:#2e7d4f;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161a; --surface:#1a2026; --fg:#e4e8eb; --muted:#93a0ab; --line:#2c353d;
+  --cpu:#6ea7e6; --gpu:#6cc58b; --igpu:#4fc3cb; --cpu-igpu:#a197ef; --cpu-gpu:#eb7fab; --igpu-gpu:#d2bd4c; --all:#eb9a55; --ocpk:#a3adb6;
+  --best:#1d2c3c; --ok:#6cc58b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161a; --surface:#1a2026; --fg:#e4e8eb; --muted:#93a0ab; --line:#2c353d;
+  --cpu:#6ea7e6; --gpu:#6cc58b; --igpu:#4fc3cb; --cpu-igpu:#a197ef; --cpu-gpu:#eb7fab; --igpu-gpu:#d2bd4c; --all:#eb9a55; --ocpk:#a3adb6;
+  --best:#1d2c3c; --ok:#6cc58b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);margin:0}
+main{max-width:1180px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1{font:600 2rem/1.15 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:600 1.3rem/1.2 var(--display);margin:0 0 6px;text-wrap:balance}
+p{margin:0;max-width:72ch}
+.sub{color:var(--muted);margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font:500 13px var(--mono)}
+.facts span b{color:var(--ok);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--muted)}
+section{display:grid;gap:12px;min-width:0}
+ul.find{margin:0;padding-left:20px;display:grid;gap:6px;max-width:76ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.ctrl button{font:500 13px var(--mono);padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:4px;cursor:pointer}
+.ctrl button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ctrl button:focus-visible{outline:2px solid var(--cpu);outline-offset:2px}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 11.5px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);vertical-align:bottom}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);text-align:right}
+.cell{display:grid;grid-template-columns:3.6em 1fr;gap:6px;align-items:center;min-width:112px}
+.cell span{font-family:var(--mono);text-align:right}
+.cell small{grid-column:1/-1;font:12px var(--mono);color:var(--muted);text-align:right;margin-top:-4px}
+.bar{height:8px;border-radius:2px;background:var(--c);opacity:.85}
+td.best{background:var(--best)}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.split{display:flex;height:12px;border-radius:2px;overflow:hidden;min-width:180px}
+.split i{display:block;height:100%;background:var(--c)}
+.note{font-size:13px;color:var(--muted);max-width:80ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid2>div{min-width:0}
+h3{font:600 13px var(--sans);margin:0 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+@media (prefers-reduced-motion:no-preference){.bar{transition:width .25s ease}}
+.muted{color:var(--muted)}
+</style>
+
+<main>
+<header>
+  <h1>oclzip test matrix: real folders on every device set</h1>
+  <p class="sub">Intel Core i7-10700K (8 cores, 16 threads) · NVIDIA GeForce RTX 2070 SUPER · 32 GB DDR4-3200 · Windows 11 Enterprise (build 26300) · 4 real folders, ZIP only, every chunk size from 1 KiB to 1 MiB on CPU, GPU and CPU+GPU, plus Windows' own ZIP</p>
+  <div class="legend" id="legend"></div>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section>
+  <h2>What the runs show</h2>
+  <ul class="find">
+<li><b>The CPU alone was the fastest device set on every collection.</b> Best CPU runs: Collection 1 at 1,670 MB/s (128 KiB), Collection 2 at 1,792 MB/s (1 KiB), Collection 3 at 1,037 MB/s (1 KiB) and Collection 4 at 912 MB/s (4 KiB).</li>
+<li><b>Adding the GPU to the CPU did not make it faster.</b> In CPU+GPU runs the RTX 2070 SUPER took 15–31% of the chunks, and the best CPU+GPU time was within 1–3% of the best CPU time on Collections 1, 3 and 4 (3.43 s vs 3.34 s, 63.7 s vs 61.7 s, 122.5 s vs 121.6 s). On Collection 2 the best CPU+GPU run (14.4 s) matched the CPU's other runs (14.4–15.6 s); only the CPU's single 1 KiB run was faster (9.1 s).</li>
+<li><b>The GPU alone was the slowest set everywhere</b>: at best 734, 732, 604 and 519 MB/s on Collections 1–4, always at 32 KiB chunks. Larger chunks slowed it down: at 1 MiB it reached only 239–435 MB/s. In 42 of its 44 runs oclzip reported compression itself as the bottleneck.</li>
+<li><b>Bigger chunks save more space, but only up to about 64 KiB.</b> From 1 KiB to the best chunk size the space saved rose from 45.6% to 58.3% (Collection 1), 42.6% to 49.6% (Collection 2), 33.2% to 36.9% (Collection 3) and 17.0% to 18.7% (Collection 4). Going past 64 KiB added less than half a percentage point on any collection.</li>
+<li><b>Every ZIP was identical across device sets.</b> All 44 groups (4 collections × 11 chunk sizes) gave byte-identical archives on CPU, GPU and CPU+GPU (same CRC-32). The 22 CPU ZIPs of Collections 1 and 2 were fully decompressed and every file's CRC checked, and all 132 ZIPs held one entry per source file.</li>
+<li><b>oclzip was 24–41× faster than Windows' own ZIP, which saved more space.</b> Explorer's "Compressed (zipped) folder" ran at 37–44 MB/s; oclzip's fastest setting was 40× faster on Collection 1, 41× on Collection 2, 25× on Collection 3 and 24× on Collection 4. Explorer's ZIPs were smaller: 10.6, 9.0, 7.1 and 4.2 percentage points more saved than oclzip's best chunk size on Collections 1–4.</li>
+<li><b>The source size changed the bottleneck.</b> Collections 1 and 2 were read from the file cache. Collections 3 and 4 (59.5 and 103.2 GiB) do not fit in the 32 GB of RAM, so every run read them from the NVMe drive while writing the ZIP to the same drive. The best CPU speed fell from 1,670–1,792 MB/s on the first two to 912–1,037 MB/s on the last two, and 35 of the 44 CPU and CPU+GPU runs there named reading the source or writing the ZIP as the limit.</li>
+<li><b>One run per cell, so some cells are outliers.</b> Clear examples: Collection 1 CPU+GPU at 4 KiB (47.0 s against about 4 s for its neighbours), Collection 1 CPU at 16 KiB (8.4 s against 3.3–3.7 s), and Collection 3 CPU at 2 KiB (109.6 s against 62–72 s). Compare device sets across several chunk sizes rather than reading any single cell.</li>
+
+  </ul>
+</section>
+
+<section>
+  <h2>ZIP speed by source</h2>
+  <p class="note">MB/s, total wall time including OpenCL start-up (one run per cell). The fastest device set for each source is highlighted.</p>
+  <div class="ctrl" role="group" aria-label="ZIP chunk size">Chunk size:<span id="chunkBtns" style="display:contents"></span></div>
+  <div class="scroll"><table id="speed"></table></div>
+</section>
+
+<section>
+  <h2>Who did the work</h2>
+  <p class="note">Share of chunks each device compressed when devices work together on one ZIP. Every device takes the next batch as soon as it is free, so a faster device does more.</p>
+  <div class="ctrl" role="group" aria-label="ZIP chunk size for work split">Chunk size:<span id="splitBtns" style="display:contents"></span></div>
+  <div class="scroll"><table id="split"></table></div>
+</section>
+
+<section>
+  <h2>Against Windows' own ZIP</h2>
+  <p class="note">Windows ZIP is Explorer's "Send to &gt; Compressed (zipped) folder" (zipfldr.dll), scripted, timed inside PowerShell. oclzip is its fastest device set and chunk size for that collection.</p>
+  <div class="scroll"><table id="win"></table></div>
+</section>
+
+<section>
+  <h2>Space saved by chunk size</h2>
+  <p class="note">Every device set writes the same ZIP at a given chunk size, so space saved depends only on the chunk size.</p>
+  <div class="scroll"><table id="saved"></table></div>
+</section>
+
+<section>
+  <h2>Every option, one source at a time</h2>
+  <p class="note">MB/s with the wall time under each bar. The fastest option for the source is highlighted.</p>
+  <div class="ctrl" role="group" aria-label="Source"><span id="srcBtns" style="display:contents"></span></div>
+  <div class="scroll"><table id="detail"></table></div>
+</section>
+
+<p class="note"><b>PC:</b> Intel Core i7-10700K (8 cores, 16 threads, 3.8 GHz), NVIDIA GeForce RTX 2070 SUPER (driver 32.0.16.2147), 32 GB DDR4-3200 (2 × 16 GB), Windows 11 Enterprise build 26300, HP motherboard 8703. Drives: Crucial P1 2 TB NVMe (E:, test data and archives), WD PC SN520 256 GB NVMe (C:, Windows), Toshiba DT01ACA200 2 TB hard disk (D:). <b>iGPU:</b> left out on purpose, as the test asks; on this PC it is also switched off by the firmware, so OpenCL sees only the CPU and the RTX 2070 SUPER. With one GPU, <code>--device ALL</code> would equal CPU+GPU, so it was not run. <b>Code:</b> oclzip from the USB drive (feat/device-combos with its uncommitted changes), copied locally and built with build.cmd (MSVC, Visual Studio 2022 Build Tools). <b>Data:</b> the 4 collections of the EXPERIMENT folder, copied from the WD Elements USB disk to the Crucial NVMe and checked against it (file count, names and sizes), each compressed as one whole folder. In the local copy 57 names that Windows' ZIP refuses were renamed before the runs (44 in Collection 1, 13 in Collection 2; non-ASCII characters and runs of dots became _), so oclzip and Windows compressed the same files; see renamed_for_windows_zip.csv. <b>Runs:</b> <code>oclzip compress &lt;folder&gt; &lt;zip&gt; --device CPU | NVIDIA GeForce RTX 2070 SUPER | CPU+NVIDIA GeForce RTX 2070 SUPER</code> with <code>OCLZIP_CHUNK_KB</code> = 1 … 1024: 4 collections × 11 chunk sizes × 3 device sets = 132 runs, one run per cell, one compression at a time. Times are wall-clock times of the whole command, OpenCL start-up included. Collections 1 and 2 (up to 16 GiB) were read once before their runs so that every run read them from the file cache; Collections 3 and 4 do not fit in RAM and were read from the NVMe by every run. <b>Archives</b> were written to the same Crucial NVMe as the data, because C: has only a few GB free and D: is a hard disk that would have limited the write speed; each archive was deleted after its run. <b>Checks:</b> a CRC-32 of every archive (identical across device sets at each chunk size), the entry count of every ZIP, and a full decompression of the CPU ZIPs of Collections 1 and 2 with every file's CRC checked. <b>Windows' own ZIP:</b> Explorer's "Send to &gt; Compressed (zipped) folder" (zipfldr.dll), scripted through Shell.Application and timed inside PowerShell, once per collection after all oclzip runs. Explorer builds the whole ZIP in the TEMP folder before moving it to its target, so TEMP was pointed at the Crucial NVMe as well; its time includes that final move. Its ZIPs were checked to open and hold one entry per source file.</p>
+</main>
+
+<script>
+const D = {"sources":[{"key":"Collection 1 - 5.2 GB","label":"Collection 1 - 5.2 GB (25,273 files)","bytes":5585742321,"files":25273,"m":{"zip-CPU-1k":[4.407,1267.5,45.565],"zip-GPU-1k":[9.361,596.7,45.565],"zip-CPU_GPU-1k":[4.399,1269.8,45.565],"zip-CPU-2k":[4.079,1369.5,49.771],"zip-GPU-2k":[8.471,659.4,49.771],"zip-CPU_GPU-2k":[4.015,1391.2,49.771],"zip-CPU-4k":[3.594,1554.3,52.808],"zip-GPU-4k":[7.97,700.8,52.808],"zip-CPU_GPU-4k":[46.974,118.9,52.808],"zip-CPU-8k":[3.671,1521.7,54.88],"zip-GPU-8k":[8.891,628.3,54.88],"zip-CPU_GPU-8k":[9.028,618.7,54.88],"zip-CPU-16k":[8.408,664.3,56.299],"zip-GPU-16k":[8.907,627.1,56.299],"zip-CPU_GPU-16k":[3.528,1583.3,56.299],"zip-CPU-32k":[3.497,1597.5,57.318],"zip-GPU-32k":[7.611,733.9,57.318],"zip-CPU_GPU-32k":[3.426,1630.4,57.318],"zip-CPU-64k":[3.346,1669.2,57.868],"zip-GPU-64k":[8.093,690.2,57.868],"zip-CPU_GPU-64k":[3.733,1496.3,57.868],"zip-CPU-128k":[3.344,1670.3,58.116],"zip-GPU-128k":[8.604,649.2,58.116],"zip-CPU_GPU-128k":[3.966,1408.3,58.116],"zip-CPU-256k":[3.353,1666.0,58.239],"zip-GPU-256k":[10.019,557.5,58.239],"zip-CPU_GPU-256k":[4.642,1203.3,58.239],"zip-CPU-512k":[3.429,1629.1,58.301],"zip-GPU-512k":[14.807,377.2,58.301],"zip-CPU_GPU-512k":[5.987,932.9,58.301],"zip-CPU-1024k":[4.27,1308.2,58.325],"zip-GPU-1024k":[23.372,239.0,58.325],"zip-CPU_GPU-1024k":[9.287,601.4,58.325],"win-explorer-zip":[134.134,41.6,68.897]},"split":{"zip-CPU_GPU-1k":{"NVIDIA GeForce RTX 2070 SUPER":15.1,"CPU (13 threads)":84.9},"zip-CPU_GPU-2k":{"NVIDIA GeForce RTX 2070 SUPER":15.3,"CPU (13 threads)":84.7},"zip-CPU_GPU-4k":{"NVIDIA GeForce RTX 2070 SUPER":22.1,"CPU (13 threads)":77.9},"zip-CPU_GPU-8k":{"NVIDIA GeForce RTX 2070 SUPER":21.8,"CPU (13 threads)":78.2},"zip-CPU_GPU-16k":{"NVIDIA GeForce RTX 2070 SUPER":17.0,"CPU (13 threads)":83.0},"zip-CPU_GPU-32k":{"NVIDIA GeForce RTX 2070 SUPER":17.3,"CPU (13 threads)":82.7},"zip-CPU_GPU-64k":{"NVIDIA GeForce RTX 2070 SUPER":18.2,"CPU (13 threads)":81.8},"zip-CPU_GPU-128k":{"NVIDIA GeForce RTX 2070 SUPER":17.8,"CPU (13 threads)":82.2},"zip-CPU_GPU-256k":{"NVIDIA GeForce RTX 2070 SUPER":17.8,"CPU (13 threads)":82.2},"zip-CPU_GPU-512k":{"NVIDIA GeForce RTX 2070 SUPER":18.4,"CPU (13 threads)":81.6},"zip-CPU_GPU-1024k":{"NVIDIA GeForce RTX 2070 SUPER":17.7,"CPU (13 threads)":82.3}}},{"key":"Collection 2 - 15.3 GB","label":"Collection 2 - 15.3 GB (19,293 files)","bytes":16389916830,"files":19293,"m":{"zip-CPU-1k":[9.149,1791.5,42.569],"zip-GPU-1k":[26.295,623.3,42.569],"zip-CPU_GPU-1k":[23.915,685.3,42.569],"zip-CPU-2k":[15.643,1047.7,44.891],"zip-GPU-2k":[24.561,667.3,44.891],"zip-CPU_GPU-2k":[16.416,998.4,44.891],"zip-CPU-4k":[15.167,1080.7,46.545],"zip-GPU-4k":[23.606,694.3,46.545],"zip-CPU_GPU-4k":[15.415,1063.3,46.545],"zip-CPU-8k":[14.861,1102.9,47.699],"zip-GPU-8k":[23.08,710.1,47.699],"zip-CPU_GPU-8k":[14.43,1135.9,47.699],"zip-CPU-16k":[14.662,1117.9,48.54],"zip-GPU-16k":[22.55,726.8,48.54],"zip-CPU_GPU-16k":[14.394,1138.6,48.54],"zip-CPU-32k":[14.438,1135.2,49.104],"zip-GPU-32k":[22.377,732.4,49.104],"zip-CPU_GPU-32k":[14.555,1126.0,49.104],"zip-CPU-64k":[14.562,1125.5,49.387],"zip-GPU-64k":[23.12,708.9,49.387],"zip-CPU_GPU-64k":[14.734,1112.4,49.387],"zip-CPU-128k":[14.71,1114.2,49.514],"zip-GPU-128k":[24.822,660.3,49.514],"zip-CPU_GPU-128k":[14.408,1137.5,49.514],"zip-CPU-256k":[15.235,1075.8,49.572],"zip-GPU-256k":[27.559,594.7,49.572],"zip-CPU_GPU-256k":[14.768,1109.8,49.572],"zip-CPU-512k":[15.22,1076.9,49.591],"zip-GPU-512k":[32.372,506.3,49.591],"zip-CPU_GPU-512k":[15.75,1040.6,49.591],"zip-CPU-1024k":[15.535,1055.1,49.591],"zip-GPU-1024k":[43.315,378.4,49.591],"zip-CPU_GPU-1024k":[17.76,922.8,49.591],"win-explorer-zip":[376.331,43.6,58.546]},"split":{"zip-CPU_GPU-1k":{"NVIDIA GeForce RTX 2070 SUPER":15.9,"CPU (13 threads)":84.1},"zip-CPU_GPU-2k":{"NVIDIA GeForce RTX 2070 SUPER":16.6,"CPU (13 threads)":83.4},"zip-CPU_GPU-4k":{"NVIDIA GeForce RTX 2070 SUPER":18.0,"CPU (13 threads)":82.0},"zip-CPU_GPU-8k":{"NVIDIA GeForce RTX 2070 SUPER":21.5,"CPU (13 threads)":78.5},"zip-CPU_GPU-16k":{"NVIDIA GeForce RTX 2070 SUPER":24.2,"CPU (13 threads)":75.8},"zip-CPU_GPU-32k":{"NVIDIA GeForce RTX 2070 SUPER":24.8,"CPU (13 threads)":75.2},"zip-CPU_GPU-64k":{"NVIDIA GeForce RTX 2070 SUPER":26.1,"CPU (13 threads)":73.9},"zip-CPU_GPU-128k":{"NVIDIA GeForce RTX 2070 SUPER":24.4,"CPU (13 threads)":75.6},"zip-CPU_GPU-256k":{"NVIDIA GeForce RTX 2070 SUPER":23.5,"CPU (13 threads)":76.5},"zip-CPU_GPU-512k":{"NVIDIA GeForce RTX 2070 SUPER":21.3,"CPU (13 threads)":78.7},"zip-CPU_GPU-1024k":{"NVIDIA GeForce RTX 2070 SUPER":20.8,"CPU (13 threads)":79.2}}},{"key":"Collection 3 - 59.5 GB","label":"Collection 3 - 59.5 GB (114 files)","bytes":63918855021,"files":114,"m":{"zip-CPU-1k":[61.656,1036.7,33.216],"zip-GPU-1k":[114.11,560.1,33.216],"zip-CPU_GPU-1k":[67.579,945.8,33.216],"zip-CPU-2k":[109.619,583.1,34.555],"zip-GPU-2k":[112.152,569.9,34.555],"zip-CPU_GPU-2k":[79.307,806.0,34.555],"zip-CPU-4k":[65.746,972.2,35.443],"zip-GPU-4k":[109.562,583.4,35.443],"zip-CPU_GPU-4k":[67.248,950.5,35.443],"zip-CPU-8k":[63.209,1011.2,36.007],"zip-GPU-8k":[108.423,589.5,36.007],"zip-CPU_GPU-8k":[63.885,1000.5,36.007],"zip-CPU-16k":[72.46,882.1,36.405],"zip-GPU-16k":[113.211,564.6,36.405],"zip-CPU_GPU-16k":[63.98,999.0,36.405],"zip-CPU-32k":[70.121,911.5,36.705],"zip-GPU-32k":[105.805,604.1,36.705],"zip-CPU_GPU-32k":[63.7,1003.4,36.705],"zip-CPU-64k":[64.574,989.9,36.837],"zip-GPU-64k":[108.209,590.7,36.837],"zip-CPU_GPU-64k":[85.101,751.1,36.837],"zip-CPU-128k":[67.75,943.4,36.881],"zip-GPU-128k":[121.016,528.2,36.881],"zip-CPU_GPU-128k":[64.45,991.8,36.881],"zip-CPU-256k":[71.011,900.1,36.88],"zip-GPU-256k":[137.642,464.4,36.88],"zip-CPU_GPU-256k":[65.116,981.6,36.88],"zip-CPU-512k":[70.762,903.3,36.855],"zip-GPU-512k":[137.27,465.6,36.855],"zip-CPU_GPU-512k":[86.184,741.7,36.855],"zip-CPU-1024k":[68.966,926.8,36.806],"zip-GPU-1024k":[146.818,435.4,36.806],"zip-CPU_GPU-1024k":[65.707,972.8,36.806],"win-explorer-zip":[1549.336,41.3,44.02]},"split":{"zip-CPU_GPU-1k":{"NVIDIA GeForce RTX 2070 SUPER":18.4,"CPU (13 threads)":81.6},"zip-CPU_GPU-2k":{"NVIDIA GeForce RTX 2070 SUPER":18.6,"CPU (13 threads)":81.4},"zip-CPU_GPU-4k":{"NVIDIA GeForce RTX 2070 SUPER":24.4,"CPU (13 threads)":75.6},"zip-CPU_GPU-8k":{"NVIDIA GeForce RTX 2070 SUPER":27.2,"CPU (13 threads)":72.8},"zip-CPU_GPU-16k":{"NVIDIA GeForce RTX 2070 SUPER":26.5,"CPU (13 threads)":73.5},"zip-CPU_GPU-32k":{"NVIDIA GeForce RTX 2070 SUPER":26.7,"CPU (13 threads)":73.3},"zip-CPU_GPU-64k":{"NVIDIA GeForce RTX 2070 SUPER":29.2,"CPU (13 threads)":70.8},"zip-CPU_GPU-128k":{"NVIDIA GeForce RTX 2070 SUPER":26.3,"CPU (13 threads)":73.7},"zip-CPU_GPU-256k":{"NVIDIA GeForce RTX 2070 SUPER":26.2,"CPU (13 threads)":73.8},"zip-CPU_GPU-512k":{"NVIDIA GeForce RTX 2070 SUPER":29.4,"CPU (13 threads)":70.6},"zip-CPU_GPU-1024k":{"NVIDIA GeForce RTX 2070 SUPER":26.8,"CPU (13 threads)":73.2}}},{"key":"Collection 4 - 103.2 GB","label":"Collection 4 - 103.2 GB (8,049 files)","bytes":110840151202,"files":8049,"m":{"zip-CPU-1k":[144.078,769.3,16.987],"zip-GPU-1k":[237.07,467.5,16.987],"zip-CPU_GPU-1k":[150.895,734.5,16.987],"zip-CPU-2k":[152.089,728.8,17.606],"zip-GPU-2k":[217.32,510.0,17.606],"zip-CPU_GPU-2k":[197.453,561.3,17.606],"zip-CPU-4k":[121.576,911.7,18.015],"zip-GPU-4k":[231.864,478.0,18.015],"zip-CPU_GPU-4k":[123.107,900.4,18.015],"zip-CPU-8k":[126.972,872.9,18.304],"zip-GPU-8k":[246.942,448.9,18.304],"zip-CPU_GPU-8k":[122.54,904.5,18.304],"zip-CPU-16k":[170.053,651.8,18.509],"zip-GPU-16k":[226.28,489.8,18.509],"zip-CPU_GPU-16k":[130.799,847.4,18.509],"zip-CPU-32k":[145.019,764.3,18.64],"zip-GPU-32k":[213.54,519.1,18.64],"zip-CPU_GPU-32k":[178.514,620.9,18.64],"zip-CPU-64k":[124.126,893.0,18.692],"zip-GPU-64k":[222.504,498.1,18.692],"zip-CPU_GPU-64k":[175.441,631.8,18.692],"zip-CPU-128k":[135.68,816.9,18.696],"zip-GPU-128k":[255.052,434.6,18.696],"zip-CPU_GPU-128k":[123.009,901.1,18.696],"zip-CPU-256k":[152.978,724.5,18.653],"zip-GPU-256k":[290.363,381.7,18.653],"zip-CPU_GPU-256k":[146.662,755.8,18.653],"zip-CPU-512k":[141.848,781.4,18.541],"zip-GPU-512k":[313.403,353.7,18.541],"zip-CPU_GPU-512k":[124.922,887.3,18.541],"zip-CPU-1024k":[160.419,690.9,18.321],"zip-GPU-1024k":[311.793,355.5,18.321],"zip-CPU_GPU-1024k":[127.682,868.1,18.321],"win-explorer-zip":[2967.271,37.4,22.907]},"split":{"zip-CPU_GPU-1k":{"NVIDIA GeForce RTX 2070 SUPER":18.2,"CPU (13 threads)":81.8},"zip-CPU_GPU-2k":{"NVIDIA GeForce RTX 2070 SUPER":18.7,"CPU (13 threads)":81.3},"zip-CPU_GPU-4k":{"NVIDIA GeForce RTX 2070 SUPER":24.2,"CPU (13 threads)":75.8},"zip-CPU_GPU-8k":{"NVIDIA GeForce RTX 2070 SUPER":27.3,"CPU (13 threads)":72.7},"zip-CPU_GPU-16k":{"NVIDIA GeForce RTX 2070 SUPER":26.6,"CPU (13 threads)":73.4},"zip-CPU_GPU-32k":{"NVIDIA GeForce RTX 2070 SUPER":30.6,"CPU (13 threads)":69.4},"zip-CPU_GPU-64k":{"NVIDIA GeForce RTX 2070 SUPER":29.6,"CPU (13 threads)":70.4},"zip-CPU_GPU-128k":{"NVIDIA GeForce RTX 2070 SUPER":26.3,"CPU (13 threads)":73.7},"zip-CPU_GPU-256k":{"NVIDIA GeForce RTX 2070 SUPER":27.9,"CPU (13 threads)":72.1},"zip-CPU_GPU-512k":{"NVIDIA GeForce RTX 2070 SUPER":26.0,"CPU (13 threads)":74.0},"zip-CPU_GPU-1024k":{"NVIDIA GeForce RTX 2070 SUPER":25.8,"CPU (13 threads)":74.2}}}],"runs":132,"failed":0,"verified":22,"groups":44,"mism":0,"winruns":4,"win":{"Collection 1 - 5.2 GB":{"ok":true,"t":134.134,"mbs":41.6,"saved":68.897,"err":"","ocl":{"dev":"CPU","chunk":"128k","t":3.344,"mbs":1670.3,"saved":58.116}},"Collection 2 - 15.3 GB":{"ok":true,"t":376.331,"mbs":43.6,"saved":58.546,"err":"","ocl":{"dev":"CPU","chunk":"1k","t":9.149,"mbs":1791.5,"saved":42.569}},"Collection 3 - 59.5 GB":{"ok":true,"t":1549.336,"mbs":41.3,"saved":44.02,"err":"","ocl":{"dev":"CPU","chunk":"1k","t":61.656,"mbs":1036.7,"saved":33.216}},"Collection 4 - 103.2 GB":{"ok":true,"t":2967.271,"mbs":37.4,"saved":22.907,"err":"","ocl":{"dev":"CPU","chunk":"4k","t":121.576,"mbs":911.7,"saved":18.015}}},"devnames":{"CPU":"i7-10700K","GPU":"RTX 2070 SUPER","CPU_GPU":"CPU + RTX 2070 SUPER"}};
+const DEV = {
+  CPU:["CPU","var(--cpu)"], GPU:["GPU","var(--gpu)"], iGPU:["iGPU","var(--igpu)"],
+  CPU_iGPU:["CPU + iGPU","var(--cpu-igpu)"], CPU_GPU:["CPU + GPU","var(--cpu-gpu)"],
+  iGPU_GPU:["iGPU + GPU","var(--igpu-gpu)"], ALL:["ALL","var(--all)"]};
+const OCPK = "var(--ocpk)";
+const ORDER = Object.keys(DEV);
+const present = p => ORDER.filter(d => D.sources.some(s => Object.keys(s.m).some(k => k.startsWith(p + d + "-"))));
+const ZDEVS = present("zip-");
+const CHUNKS = ["1k","2k","4k","8k","16k","32k","64k","128k","256k","512k","1024k"];
+const gib = b => b >= 2**30 ? (b/2**30).toFixed(b>=10*2**30?1:2)+" GiB" : Math.round(b/2**20)+" MiB";
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const kib = k => k === "1024k" ? "1 MiB" : k.replace("k"," KiB");
+const secs = t => t >= 100 ? t.toFixed(0)+" s" : t >= 10 ? t.toFixed(1)+" s" : t.toFixed(2)+" s";
+function bar(v, max, c, t){ return v == null ? '<span class="note">not run</span>' :
+  `<div class="cell" style="--c:${c}"><span>${Math.round(v).toLocaleString()}</span><div class="bar" style="width:${Math.max(2,100*v/max)}%"></div>${t!=null?`<small>${secs(t)}</small>`:""}</div>`; }
+const M = (s, k, i) => s.m[k] ? s.m[k][i] : null;
+const pct = v => v == null ? "not run" : v.toFixed(2) + "%";
+const head = (d, extra="") => `<th><span class="key" style="--c:${DEV[d][1]}"></span>${esc(DEV[d][0])}${extra}</th>`;
+
+document.getElementById("legend").innerHTML = ZDEVS.map(d => `<span><span class="key" style="--c:${DEV[d][1]}"></span>${esc(DEV[d][0])}${D.devnames && D.devnames[d] ? ": " + esc(D.devnames[d]) : ""}</span>`).join("");
+document.getElementById("facts").innerHTML =
+  `<span>${D.runs.toLocaleString()} oclzip runs, <b>${D.failed} failed</b></span><span>${D.verified.toLocaleString()} archives fully verified</span>` +
+  `<span>${D.groups} identity groups across device sets, <b>${D.mism} differ</b></span>` + (D.winruns ? `<span>${D.winruns} Windows ZIP runs</span>` : "");
+
+let chunk = "32k", schunk = "32k", srcKey = D.sources[0].key;
+function buttons(id, items, cur, set){
+  const el = document.getElementById(id);
+  el.innerHTML = items.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (b) set(b.dataset.k); };
+}
+const has = (pre, list) => list.filter(x => D.sources.some(s => Object.keys(s.m).some(k => k.startsWith(pre) && k.endsWith("-" + x))));
+function speedTable(id, cols){  // cols: [headerHtml, mode, color]
+  const vals = D.sources.map(s => cols.map(c => M(s, c[1], 1)));
+  const max = Math.max(...vals.flat().filter(v => v != null));
+  let h = `<thead><tr><th>Source</th><th>Size</th>${cols.map(c=>c[0]).join("")}</tr></thead><tbody>`;
+  D.sources.forEach((s, r) => {
+    const best = Math.max(...vals[r].filter(v => v != null));
+    h += `<tr><td>${esc(s.label)}</td><td class="num">${gib(s.bytes)}</td>` +
+      vals[r].map((v,i) => `<td class="${v===best?'best':''}">${bar(v,max,cols[i][2])}</td>`).join("") + `</tr>`;
+  });
+  document.getElementById(id).innerHTML = h + "</tbody>";
+}
+function renderSpeed(){
+  buttons("chunkBtns", has("zip-", CHUNKS).map(k=>[k,kib(k)]), chunk, k=>{chunk=k;renderSpeed();});
+  speedTable("speed", ZDEVS.map(d => [head(d, " MB/s"), `zip-${d}-${chunk}`, DEV[d][1]]));
+}
+function renderSplit(){
+  buttons("splitBtns", has("zip-", CHUNKS).map(k=>[k,kib(k)]), schunk, k=>{schunk=k;renderSplit();});
+  const multi = ZDEVS.filter(d => d.includes("_") || d === "ALL");
+  const part = n => /NVIDIA|GeForce|Radeon RX|Arc A/i.test(n) ? "GPU" : /^CPU/.test(n) ? "CPU" : "iGPU";
+  let h = `<thead><tr><th>Source</th>${multi.map(d => head(d)).join("")}</tr></thead><tbody>`;
+  for (const s of D.sources){
+    h += `<tr><td>${esc(s.label)}</td>` + multi.map(d => {
+      const sp = s.split && s.split[`zip-${d}-${schunk}`];
+      if (!sp) return `<td class="note">not run</td>`;
+      const segs = Object.entries(sp).map(([n,p]) => [part(n), p, n]);
+      const title = segs.map(([k,p,n]) => `${n}: ${p.toFixed(1)}%`).join("\n");
+      return `<td title="${esc(title)}"><div class="split">${segs.map(([k,p]) => `<i style="--c:${DEV[k][1]};width:${p}%"></i>`).join("")}</div>` +
+        `<small class="note">${segs.map(([k,p]) => `${DEV[k][0]} ${Math.round(p)}%`).join(" · ")}</small></td>`;
+    }).join("") + "</tr>";
+  }
+  document.getElementById("split").innerHTML = h + "</tbody>";
+}
+function renderWin(){
+  const rows = D.sources.filter(s => D.win[s.key]);
+  if (!rows.length){ document.getElementById("win").closest("section").hidden = true; return; }
+  let h = `<thead><tr><th>Collection</th><th>Size</th><th style="text-align:right">Windows time</th><th style="text-align:right">Windows MB/s</th><th style="text-align:right">Windows saved</th>` +
+    `<th>oclzip fastest</th><th style="text-align:right">oclzip time</th><th style="text-align:right">oclzip MB/s</th><th style="text-align:right">oclzip saved</th><th style="text-align:right">oclzip is</th></tr></thead><tbody>`;
+  for (const s of rows){
+    const w = D.win[s.key];
+    const fast = w.ocl ? `<span class="key" style="--c:${DEV[w.ocl.dev][1]}"></span>${esc(DEV[w.ocl.dev][0])}, ${kib(w.ocl.chunk)}` : "";
+    h += `<tr><td>${esc(s.label)}</td><td class="num">${gib(s.bytes)}</td>` +
+      (w.ok ? `<td class="num">${secs(w.t)}</td><td class="num">${Math.round(w.mbs).toLocaleString()}</td><td class="num">${pct(w.saved)}</td>`
+            : `<td colspan="3" class="muted">failed: ${esc(w.err||"")}</td>`) +
+      `<td>${fast}</td><td class="num">${w.ocl?secs(w.ocl.t):""}</td><td class="num">${w.ocl?Math.round(w.ocl.mbs).toLocaleString():""}</td><td class="num">${w.ocl?pct(w.ocl.saved):""}</td>` +
+      `<td class="num"><b>${w.ok&&w.ocl?(w.t/w.ocl.t).toFixed(1)+"× faster":""}</b></td></tr>`;
+  }
+  document.getElementById("win").innerHTML = h + "</tbody>";
+}
+function renderSaved(){
+  const cs = has("zip-", CHUNKS);
+  let h = `<thead><tr><th>Source</th>${cs.map(k=>`<th style="text-align:right">ZIP ${kib(k)}</th>`).join("")}<th style="text-align:right">Windows ZIP</th></tr></thead><tbody>`;
+  const any = (s, pre, suf) => { for (const d of ORDER){ const v = M(s, `${pre}${d}-${suf}`, 2); if (v != null) return v; } return null; };
+  for (const s of D.sources){
+    h += `<tr><td>${esc(s.label)}</td>` + cs.map(k => `<td class="num">${pct(any(s,"zip-",k))}</td>`).join("") +
+      `<td class="num">${pct(M(s,"win-explorer-zip",2))}</td></tr>`;
+  }
+  document.getElementById("saved").innerHTML = h + "</tbody>";
+}
+function renderDetail(){
+  buttons("srcBtns", D.sources.map(s=>[s.key,s.label]), srcKey, k=>{srcKey=k;renderDetail();});
+  const s = D.sources.find(x => x.key === srcKey);
+  const max = Math.max(...Object.values(s.m).map(v=>v[1]));
+  const fastest = Math.min(...Object.values(s.m).map(v=>v[0]));
+  const cell = (k, c) => { const v = s.m[k]; return v ? `<td class="${v[0]===fastest?'best':''}">${bar(v[1],max,c,v[0])}</td>` : `<td>${bar(null)}</td>`; };
+  let h = `<thead><tr><th>Option</th>${ZDEVS.map(d=>head(d)).join("")}<th style="text-align:right">Saved</th></tr></thead><tbody>`;
+  for (const k of has("zip-", CHUNKS)){
+    const sv = ZDEVS.map(d => M(s,`zip-${d}-${k}`,2)).find(v => v != null);
+    h += `<tr><td>ZIP ${kib(k)}</td>` + ZDEVS.map(d => cell(`zip-${d}-${k}`, DEV[d][1])).join("") + `<td class="num">${pct(sv)}</td></tr>`;
+  }
+  if (s.m["win-explorer-zip"]) h += `<tr><td>Windows ZIP</td><td class="${s.m["win-explorer-zip"][0]===fastest?'best':''}">${bar(s.m["win-explorer-zip"][1],max,"var(--ocpk)",s.m["win-explorer-zip"][0])}</td><td colspan="${ZDEVS.length-1}" class="muted" style="text-align:center">Explorer's own ZIP (one run, no device choice)</td><td class="num">${pct(s.m["win-explorer-zip"][2])}</td></tr>`;
+  document.getElementById("detail").innerHTML = h + "</tbody>";
+}
+renderSpeed(); renderSplit(); renderWin(); renderSaved(); renderDetail();
+</script>

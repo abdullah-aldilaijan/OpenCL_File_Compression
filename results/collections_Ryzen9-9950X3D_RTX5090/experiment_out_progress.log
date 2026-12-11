@@ -1,0 +1,237 @@
+﻿4 sources x 77 modes = 308 runs; 0 already done
+device sets: CPU=CPU, GPU=NVIDIA, iGPU=gfx1036, CPU_iGPU=CPU+gfx1036, CPU_GPU=CPU+NVIDIA, iGPU_GPU=gfx1036+NVIDIA, ALL=ALL
+warmed Collection 1 - 5.2 GB in 190.7s
+--- restarted 21:52:57 with faster ZIP check ---
+4 sources x 77 modes = 308 runs; 0 already done
+device sets: CPU=CPU, GPU=NVIDIA, iGPU=gfx1036, CPU_iGPU=CPU+gfx1036, CPU_GPU=CPU+NVIDIA, iGPU_GPU=gfx1036+NVIDIA, ALL=ALL
+warmed Collection 1 - 5.2 GB in 3.5s
+[1/308] Collection 1  zip-CPU-1k             3.19s   1750.3 MB/s  45.56% compression (the devices are the bottlen True
+[2/308] Collection 1  zip-GPU-1k             4.75s   1175.8 MB/s  45.56% compression (the devices are the bottlen 
+[3/308] Collection 1  zip-iGPU-1k           43.00s    129.9 MB/s  45.56% compression (the devices are the bottlen 
+[4/308] Collection 1  zip-CPU_iGPU-1k        8.63s    647.3 MB/s  45.56% compression (the devices are the bottlen 
+[5/308] Collection 1  zip-CPU_GPU-1k         2.81s   1986.0 MB/s  45.56% compression (the devices are the bottlen 
+[6/308] Collection 1  zip-iGPU_GPU-1k        9.62s    580.7 MB/s  45.56% compression (the devices are the bottlen 
+[7/308] Collection 1  zip-ALL-1k             6.94s    804.8 MB/s  45.56% compression (the devices are the bottlen 
+[8/308] Collection 1  zip-CPU-2k             2.12s   2640.2 MB/s  49.77% compression (the devices are the bottlen True
+[9/308] Collection 1  zip-GPU-2k             4.28s   1306.1 MB/s  49.77% compression (the devices are the bottlen 
+[10/308] Collection 1  zip-iGPU-2k           34.93s    159.9 MB/s  49.77% compression (the devices are the bottlen 
+[11/308] Collection 1  zip-CPU_iGPU-2k        7.11s    785.2 MB/s  49.77% compression (the devices are the bottlen 
+[12/308] Collection 1  zip-CPU_GPU-2k         2.21s   2527.9 MB/s  49.77% compression (the devices are the bottlen 
+[13/308] Collection 1  zip-iGPU_GPU-2k        8.51s    656.1 MB/s  49.77% compression (the devices are the bottlen 
+[14/308] Collection 1  zip-ALL-2k             5.47s   1021.7 MB/s  49.77% compression (the devices are the bottlen 
+[15/308] Collection 1  zip-CPU-4k             1.58s   3533.8 MB/s  52.81% the reader thread (copying data into bat True
+[16/308] Collection 1  zip-GPU-4k             4.04s   1381.8 MB/s  52.81% compression (the devices are the bottlen 
+[17/308] Collection 1  zip-iGPU-4k           31.20s    179.0 MB/s  52.81% compression (the devices are the bottlen 
+[18/308] Collection 1  zip-CPU_iGPU-4k        6.33s    882.2 MB/s  52.81% compression (the devices are the bottlen 
+[19/308] Collection 1  zip-CPU_GPU-4k         2.12s   2635.8 MB/s  52.81% compression (the devices are the bottlen 
+[20/308] Collection 1  zip-iGPU_GPU-4k        7.94s    703.3 MB/s  52.81% compression (the devices are the bottlen 
+[21/308] Collection 1  zip-ALL-4k             5.02s   1113.8 MB/s  52.81% compression (the devices are the bottlen 
+[22/308] Collection 1  zip-CPU-8k             1.47s   3812.6 MB/s  54.88% the reader thread (copying data into bat True
+[23/308] Collection 1  zip-GPU-8k             3.78s   1476.0 MB/s  54.88% compression (the devices are the bottlen 
+[24/308] Collection 1  zip-iGPU-8k           30.28s    184.5 MB/s  54.88% compression (the devices are the bottlen 
+[25/308] Collection 1  zip-CPU_iGPU-8k       14.11s    395.7 MB/s  54.88% reading the source files from disk (the  
+[26/308] Collection 1  zip-CPU_GPU-8k         2.02s   2768.2 MB/s  54.88% the reader thread (copying data into bat 
+[27/308] Collection 1  zip-iGPU_GPU-8k        7.58s    737.3 MB/s  54.88% compression (the devices are the bottlen 
+[28/308] Collection 1  zip-ALL-8k             4.75s   1175.0 MB/s  54.88% compression (the devices are the bottlen 
+[29/308] Collection 1  zip-CPU-16k            1.42s   3938.1 MB/s  56.30% the reader thread (copying data into bat True
+[30/308] Collection 1  zip-GPU-16k            3.70s   1508.2 MB/s  56.30% compression (the devices are the bottlen 
+[31/308] Collection 1  zip-iGPU-16k          27.92s    200.0 MB/s  56.30% compression (the devices are the bottlen 
+[32/308] Collection 1  zip-CPU_iGPU-16k       5.61s    995.0 MB/s  56.30% compression (the devices are the bottlen 
+[33/308] Collection 1  zip-CPU_GPU-16k        1.95s   2865.0 MB/s  56.30% the reader thread (copying data into bat 
+[34/308] Collection 1  zip-iGPU_GPU-16k       7.36s    758.9 MB/s  56.30% compression (the devices are the bottlen 
+[35/308] Collection 1  zip-ALL-16k            4.56s   1225.8 MB/s  56.30% compression (the devices are the bottlen 
+[36/308] Collection 1  zip-CPU-32k            1.40s   3977.7 MB/s  57.32% the reader thread (copying data into bat True
+[37/308] Collection 1  zip-GPU-32k            3.71s   1504.9 MB/s  57.32% compression (the devices are the bottlen 
+[38/308] Collection 1  zip-iGPU-32k          27.27s    204.8 MB/s  57.32% compression (the devices are the bottlen 
+[39/308] Collection 1  zip-CPU_iGPU-32k       5.37s   1040.1 MB/s  57.32% compression (the devices are the bottlen 
+[40/308] Collection 1  zip-CPU_GPU-32k        1.96s   2846.0 MB/s  57.32% the reader thread (copying data into bat 
+[41/308] Collection 1  zip-iGPU_GPU-32k       7.30s    765.6 MB/s  57.32% compression (the devices are the bottlen 
+[42/308] Collection 1  zip-ALL-32k            4.45s   1256.2 MB/s  57.32% compression (the devices are the bottlen 
+[43/308] Collection 1  zip-CPU-64k            1.43s   3911.8 MB/s  57.87% the reader thread (copying data into bat True
+[44/308] Collection 1  zip-GPU-64k            3.79s   1472.9 MB/s  57.87% compression (the devices are the bottlen 
+[45/308] Collection 1  zip-iGPU-64k          27.39s    203.9 MB/s  57.87% compression (the devices are the bottlen 
+[46/308] Collection 1  zip-CPU_iGPU-64k       5.37s   1039.5 MB/s  57.87% compression (the devices are the bottlen 
+[47/308] Collection 1  zip-CPU_GPU-64k        2.04s   2738.7 MB/s  57.87% the reader thread (copying data into bat 
+[48/308] Collection 1  zip-iGPU_GPU-64k       7.65s    730.3 MB/s  57.87% compression (the devices are the bottlen 
+[49/308] Collection 1  zip-ALL-64k            4.52s   1235.6 MB/s  57.87% compression (the devices are the bottlen 
+[50/308] Collection 1  zip-CPU-128k           1.42s   3923.0 MB/s  58.12% the reader thread (copying data into bat True
+[51/308] Collection 1  zip-GPU-128k           4.17s   1340.7 MB/s  58.12% compression (the devices are the bottlen 
+[52/308] Collection 1  zip-iGPU-128k         28.35s    197.0 MB/s  58.12% compression (the devices are the bottlen 
+[53/308] Collection 1  zip-CPU_iGPU-128k      5.41s   1032.3 MB/s  58.12% compression (the devices are the bottlen 
+[54/308] Collection 1  zip-CPU_GPU-128k       2.61s   2136.9 MB/s  58.12% compression (the devices are the bottlen 
+[55/308] Collection 1  zip-iGPU_GPU-128k      9.26s    603.0 MB/s  58.12% compression (the devices are the bottlen 
+[56/308] Collection 1  zip-ALL-128k           4.93s   1132.9 MB/s  58.12% compression (the devices are the bottlen 
+[57/308] Collection 1  zip-CPU-256k           1.45s   3865.4 MB/s  58.24% the reader thread (copying data into bat True
+[58/308] Collection 1  zip-GPU-256k           5.15s   1085.1 MB/s  58.24% compression (the devices are the bottlen 
+[59/308] Collection 1  zip-iGPU-256k         31.59s    176.8 MB/s  58.24% compression (the devices are the bottlen 
+[60/308] Collection 1  zip-CPU_iGPU-256k      6.08s    918.9 MB/s  58.24% compression (the devices are the bottlen 
+[61/308] Collection 1  zip-CPU_GPU-256k       3.43s   1628.4 MB/s  58.24% compression (the devices are the bottlen 
+[62/308] Collection 1  zip-iGPU_GPU-256k     11.34s    492.5 MB/s  58.24% compression (the devices are the bottlen 
+[63/308] Collection 1  zip-ALL-256k           5.20s   1074.4 MB/s  58.24% compression (the devices are the bottlen 
+[64/308] Collection 1  zip-CPU-512k           1.51s   3705.7 MB/s  58.30% the reader thread (copying data into bat True
+[65/308] Collection 1  zip-GPU-512k           9.30s    600.6 MB/s  58.30% compression (the devices are the bottlen 
+[66/308] Collection 1  zip-iGPU-512k         37.82s    147.7 MB/s  58.30% compression (the devices are the bottlen 
+[67/308] Collection 1  zip-CPU_iGPU-512k      7.98s    700.4 MB/s  58.30% compression (the devices are the bottlen 
+[68/308] Collection 1  zip-CPU_GPU-512k       3.92s   1425.0 MB/s  58.30% compression (the devices are the bottlen 
+[69/308] Collection 1  zip-iGPU_GPU-512k     14.47s    386.0 MB/s  58.30% compression (the devices are the bottlen 
+[70/308] Collection 1  zip-ALL-512k           6.34s    880.5 MB/s  58.30% compression (the devices are the bottlen 
+[71/308] Collection 1  zip-CPU-1024k          1.57s   3549.6 MB/s  58.33% the reader thread (copying data into bat True
+[72/308] Collection 1  zip-GPU-1024k         17.99s    310.5 MB/s  58.33% compression (the devices are the bottlen 
+[73/308] Collection 1  zip-iGPU-1024k        48.58s    115.0 MB/s  58.33% compression (the devices are the bottlen 
+[74/308] Collection 1  zip-CPU_iGPU-1024k     9.06s    616.6 MB/s  58.33% compression (the devices are the bottlen 
+[75/308] Collection 1  zip-CPU_GPU-1024k      6.77s    825.4 MB/s  58.33% compression (the devices are the bottlen 
+[76/308] Collection 1  zip-iGPU_GPU-1024k    20.15s    277.2 MB/s  58.33% compression (the devices are the bottlen 
+[77/308] Collection 1  zip-ALL-1024k          9.24s    604.6 MB/s  58.33% compression (the devices are the bottlen 
+warmed Collection 2 - 15.3 GB in 105.1s
+[78/308] Collection 2  zip-CPU-1k             8.10s   2022.6 MB/s  42.57% compression (the devices are the bottlen True
+[79/308] Collection 2  zip-GPU-1k            16.33s   1003.5 MB/s  42.57% compression (the devices are the bottlen 
+[80/308] Collection 2  zip-iGPU-1k          128.36s    127.7 MB/s  42.57% compression (the devices are the bottlen 
+[81/308] Collection 2  zip-CPU_iGPU-1k       22.73s    721.1 MB/s  42.57% compression (the devices are the bottlen 
+[82/308] Collection 2  zip-CPU_GPU-1k        14.35s   1142.4 MB/s  42.57% writing the ZIP to disk 
+[83/308] Collection 2  zip-iGPU_GPU-1k       25.42s    644.7 MB/s  42.57% compression (the devices are the bottlen 
+[84/308] Collection 2  zip-ALL-1k            18.45s    888.6 MB/s  42.57% compression (the devices are the bottlen 
+[85/308] Collection 2  zip-CPU-2k            13.93s   1176.7 MB/s  44.89% writing the ZIP to disk True
+[86/308] Collection 2  zip-GPU-2k            14.67s   1117.2 MB/s  44.89% compression (the devices are the bottlen 
+[87/308] Collection 2  zip-iGPU-2k          107.86s    152.0 MB/s  44.89% compression (the devices are the bottlen 
+[88/308] Collection 2  zip-CPU_iGPU-2k       19.58s    836.9 MB/s  44.89% compression (the devices are the bottlen 
+[89/308] Collection 2  zip-CPU_GPU-2k        15.40s   1064.3 MB/s  44.89% writing the ZIP to disk 
+[90/308] Collection 2  zip-iGPU_GPU-2k       23.44s    699.2 MB/s  44.89% compression (the devices are the bottlen 
+[91/308] Collection 2  zip-ALL-2k            15.14s   1082.4 MB/s  44.89% compression (the devices are the bottlen 
+[92/308] Collection 2  zip-CPU-4k            10.05s   1630.6 MB/s  46.55% writing the ZIP to disk True
+[93/308] Collection 2  zip-GPU-4k            13.94s   1175.8 MB/s  46.55% compression (the devices are the bottlen 
+[94/308] Collection 2  zip-iGPU-4k           99.33s    165.0 MB/s  46.55% compression (the devices are the bottlen 
+[95/308] Collection 2  zip-CPU_iGPU-4k       17.71s    925.5 MB/s  46.55% compression (the devices are the bottlen 
+[96/308] Collection 2  zip-CPU_GPU-4k        14.80s   1107.6 MB/s  46.55% writing the ZIP to disk 
+[97/308] Collection 2  zip-iGPU_GPU-4k       24.92s    657.7 MB/s  46.55% compression (the devices are the bottlen 
+[98/308] Collection 2  zip-ALL-4k            15.75s   1040.9 MB/s  46.55% compression (the devices are the bottlen 
+[99/308] Collection 2  zip-CPU-8k            10.56s   1552.0 MB/s  47.70% writing the ZIP to disk True
+[100/308] Collection 2  zip-GPU-8k            23.26s    704.6 MB/s  47.70% writing the ZIP to disk 
+[101/308] Collection 2  zip-iGPU-8k           94.42s    173.6 MB/s  47.70% compression (the devices are the bottlen 
+[102/308] Collection 2  zip-CPU_iGPU-8k       16.38s   1000.6 MB/s  47.70% compression (the devices are the bottlen 
+[103/308] Collection 2  zip-CPU_GPU-8k         9.51s   1724.1 MB/s  47.70% writing the ZIP to disk 
+[104/308] Collection 2  zip-iGPU_GPU-8k       20.57s    796.6 MB/s  47.70% compression (the devices are the bottlen 
+[105/308] Collection 2  zip-ALL-8k            12.95s   1266.1 MB/s  47.70% compression (the devices are the bottlen 
+[106/308] Collection 2  zip-CPU-16k            6.57s   2494.1 MB/s  48.54% writing the ZIP to disk True
+[107/308] Collection 2  zip-GPU-16k           12.70s   1290.9 MB/s  48.54% compression (the devices are the bottlen 
+[108/308] Collection 2  zip-iGPU-16k          91.36s    179.4 MB/s  48.54% compression (the devices are the bottlen 
+[109/308] Collection 2  zip-CPU_iGPU-16k      16.18s   1013.1 MB/s  48.54% compression (the devices are the bottlen 
+[110/308] Collection 2  zip-CPU_GPU-16k        7.24s   2263.1 MB/s  48.54% writing the ZIP to disk 
+[111/308] Collection 2  zip-iGPU_GPU-16k      20.96s    781.8 MB/s  48.54% compression (the devices are the bottlen 
+[112/308] Collection 2  zip-ALL-16k           12.47s   1313.9 MB/s  48.54% compression (the devices are the bottlen 
+[113/308] Collection 2  zip-CPU-32k            6.52s   2514.8 MB/s  49.10% writing the ZIP to disk True
+[114/308] Collection 2  zip-GPU-32k           14.46s   1133.4 MB/s  49.10% writing the ZIP to disk 
+[115/308] Collection 2  zip-iGPU-32k          89.37s    183.4 MB/s  49.10% compression (the devices are the bottlen 
+[116/308] Collection 2  zip-CPU_iGPU-32k      16.30s   1005.5 MB/s  49.10% compression (the devices are the bottlen 
+[117/308] Collection 2  zip-CPU_GPU-32k        6.46s   2538.0 MB/s  49.10% writing the ZIP to disk 
+[118/308] Collection 2  zip-iGPU_GPU-32k      19.83s    826.7 MB/s  49.10% compression (the devices are the bottlen 
+[119/308] Collection 2  zip-ALL-32k           13.08s   1253.2 MB/s  49.10% writing the ZIP to disk 
+[120/308] Collection 2  zip-CPU-64k            8.60s   1905.5 MB/s  49.39% writing the ZIP to disk True
+[121/308] Collection 2  zip-GPU-64k           12.38s   1323.6 MB/s  49.39% writing the ZIP to disk 
+[122/308] Collection 2  zip-iGPU-64k          88.72s    184.7 MB/s  49.39% compression (the devices are the bottlen 
+[123/308] Collection 2  zip-CPU_iGPU-64k      15.95s   1027.9 MB/s  49.39% compression (the devices are the bottlen 
+[124/308] Collection 2  zip-CPU_GPU-64k       12.38s   1324.1 MB/s  49.39% writing the ZIP to disk 
+[125/308] Collection 2  zip-iGPU_GPU-64k      20.39s    803.8 MB/s  49.39% compression (the devices are the bottlen 
+[126/308] Collection 2  zip-ALL-64k           12.70s   1290.9 MB/s  49.39% compression (the devices are the bottlen 
+[127/308] Collection 2  zip-CPU-128k           6.16s   2660.3 MB/s  49.51% writing the ZIP to disk True
+[128/308] Collection 2  zip-GPU-128k          11.04s   1484.4 MB/s  49.51% writing the ZIP to disk 
+[129/308] Collection 2  zip-iGPU-128k         87.93s    186.4 MB/s  49.51% compression (the devices are the bottlen 
+[130/308] Collection 2  zip-CPU_iGPU-128k     16.04s   1021.9 MB/s  49.51% compression (the devices are the bottlen 
+[131/308] Collection 2  zip-CPU_GPU-128k       6.99s   2344.4 MB/s  49.51% writing the ZIP to disk 
+[132/308] Collection 2  zip-iGPU_GPU-128k     23.08s    710.3 MB/s  49.51% compression (the devices are the bottlen 
+[133/308] Collection 2  zip-ALL-128k          13.93s   1177.0 MB/s  49.51% compression (the devices are the bottlen 
+[134/308] Collection 2  zip-CPU-256k          20.19s    811.8 MB/s  49.57% writing the ZIP to disk True
+[135/308] Collection 2  zip-GPU-256k          11.58s   1415.4 MB/s  49.57% writing the ZIP to disk 
+[136/308] Collection 2  zip-iGPU-256k         90.45s    181.2 MB/s  49.57% compression (the devices are the bottlen 
+[137/308] Collection 2  zip-CPU_iGPU-256k     16.47s    995.2 MB/s  49.57% compression (the devices are the bottlen 
+[138/308] Collection 2  zip-CPU_GPU-256k       8.81s   1859.9 MB/s  49.57% writing the ZIP to disk 
+[139/308] Collection 2  zip-iGPU_GPU-256k     25.04s    654.5 MB/s  49.57% compression (the devices are the bottlen 
+[140/308] Collection 2  zip-ALL-256k          19.70s    832.0 MB/s  49.57% writing the ZIP to disk 
+[141/308] Collection 2  zip-CPU-512k           7.83s   2092.0 MB/s  49.59% writing the ZIP to disk True
+[142/308] Collection 2  zip-GPU-512k          16.86s    972.2 MB/s  49.59% compression (the devices are the bottlen 
+[143/308] Collection 2  zip-iGPU-512k         95.49s    171.6 MB/s  49.59% compression (the devices are the bottlen 
+--- restarted 22:44:53 without iGPU (CPU, GPU, CPU+GPU + Windows ZIP) ---
+4 sources x 33 modes = 136 runs; 62 already done
+device sets: CPU=CPU, GPU=NVIDIA, CPU_GPU=CPU+NVIDIA
+warmed Collection 2 - 15.3 GB in 4.0s
+[63/136] Collection 2  zip-CPU_GPU-512k       7.53s   2177.9 MB/s  49.59% compression (the devices are the bottlen 
+[64/136] Collection 2  zip-CPU-1024k          3.91s   4196.3 MB/s  49.59% the reader thread (copying data into bat True
+[65/136] Collection 2  zip-GPU-1024k         28.13s    582.6 MB/s  49.59% compression (the devices are the bottlen 
+[66/136] Collection 2  zip-CPU_GPU-1024k     14.85s   1103.9 MB/s  49.59% writing the ZIP to disk 
+[67/136] Collection 3  zip-CPU-1k            47.75s   1338.6 MB/s  33.22% compression (the devices are the bottlen 
+[68/136] Collection 3  zip-GPU-1k            90.92s    703.1 MB/s  33.22% compression (the devices are the bottlen 
+[69/136] Collection 3  zip-CPU_GPU-1k        45.03s   1419.4 MB/s  33.22% writing the ZIP to disk 
+[70/136] Collection 3  zip-CPU-2k            42.55s   1502.2 MB/s  34.55% writing the ZIP to disk 
+[71/136] Collection 3  zip-GPU-2k            76.29s    837.8 MB/s  34.55% compression (the devices are the bottlen 
+[72/136] Collection 3  zip-CPU_GPU-2k        54.63s   1169.9 MB/s  34.55% writing the ZIP to disk 
+[73/136] Collection 3  zip-CPU-4k            41.53s   1539.1 MB/s  35.44% writing the ZIP to disk 
+[74/136] Collection 3  zip-GPU-4k            88.47s    722.5 MB/s  35.44% writing the ZIP to disk 
+[75/136] Collection 3  zip-CPU_GPU-4k        58.07s   1100.7 MB/s  35.44% writing the ZIP to disk 
+[76/136] Collection 3  zip-CPU-8k            85.43s    748.2 MB/s  36.01% writing the ZIP to disk 
+[77/136] Collection 3  zip-GPU-8k            61.32s   1042.4 MB/s  36.01% compression (the devices are the bottlen 
+[78/136] Collection 3  zip-CPU_GPU-8k        38.38s   1665.4 MB/s  36.01% writing the ZIP to disk 
+[79/136] Collection 3  zip-CPU-16k           49.23s   1298.3 MB/s  36.41% writing the ZIP to disk 
+[80/136] Collection 3  zip-GPU-16k           55.65s   1148.7 MB/s  36.41% compression (the devices are the bottlen 
+[81/136] Collection 3  zip-CPU_GPU-16k       50.87s   1256.5 MB/s  36.41% writing the ZIP to disk 
+[82/136] Collection 3  zip-CPU-32k           51.24s   1247.5 MB/s  36.70% writing the ZIP to disk 
+[83/136] Collection 3  zip-GPU-32k           68.41s    934.3 MB/s  36.70% writing the ZIP to disk 
+[84/136] Collection 3  zip-CPU_GPU-32k       56.89s   1123.5 MB/s  36.70% writing the ZIP to disk 
+[85/136] Collection 3  zip-CPU-64k           34.54s   1850.8 MB/s  36.84% writing the ZIP to disk 
+[86/136] Collection 3  zip-GPU-64k           73.66s    867.8 MB/s  36.84% writing the ZIP to disk 
+[87/136] Collection 3  zip-CPU_GPU-64k       53.46s   1195.7 MB/s  36.84% writing the ZIP to disk 
+[88/136] Collection 3  zip-CPU-128k          31.00s   2061.7 MB/s  36.88% writing the ZIP to disk 
+[89/136] Collection 3  zip-GPU-128k          49.74s   1284.9 MB/s  36.88% compression (the devices are the bottlen 
+[90/136] Collection 3  zip-CPU_GPU-128k      67.63s    945.1 MB/s  36.88% writing the ZIP to disk 
+[91/136] Collection 3  zip-CPU-256k          39.28s   1627.2 MB/s  36.88% writing the ZIP to disk 
+[92/136] Collection 3  zip-GPU-256k          48.66s   1313.6 MB/s  36.88% writing the ZIP to disk 
+[93/136] Collection 3  zip-CPU_GPU-256k      51.86s   1232.4 MB/s  36.88% writing the ZIP to disk 
+[94/136] Collection 3  zip-CPU-512k          48.21s   1325.9 MB/s  36.85% writing the ZIP to disk 
+[95/136] Collection 3  zip-GPU-512k          64.42s    992.3 MB/s  36.85% writing the ZIP to disk 
+[96/136] Collection 3  zip-CPU_GPU-512k      69.73s    916.7 MB/s  36.85% writing the ZIP to disk 
+[97/136] Collection 3  zip-CPU-1024k         45.49s   1405.1 MB/s  36.81% writing the ZIP to disk 
+[98/136] Collection 3  zip-GPU-1024k         82.59s    773.9 MB/s  36.81% writing the ZIP to disk 
+[99/136] Collection 3  zip-CPU_GPU-1024k     51.04s   1252.3 MB/s  36.81% writing the ZIP to disk 
+[100/136] Collection 4  zip-CPU-1k            93.10s   1190.6 MB/s  16.99% compression (the devices are the bottlen 
+[101/136] Collection 4  zip-GPU-1k           162.18s    683.5 MB/s  16.99% compression (the devices are the bottlen 
+[102/136] Collection 4  zip-CPU_GPU-1k       110.45s   1003.6 MB/s  16.99% writing the ZIP to disk 
+[103/136] Collection 4  zip-CPU-2k           101.44s   1092.6 MB/s  17.61% writing the ZIP to disk 
+[104/136] Collection 4  zip-GPU-2k           200.17s    553.7 MB/s  17.61% compression (the devices are the bottlen 
+[105/136] Collection 4  zip-CPU_GPU-2k       104.38s   1061.9 MB/s  17.61% writing the ZIP to disk 
+[106/136] Collection 4  zip-CPU-4k           106.10s   1044.7 MB/s  18.02% writing the ZIP to disk 
+[107/136] Collection 4  zip-GPU-4k           166.50s    665.7 MB/s  18.02% compression (the devices are the bottlen 
+[108/136] Collection 4  zip-CPU_GPU-4k       128.26s    864.2 MB/s  18.02% writing the ZIP to disk 
+[109/136] Collection 4  zip-CPU-8k           161.71s    685.4 MB/s  18.30% writing the ZIP to disk 
+[110/136] Collection 4  zip-GPU-8k           221.89s    499.5 MB/s  18.30% compression (the devices are the bottlen 
+[111/136] Collection 4  zip-CPU_GPU-8k        99.61s   1112.8 MB/s  18.30% writing the ZIP to disk 
+[112/136] Collection 4  zip-CPU-16k           91.68s   1208.9 MB/s  18.51% writing the ZIP to disk 
+[113/136] Collection 4  zip-GPU-16k          161.80s    685.0 MB/s  18.51% writing the ZIP to disk 
+[114/136] Collection 4  zip-CPU_GPU-16k       76.46s   1449.6 MB/s  18.51% writing the ZIP to disk 
+[115/136] Collection 4  zip-CPU-32k           94.67s   1170.8 MB/s  18.64% writing the ZIP to disk 
+[116/136] Collection 4  zip-GPU-32k          153.81s    720.6 MB/s  18.64% writing the ZIP to disk 
+[117/136] Collection 4  zip-CPU_GPU-32k       72.35s   1531.9 MB/s  18.64% writing the ZIP to disk 
+[118/136] Collection 4  zip-CPU-64k          111.42s    994.8 MB/s  18.69% writing the ZIP to disk 
+[119/136] Collection 4  zip-GPU-64k          154.79s    716.1 MB/s  18.69% writing the ZIP to disk 
+[120/136] Collection 4  zip-CPU_GPU-64k      114.53s    967.8 MB/s  18.69% writing the ZIP to disk 
+[121/136] Collection 4  zip-CPU-128k         105.40s   1051.6 MB/s  18.70% writing the ZIP to disk 
+[122/136] Collection 4  zip-GPU-128k         143.66s    771.5 MB/s  18.70% writing the ZIP to disk 
+[123/136] Collection 4  zip-CPU_GPU-128k     128.42s    863.1 MB/s  18.70% writing the ZIP to disk 
+[124/136] Collection 4  zip-CPU-256k         125.61s    882.4 MB/s  18.65% writing the ZIP to disk 
+[125/136] Collection 4  zip-GPU-256k         126.18s    878.4 MB/s  18.65% writing the ZIP to disk 
+[126/136] Collection 4  zip-CPU_GPU-256k     109.55s   1011.8 MB/s  18.65% writing the ZIP to disk 
+[127/136] Collection 4  zip-CPU-512k          84.42s   1313.0 MB/s  18.54% writing the ZIP to disk 
+[128/136] Collection 4  zip-GPU-512k         115.06s    963.3 MB/s  18.54% writing the ZIP to disk 
+[129/136] Collection 4  zip-CPU_GPU-512k     107.57s   1030.4 MB/s  18.54% writing the ZIP to disk 
+[130/136] Collection 4  zip-CPU-1024k         91.39s   1212.8 MB/s  18.32% writing the ZIP to disk 
+[131/136] Collection 4  zip-GPU-1024k        121.26s    914.1 MB/s  18.32% writing the ZIP to disk 
+[132/136] Collection 4  zip-CPU_GPU-1024k     76.81s   1443.1 MB/s  18.32% writing the ZIP to disk 
+[133/136] Collection 1  win-explorer-zip   10800.65s      0.0 MB/s   0.00% entries ok: ['    + FullyQualifiedErrorId : explorer-zip: no entry after 3 hours']
+--- 07:04:52 Windows ZIP rerun (49 names renamed, stall check 180 s) ---
+4 sources x 33 modes = 136 runs; 132 already done
+device sets: CPU=CPU, GPU=NVIDIA, CPU_GPU=CPU+NVIDIA
+--- 07:05:22 Windows ZIP rerun (57 names renamed to ASCII, stall check 180 s) ---
+4 sources x 33 modes = 136 runs; 132 already done
+device sets: CPU=CPU, GPU=NVIDIA, CPU_GPU=CPU+NVIDIA
+[133/136] Collection 1  win-explorer-zip     241.94s     23.1 MB/s  68.90% entries ok: True
+[134/136] Collection 2  win-explorer-zip     264.87s     61.9 MB/s  58.55% entries ok: True
+[135/136] Collection 3  win-explorer-zip    1137.87s     56.2 MB/s  44.02% entries ok: True
+[136/136] Collection 4  win-explorer-zip    2112.82s     52.5 MB/s  22.91% entries ok: True
+finished: 136/136 runs, 4 in this session, 1.05 h

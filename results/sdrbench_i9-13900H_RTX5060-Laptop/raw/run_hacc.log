@@ -1,0 +1,37 @@
+== start hacc runs Fri Dec  4 23:54:27 AST 2026
+34 runs planned, 0 done, 34 to go; device sets: CPU, NVIDIA GeForce RTX 5060 Laptop GPU, CPU+NVIDIA GeForce RTX 5060 Laptop GPU
+[1/34] hacc                     zip-CPU-1k                295.8s     508 MB/s  10.23% ok | est. 3.3 h left
+[2/34] hacc                     zip-GPU-1k                370.7s     405 MB/s  10.23% ok | est. 3.6 h left
+[3/34] hacc                     zip-CPU_GPU-1k            343.3s     437 MB/s  10.23% ok | est. 3.6 h left
+[4/34] hacc                     zip-CPU-2k                332.3s     452 MB/s  11.04% ok | est. 3.5 h left
+[5/34] hacc                     zip-GPU-2k                619.4s     242 MB/s  11.04% ok | est. 3.9 h left
+[6/34] hacc                     zip-CPU_GPU-2k            693.9s     216 MB/s  11.04% ok | est. 4.2 h left
+[7/34] hacc                     zip-CPU-4k                689.2s     218 MB/s  11.59% ok | est. 4.3 h left
+[8/34] hacc                     zip-GPU-4k                648.8s     231 MB/s  11.59% ok | est. 4.4 h left
+[9/34] hacc                     zip-CPU_GPU-4k            689.9s     218 MB/s  11.59% ok | est. 4.4 h left
+[10/34] hacc                     zip-CPU-8k                697.1s     215 MB/s  11.97% ok | est. 4.3 h left
+[11/34] hacc                     zip-GPU-8k                635.9s     236 MB/s  11.97% ok | est. 4.2 h left
+[12/34] hacc                     zip-CPU_GPU-8k            702.0s     214 MB/s  11.97% ok | est. 4.1 h left
+[13/34] hacc                     zip-CPU-16k               689.2s     218 MB/s  12.15% ok | est. 4.0 h left
+[14/34] hacc                     zip-GPU-16k               647.3s     232 MB/s  12.15% ok | est. 3.8 h left
+[15/34] hacc                     zip-CPU_GPU-16k           687.8s     218 MB/s  12.15% ok | est. 3.7 h left
+[16/34] hacc                     zip-CPU-32k               676.4s     222 MB/s  12.22% ok | est. 3.5 h left
+[17/34] hacc                     zip-GPU-32k               658.0s     228 MB/s  12.22% ok | est. 3.3 h left
+[18/34] hacc                     zip-CPU_GPU-32k           668.6s     225 MB/s  12.22% ok | est. 3.2 h left
+[19/34] hacc                     zip-CPU-64k               673.1s     223 MB/s  12.25% ok | est. 3.0 h left
+[20/34] hacc                     zip-GPU-64k               654.7s     229 MB/s  12.25% ok | est. 2.8 h left
+[21/34] hacc                     zip-CPU_GPU-64k           645.0s     233 MB/s  12.25% ok | est. 2.6 h left
+[22/34] hacc                     zip-CPU-128k              649.3s     231 MB/s  12.26% ok | est. 2.4 h left
+[23/34] hacc                     zip-GPU-128k              646.7s     232 MB/s  12.26% ok | est. 2.2 h left
+[24/34] hacc                     zip-CPU_GPU-128k          656.5s     229 MB/s  12.26% ok | est. 2.0 h left
+[25/34] hacc                     zip-CPU-256k              673.9s     223 MB/s  12.27% ok | est. 1.8 h left
+[26/34] hacc                     zip-GPU-256k              662.3s     227 MB/s  12.27% ok | est. 1.6 h left
+[27/34] hacc                     zip-CPU_GPU-256k          648.6s     232 MB/s  12.27% ok | est. 1.4 h left
+[28/34] hacc                     zip-CPU-512k              640.1s     235 MB/s  12.27% ok | est. 1.2 h left
+[29/34] hacc                     zip-GPU-512k              658.1s     228 MB/s  12.27% ok | est. 1.0 h left
+[30/34] hacc                     zip-CPU_GPU-512k          677.4s     222 MB/s  12.27% ok | est. 0.8 h left
+[31/34] hacc                     zip-CPU-1024k             654.7s     229 MB/s  12.26% ok | est. 0.6 h left
+[32/34] hacc                     zip-GPU-1024k             642.7s     234 MB/s  12.26% ok | est. 0.4 h left
+[33/34] hacc                     zip-CPU_GPU-1024k         665.2s     226 MB/s  12.26% ok | est. 0.2 h left
+[34/34] hacc                     windows-explorer-zip    10730.7s      14 MB/s  30.36% ok | est. 0.0 h left
+== done 2026-12-05 09:44:00

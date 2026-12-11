@@ -1,0 +1,58 @@
+﻿collection,folder,old_name,new_name
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\cmake\Snippets,File(Glob …).tmSnippet,File(Glob _).tmSnippet
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\cmake\Snippets,Foreach … EndForeach.tmSnippet,Foreach _ EndForeach.tmSnippet
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\cmake\Snippets,If … Endif.tmSnippet,If _ Endif.tmSnippet
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\cmake\Snippets,List(Append …).tmSnippet,List(Append _).tmSnippet
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\cmake\Snippets,Message(…).tmSnippet,Message(_).tmSnippet
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\cmake\Snippets,Set(Variable …).tmSnippet,Set(Variable _).tmSnippet
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\cpp\Snippets,do...while loop (do).plist,do___while loop (do).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\cpp\Snippets,if .. (if).plist,if __ (if).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\html\Snippets,HTML — 4.0 Transitional (doctype).plist,HTML _ 4.0 Transitional (doctype).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\perl\Snippets,Conditional if..else (ife).plist,Conditional if__else (ife).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\perl\Snippets,Conditional if..elsif..else (ifee).plist,Conditional if__elsif__else (ifee).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,alias_method ..  (am).plist,alias_method __  (am).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,application_code ..  (app).plist,application_code __  (app).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,assert_nothing_raised(..) { .. }  (asnr).plist,assert_nothing_raised(__) { __ }  (asnr).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,assert_nothing_thrown { .. }  (asnt).plist,assert_nothing_thrown { __ }  (asnt).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,assert_raise(..) { .. }  (asr).plist,assert_raise(__) { __ }  (asr).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,assert_throws(..) { .. }  (ast).plist,assert_throws(__) { __ }  (ast).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,attr_accessor ..  (rw).plist,attr_accessor __  (rw).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,attr_reader ..  (r).plist,attr_reader __  (r).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,attr_writer ..  (w).plist,attr_writer __  (w).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,deep_copy(..)  (dee).plist,deep_copy(__)  (dee).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,def method_missing .. end  (mm).plist,def method_missing __ end  (mm).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,def self .. end  (defs).plist,def self __ end  (defs).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,def test_ .. end  (t).plist,def test_ __ end  (t).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,def_delegator .. (defd).plist,def_delegator __ (defd).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,def_delegators .. (defds).plist,def_delegators __ (defds).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,include Comparable ..  (Comp).plist,include Comparable __  (Comp).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,include Enumerable ..  (Enum).plist,include Enumerable __  (Enum).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,require '..'  (req).plist,require '__'  (req).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,require _tc_.._ ..  (ts).plist,require _tc____ __  (ts).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\ruby\Snippets,unix_filter .. (uni).plist,unix_filter __ (uni).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\shellscript\Snippets,case .. esac (case).plist,case __ esac (case).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\shellscript\Snippets,do … done.tmSnippet,do _ done.tmSnippet
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\TextMate\Starterkit\Extensions\shellscript\Snippets,for ... done (for).plist,for ___ done (for).plist
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\Extensions\Microsoft\Dot Net\ItemTemplates,Microsoft.WebTools.DotNet.Core.ItemTemplates.Item..vstman,Microsoft.WebTools.DotNet.Core.ItemTemplates.Item__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ItemTemplates,Microsoft.VisualStudio.Community.CSharp.Neutral.Item..vstman,Microsoft.VisualStudio.Community.CSharp.Neutral.Item__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ItemTemplates,Microsoft.VisualStudio.TextTemplating.Integration.Item..vstman,Microsoft.VisualStudio.TextTemplating.Integration.Item__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ItemTemplates,Microsoft.VisualStudio.VC.Templates.General.Item..vstman,Microsoft.VisualStudio.VC.Templates.General.Item__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ItemTemplates,Microsoft.VisualStudio.VC.Templates.General.Resources.en-US.Item..vstman,Microsoft.VisualStudio.VC.Templates.General.Resources.en-US.Item__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ItemTemplates,Microsoft.VisualStudio.VC.Templates.UnitTest.Item..vstman,Microsoft.VisualStudio.VC.Templates.UnitTest.Item__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ItemTemplates,Microsoft.VisualStudio.VC.Templates.UnitTest.Resources.en-US.Item..vstman,Microsoft.VisualStudio.VC.Templates.UnitTest.Resources.en-US.Item__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ProjectTemplates,Microsoft.VisualStudio.VC.Templates.Desktop.Project..vstman,Microsoft.VisualStudio.VC.Templates.Desktop.Project__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ProjectTemplates,Microsoft.VisualStudio.VC.Templates.General.Project..vstman,Microsoft.VisualStudio.VC.Templates.General.Project__vstman
+Collection 1 - 5.2 GB,Microsoft Visual Studio\2022\BuildTools\Common7\IDE\ProjectTemplates,Microsoft.VisualStudio.VC.Templates.UnitTest.Project..vstman,Microsoft.VisualStudio.VC.Templates.UnitTest.Project__vstman
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流1.template,_____1.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流10.template,_____10.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流11.template,_____11.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流12.template,_____12.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流13.template,_____13.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流2.template,_____2.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流3.template,_____3.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流4.template,_____4.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流5.template,_____5.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流6.template,_____6.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流7.template,_____7.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流8.template,_____8.template
+Collection 2 - 15.3 GB,Lian-Li\L-Connect 3\Assets\hydroshift\template,离线改推流9.template,_____9.template

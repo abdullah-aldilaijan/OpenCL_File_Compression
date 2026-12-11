@@ -1,0 +1,1333 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{xcolor}
+
+\definecolor{cCPU}{HTML}{3A6EA5}
+\definecolor{cHYB}{HTML}{C0507F}
+\definecolor{cGPU}{HTML}{5A9E6F}
+\definecolor{pI7}{HTML}{E07B39}
+\definecolor{pI9}{HTML}{7B4FA0}
+\definecolor{pR9}{HTML}{1F8A8A}
+\pgfplotsset{chunkax/.style={width=6.1cm, height=5cm, xmin=-0.4, xmax=10.4, xtick={0,1,2,3,4,5,6,7,8,9,10},
+  xticklabels={1,,4,,16,,64,,256,,1024}, xlabel={Chunk size (KiB)}, ymin=0, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, title style={font=\footnotesize}, ymajorgrids, grid style={gray!20}}}
+\pgfplotsset{sizeax/.style={xmin=-0.301, xmax=2.301, xtick={0,1,2}, xticklabels={1,10,100}, minor xtick={-0.222,-0.155,-0.097,-0.046,0.301,0.477,0.602,0.699,0.778,0.845,0.903,0.954,1.301,1.477,1.602,1.699,1.778,1.845,1.903,1.954,2.301},
+  xlabel={Workload size (GB, log scale)}, ymin=0, tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  title style={font=\footnotesize}, axis on top}}
+
+\begin{document}
+
+\title{Performance Characterization of CPU, GPU, and\\Heterogeneous Execution for Lossless File\\Compression with an OpenCL ZIP Encoder}
+
+\author{\IEEEauthorblockN{Abdullah Aldilaijan and Muhammed Sajith Thayal}
+\IEEEauthorblockA{COE-509: Special Topics in CA and HPC\\
+King Fahd University of Petroleum \& Minerals, Dhahran, Saudi Arabia\\
+Student IDs: g202601020 and g202411000}}
+
+\maketitle
+
+\begin{abstract}
+GPU offloading does not necessarily improve end-to-end compression throughput, because a complete compressor also pays for runtime start-up, scheduling, data movement, and storage I/O. This paper characterizes CPU-only, GPU-only, and combined CPU--GPU execution of ZIP/DEFLATE compression with \texttt{oclzip}, an OpenCL ZIP encoder whose CPU mode runs a C++ port of the same kernel, so all modes produce byte-identical archives. Experiments used three Windows systems (i7-10700K with RTX 2070 SUPER, i9-13900H with RTX 5060 Laptop, and Ryzen 9 9950X3D with RTX 5090), four mixed-file collections (196.7~GB), and the 15 SDRBench scientific datasets (552.1~GB), each at eleven chunk sizes from 1~KiB to 1~MiB. Across 495 SDRBench dataset--chunk-size cells, CPU-only execution was fastest in 306, combined execution in 160, and GPU-only in 29. On the real-world collections, the CPU was best in all but one platform--collection pair, where combined execution won. GPU-only throughput fell sharply at 512~KiB--1~MiB chunks. The GPU's throughput relative to the CPU rose with workload size on all three systems (rank correlation 0.65--0.92), mainly because the CPU became storage-limited on large workloads rather than because the GPU became faster. These single-run results characterize the tested encoder and systems, not a general heterogeneous speedup.
+\end{abstract}
+
+\begin{IEEEkeywords}
+OpenCL, lossless compression, DEFLATE, CPU--GPU systems, heterogeneous computing, performance characterization, SDRBench
+\end{IEEEkeywords}
+
+\section{Introduction}
+The growth of scientific and general-purpose data creates pressure on storage capacity and data movement. Lossless compression can reduce storage and transfer costs while preserving the original bytes. DEFLATE combines LZ77-style matching with Huffman coding and is widely used in ZIP archives~\cite{deflate}. Parallelizing compression is challenging because parts of the coding process are sequential, and an implementation that processes independent chunks must balance parallel work against output ordering, setup, memory movement, and archive writing.
+
+OpenCL provides a portable programming model for heterogeneous compute devices~\cite{opencl}, but portability does not guarantee that a GPU is faster than a multicore CPU for a complete application. Prior work has demonstrated GPU-parallel compression pipelines and heterogeneous compression libraries, while highlighting the importance of algorithm structure, input size, and setup overhead~\cite{patel},~\cite{hybridsmash}. The practical question is therefore not whether a GPU can execute compression kernels, but whether GPU-only or combined CPU--GPU execution improves end-to-end throughput on representative workloads.
+
+This study evaluates that question with \texttt{oclzip}~\cite{oclzip}, a C++ OpenCL ZIP encoder written for this project. The contributions are: (1) an OpenCL ZIP encoder whose CPU, GPU, and combined modes produce byte-identical archives, with a dynamic scheduler for combined execution; (2) a three-system comparison of CPU, GPU, and combined execution; (3) an evaluation on mixed real-world files and on 15 diverse scientific datasets; (4) an analysis of how chunk size and workload size affect GPU, CPU, and combined throughput; and (5) archive-consistency and CRC-32 validation across execution modes.
+
+\section{Related Work}
+Patel \textit{et al.} studied GPU parallelization of a BWT/MTF/Huffman lossless compression pipeline and reported that individual stages can have very different performance characteristics~\cite{patel}. Pe\~naranda \textit{et al.} presented Hybrid-Smash, a heterogeneous CPU--GPU compression library, and found that GPU use is more beneficial for larger inputs, while CPU execution can be preferable for smaller inputs because of setup overhead~\cite{hybridsmash}. These results motivate measuring complete application time rather than kernel time alone.
+
+Heterogeneous scheduling is also a major factor. Wen \textit{et al.} proposed runtime scheduling for OpenCL programs across CPUs and GPUs, illustrating that device assignment and workload characteristics affect system throughput~\cite{wen}. Our work differs in emphasis: it characterizes a complete ZIP/DEFLATE application end to end on three commodity systems, on both general-purpose file collections and scientific benchmark datasets.
+
+Closer to our setting are DEFLATE-specific implementations. On the CPU, pigz~\cite{pigz} parallelizes gzip by compressing 128~KiB blocks on separate threads and writing them in order; \texttt{oclzip}'s independent chunks follow the same idea, although by default pigz primes each block with the end of the previous one, so its compression stays close to serial gzip. On the GPU, Takafuji \textit{et al.} use many small hash tables so that threads find LZ77 matches in parallel, and report DEFLATE decoding on an NVIDIA A100 1.66--8.33$\times$ faster than a multi-threaded CPU implementation~\cite{takafuji}. NVIDIA's nvCOMP library provides GDeflate, a format that closely matches DEFLATE but is laid out for efficient GPU decompression~\cite{nvcomp}. These works optimize GPU kernels, mostly for decompression. \texttt{oclzip} instead uses a simple encoder, with one work-item per chunk, that is identical on CPU and GPU, and asks how the execution mode affects the throughput of the whole compression job. A pigz baseline is the natural CPU comparison for future work.
+
+The scientific workloads are drawn from SDRBench, a collection of scientific datasets intended to support reproducible evaluation of data-reduction methods~\cite{sdrbench},~\cite{sdrbenchweb}. Because this study evaluates lossless ZIP compression rather than error-bounded scientific compressors, the benchmark is used as a diverse corpus of real scientific files, not as a comparison of lossy compression quality.
+
+\section{System and Experimental Methodology}
+
+\subsection{The \texttt{oclzip} encoder}\label{sec:encoder}
+\texttt{oclzip} compresses a folder into a standard ZIP64 archive. Each file is cut into fixed-size chunks (32~KiB by default, set by \texttt{OCLZIP\_CHUNK\_KB}), and every chunk is compressed as an independent raw-DEFLATE stream, so matches never cross chunk boundaries. The encoder uses LZ77 matching with \emph{fixed} Huffman codes only; it does not build dynamic Huffman tables. A chunk whose encoded form would not be smaller than its stored form is written as a stored (uncompressed) block, which costs a 5-byte header per chunk.
+
+On a GPU, the encoder runs as an OpenCL kernel with one work-item per chunk; a second kernel packs the compressed chunks contiguously so that only the produced bytes are copied back to the host. Batches hold up to 8,192 chunk slots on a discrete GPU, but the batch is also capped so that the three batches in flight use at most 1/8 of system RAM (with a floor of 1,024 chunks), so that one batch fits in a quarter of GPU memory, and so that its output buffer fits within the device's largest allowed allocation. With small chunks the full 8,192 slots are used; from about 64--128~KiB upward the RAM cap takes over, and at 1~MiB a batch holds roughly 700--1,000 chunks. In combined mode, the shared batch is 512 chunks (or less if a GPU's own cap is lower), small enough that both devices keep receiving work. In CPU mode, \texttt{oclzip} does \emph{not} use an OpenCL CPU device: it runs a table-driven C++ port of the same encoder on a persistent pool of CPU threads. Because CPU and GPU run the same algorithm, all execution modes produce byte-identical archives.
+
+Compression is a pipeline of concurrent stages: eight read threads read and checksum file pieces of up to 8~MiB ahead of the encoder; an encoder thread per device compresses batches; the main thread assembles ZIP headers and compressed chunks in order; and an I/O thread writes 8~MiB blocks with unbuffered (\texttt{FILE\_FLAG\_NO\_BUFFERING}) writes into an archive whose size is reserved in advance. At the end of each run, \texttt{oclzip} reports the time each stage spent working and waiting, and names the stage that limited the run.
+
+In combined CPU--GPU mode, the CPU and the GPU each have an encoder thread and take the next shared batch as soon as they finish the previous one, so a faster device automatically takes more of the work. Batches are numbered and the writer restores their order, so the archive is identical to single-device output. The CPU encoder leaves $2+n$ hardware threads free for reading, writing, and feeding the $n$ GPUs. Three execution modes were evaluated: CPU-only, GPU-only (the discrete GPU), and combined CPU + discrete GPU. Integrated GPUs were excluded on all systems. The chunk sizes were 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, and 1024~KiB.
+
+\subsection{Metrics}
+Throughput is the input size divided by the wall-clock time of the whole \texttt{oclzip compress} command:
+\begin{equation}
+T = \frac{S_{\text{input}}}{t_{\text{wall}}},
+\end{equation}
+reported in decimal MB/s. The time includes OpenCL start-up, file reading, compression, and archive writing, not kernel time alone. Compression effectiveness is the percentage of input bytes saved:
+\begin{equation}
+R_{\text{saved}} = 100\left(1 - \frac{S_{\text{archive}}}{S_{\text{input}}}\right).
+\end{equation}
+
+\subsection{Hardware platforms}
+The three Windows systems are summarized in Table~\ref{tab:platforms}. The i7 and i9 systems read source files and write archives on the same NVMe drive; the Ryzen system reads from one NVMe drive and writes to another. On the i7, the Crucial P1 is a QLC drive that was more than 80\% full; once its fast write buffer filled, it sustained only about 120~MB/s of writes, which limited many runs on large workloads. These storage differences are important when interpreting cross-platform results.
+
+\begin{table*}[t]
+\caption{Experimental platforms}
+\label{tab:platforms}
+\centering
+\begin{tabular}{@{}p{2.0cm}p{3.1cm}p{3.0cm}p{1.2cm}p{2.3cm}p{4.3cm}@{}}
+\toprule
+Platform & CPU & Discrete GPU & RAM & Operating system & Storage (source / archive) \\
+\midrule
+i7 desktop & Intel Core i7-10700K (8C/16T) & NVIDIA RTX 2070 SUPER & 32 GB & Windows 11 Enterprise & Same Crucial P1 2 TB QLC NVMe \\
+i9 laptop & Intel Core i9-13900H (14C/20T) & NVIDIA RTX 5060 Laptop (8 GB) & 32 GB & Windows 11 Home & Same Kingston 1 TB NVMe \\
+Ryzen desktop & AMD Ryzen 9 9950X3D (16C/32T) & NVIDIA RTX 5090 & 62 GB$^{\dagger}$ & Windows 11 Pro & Crucial T700 NVMe / separate Crucial T705 NVMe \\
+\bottomrule
+\multicolumn{6}{@{}l}{\footnotesize $^{\dagger}$Memory as reported by Windows.}
+\end{tabular}
+\end{table*}
+
+\subsection{Workloads}
+The real-world workload contains four folders of mixed files: Collection~1 (5.2~GiB, 25,273 files: compiler build tools and an SDK), Collection~2 (15.3~GiB, 19,293 files: applications and small games), Collection~3 (59.5~GiB, 114 files: one game), and Collection~4 (103.2~GiB, 8,049 files: four games). In total they hold 52,729 files and 196.7~GB (183.2~GiB). The same files were used on all three systems. Fifty-seven file names that Windows Explorer's ZIP refuses (non-ASCII characters or runs of dots) were renamed in the local copies, with the same mapping on every system; file contents, counts, and sizes were unchanged.
+
+The scientific workload contains all 15 SDRBench datasets~\cite{sdrbench},~\cite{sdrbenchweb}, 552.1~GB in total (Table~\ref{tab:sdr}). They span climate and weather, cosmology, turbulence, combustion, chemistry, fusion, X-ray imaging, and molecular dynamics, and are stored mostly as raw little-endian single- or double-precision arrays, from 0.6~GB (QMCPACK) to 150.2~GB (HACC) per dataset. The Intel systems obtained the files from the SDRBench Hugging Face mirror (checked against the published SHA-256 values) and the Globus server, giving 3,003 files; the Ryzen system unpacked the Globus server's archives, giving 2,979 files. The per-dataset byte totals agree to within 0.1~GB, but the file lists are not identical. One HACC multi-timestep region (4507) is not available from either source and was omitted on all systems. Cross-platform SDRBench results are therefore descriptive rather than a strictly controlled comparison.
+
+\begin{table}[t]
+\caption{SDRBench datasets used (domain and data type as listed by SDRBench~\cite{sdrbenchweb}; size and files as compressed here)}
+\label{tab:sdr}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Dataset & Domain & GB & Files$^{\ast}$ & Type \\
+\midrule
+Basilisk-Turb.~\cite{basilisk} & 2D decaying turbulence & 46.2 & 13/11 & f32 \\
+Brown-Samples~\cite{sdrbenchweb} & Synthetic, set regularity & 0.8 & 3/5 & f64 \\
+CESM-ATM~\cite{cesm} & Climate & 26.3 & 195/193 & f32 \\
+EXAALT~\cite{sdrbenchweb} & Molecular dynamics & 4.4 & 29/27 & f32 \\
+EXAFEL~\cite{sdrbenchweb} & LCLS X-ray images & 10.4 & 13/11 & u16/f32 \\
+HACC~\cite{hacc} & Cosmology (particles) & 150.2 & 1547/1545 & f32, u64 \\
+Hurricane-ISABEL~\cite{sdrbenchweb} & Weather & 93.2 & 954/952 & f32 \\
+Miranda~\cite{sdrbenchweb} & Hydrodynamic turbulence & 118.1 & 111/109 & f32/f64 \\
+NSTX-GPI~\cite{sdrbenchweb} & Fusion (gas puff imaging) & 4.4 & 2 & f64 \\
+NWChem~\cite{libint},~\cite{nwchem} & Quantum chemistry integrals & 19.4 & 13/11 & f64/f32 \\
+NYX~\cite{nyx} & Cosmology (AMR + N-body) & 6.4 & 19/17 & f32 \\
+QMCPACK~\cite{qmcpack} & Quantum Monte Carlo & 0.6 & 7/5 & f32 \\
+S3D~\cite{s3d} & Combustion & 55.0 & 11/9 & f64 \\
+SCALE-LETKF~\cite{sdrbenchweb} & Weather data assimilation & 13.5 & 28/26 & f32 \\
+XGC~\cite{xgc} & Fusion (tokamak edge) & 3.1 & 58/56 & f64 \\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{\columnwidth}{\scriptsize $^{\ast}$Intel/Ryzen file counts where they differ. f32/f64: single/double-precision floating point; u16/u64: unsigned integers.}
+\end{table}
+
+The smaller workloads (Collections~1--2 and eight SDRBench datasets: Brown-Samples, EXAALT, EXAFEL, NSTX-GPI, NYX, QMCPACK, SCALE-LETKF, and XGC) were read once before their first run; the larger ones were not. The larger workloads also exceed the RAM of the Intel systems, so their runs depended more on drive speed, which contributes substantially to the throughput gap between small and large workloads.
+
+\subsection{Run matrix and validation}
+For each real-world collection, three execution modes were run at 11 chunk sizes, giving 132 \texttt{oclzip} runs per system; for SDRBench, 15 datasets gave 495 runs per system. Across the three systems the final matrices contain 1,881 \texttt{oclzip} runs. Runs were executed one at a time with no other heavy workload, and each archive was deleted after its run. Each workload was also compressed once with Windows Explorer's built-in ZIP (19 per system, 57 in total) as a supplementary reference.
+
+Correctness was checked in three ways. First, the CRC-32 and size of each archive were compared across the three execution modes at every workload and chunk size: 44 real-world and 165 SDRBench groups per system, 627 in total. All 627 groups matched. Because all modes run the same encoder, this confirms that the scheduler and device paths produce deterministic output; it is not an independent cross-check of different implementations. Second, the CPU archives of Collections~1--2 and of the eight smallest SDRBench datasets were fully decompressed with every file's CRC-32 checked: 110 archives per system, 330 in total. Third, every archive was opened and checked to contain one entry per source file.
+
+The final matrices hold one recorded run per cell; no repeated trials are averaged. Some cells were re-run before the final matrix was recorded: on the i9, five Collection~1 cells badly slowed by disk write stalls were re-run, and the final matrix keeps the last run; on the i7, cells run before the file renaming were re-run after it. Consequently no standard deviations, confidence intervals, or significance tests are reported. Best-throughput values are maxima over 11 single runs, which biases them upward, and should be read as observed configuration results, not stable expected performance.
+
+\section{Results}
+
+\subsection{Real-world collections}
+Table~\ref{tab:realworld} reports the maximum observed throughput for each execution mode and collection. CPU-only execution gave the best result for all four collections on both Intel systems and for Collections~1--3 on the Ryzen system; combined execution was best for Collection~4 on the Ryzen system (1,531.9 vs.\ 1,313.0~MB/s). GPU-only execution was not the best mode for any of the 12 platform--collection pairs. At the level of individual cells, the Ryzen system's CPU won 32 of 44 cells and combined execution 12.
+
+\begin{table*}[t]
+\caption{Best observed throughput on real-world collections (MB/s). Values are maxima over the 11 chunk sizes; each configuration was run once.}
+\label{tab:realworld}
+\centering
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Platform & Collection & CPU & GPU & CPU+GPU & Best mode \\
+\midrule
+i7-10700K / RTX 2070 SUPER & 1 (5.2 GiB) & 1670.3 & 733.9 & 1630.4 & CPU \\
+ & 2 (15.3 GiB) & 1791.5 & 732.4 & 1138.6 & CPU \\
+ & 3 (59.5 GiB) & 1036.7 & 604.1 & 1003.4 & CPU \\
+ & 4 (103.2 GiB) & 911.7 & 519.1 & 904.5 & CPU \\
+\midrule
+i9-13900H / RTX 5060 Laptop & 1 (5.2 GiB) & 1538.3 & 629.7 & 949.8 & CPU \\
+ & 2 (15.3 GiB) & 2152.9 & 613.4 & 2032.2 & CPU \\
+ & 3 (59.5 GiB) & 778.6 & 356.3 & 663.0 & CPU \\
+ & 4 (103.2 GiB) & 274.6$^{\ast}$ & 166.3$^{\ast}$ & 107.7 & CPU$^{\ast}$ \\
+\midrule
+Ryzen 9 9950X3D / RTX 5090 & 1 (5.2 GiB) & 3977.7 & 1508.2 & 2865.0 & CPU \\
+ & 2 (15.3 GiB) & 4196.3 & 1484.4 & 2538.0 & CPU \\
+ & 3 (59.5 GiB) & 2061.7 & 1313.6 & 1665.4 & CPU \\
+ & 4 (103.2 GiB) & 1313.0 & 963.3 & 1531.9 & CPU+GPU \\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{0.8\textwidth}{\footnotesize $^{\ast}$31 of the 33 i9 Collection~4 runs ran at 93--113~MB/s in every mode, limited by the shared drive; the CPU and GPU maxima are single outlying runs at 128~KiB, so this row does not rank the modes.}
+\end{table*}
+
+The highest real-world result was 4,196.3~MB/s (Ryzen CPU, Collection~2, 1~MiB chunks). The RTX 5090 reached at most 1,508.2~MB/s (Collection~1, 16~KiB), well below the CPU. On Collections~1--2, combined execution was clearly slower than CPU-only on every system: the archive is written in order, so batches held by the slower GPU delay the CPU's output. In combined runs, the GPU compressed 15--47\% of the chunks on the real-world collections.
+
+Storage dominated the large collections. On the i7, Collections~3--4 do not fit in RAM and were read from and written to the same drive; 35 of the 44 CPU and combined runs there were limited by reading the source or writing the archive. On the i9, Collection~4 ran at 93--113~MB/s in 31 of its 33 runs whatever the mode, because data and archive share one drive. On the Ryzen system, with separate source and archive drives, writing the archive was still the limiting stage in most runs on Collections~3--4.
+
+\subsection{SDRBench}
+Each platform has 165 dataset--chunk-size cells (15 datasets $\times$ 11 chunk sizes). Fig.~\ref{fig:wins} shows which execution mode achieved the highest throughput in each cell. CPU-only won 123 cells on the i7, 91 on the i9, and 92 on the Ryzen system; combined execution won 42, 55, and 63; GPU-only won 0, 19, and 10. Across the three systems, CPU-only won 306 of 495 cells (61.8\%), combined execution 160 (32.3\%), and GPU-only 29 (5.9\%).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar stacked, bar width=22pt, width=\columnwidth, height=5.2cm,
+  ymin=0, ymax=175, ytick={0,25,50,75,100,125,150,165},
+  ylabel={Winning cells (of 165)}, ylabel style={font=\footnotesize},
+  symbolic x coords={i7/2070S, i9/5060L, R9/5090}, xtick=data,
+  tick label style={font=\footnotesize},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, font=\footnotesize, draw=none},
+  nodes near coords, nodes near coords style={font=\scriptsize, color=white},
+  point meta=explicit symbolic, enlarge x limits=0.25]
+\addplot[fill=cCPU, draw=none] coordinates {(i7/2070S,123)[123] (i9/5060L,91)[91] (R9/5090,92)[92]};
+\addplot[fill=cHYB, draw=none] coordinates {(i7/2070S,42)[42] (i9/5060L,55)[55] (R9/5090,63)[63]};
+\addplot[fill=cGPU, draw=none] coordinates {(i7/2070S,0)[] (i9/5060L,19)[19] (R9/5090,10)[10]};
+\legend{CPU, CPU+GPU, GPU}
+\end{axis}
+\end{tikzpicture}
+\caption{Winning execution mode for each SDRBench dataset--chunk-size cell on each platform (165 cells per platform).}
+\label{fig:wins}
+\end{figure}
+
+When the best chunk size is chosen separately for each mode, CPU-only had the highest per-dataset maximum on 14 datasets on the i7, 10 on the i9, and 9 on the Ryzen system; combined execution led on 1, 5, and 5. GPU-only led on one dataset, HACC on the Ryzen system: 1,621.0~MB/s at 256~KiB, against 1,509.7~MB/s for combined and 1,281.1~MB/s for CPU-only execution. The i7's single combined win (EXAFEL, 1,553.6 vs.\ 1,540.7~MB/s) is a near tie. On the Ryzen system, combined execution had its best results on Basilisk-Turbulence (2,886.2~MB/s), EXAFEL (2,523.7), XGC (2,036.6), Hurricane-ISABEL (1,826.9), and NWChem (1,728.8). On the i9, combined execution led on Basilisk-Turbulence, Miranda, NWChem, NYX, and S3D, mostly by small margins on drive-limited datasets (e.g., Miranda: CPU 179.7, GPU 180.4, combined 182.3~MB/s). In combined runs the GPU compressed a median of 20\%, 30\%, and 27\% of the chunks on the i7, i9, and Ryzen systems.
+
+The stage reports show the same storage effect as for the real-world collections. Writing the archive was the limiting stage in 114, 153, and 140 of the 165 CPU-only runs on the i7, i9, and Ryzen systems, and in 97, 139, and 143 of the combined runs. GPU-only runs were more often limited by compression itself: 148, 75, and 83 of 165. Thus the GPU encoder is the bottleneck when it runs alone, while CPU and combined runs on large datasets mostly wait on storage.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+\node[font=\footnotesize, anchor=south] at (1.800,0.30) {i7 / RTX 2070 SUPER};
+\node[font=\tiny\bfseries, anchor=south east, align=right] at (4.250,0.00) {best\\MB/s};
+\node[font=\tiny\bfseries, anchor=south east, align=right] at (4.790,0.00) {Expl.\\MB/s};
+\fill[cCPU] (0.000,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-0.300) rectangle ++(0.300,0.270);
+\fill[white] (0.480,-0.165) circle (0.075);
+\fill[black] (0.480,-0.165) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-0.165) {1,451};
+\node[font=\tiny, anchor=east] at (4.750,-0.165) {28};
+\fill[cCPU] (0.000,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-0.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-0.600) rectangle ++(0.300,0.270);
+\fill[white] (0.810,-0.465) circle (0.075);
+\fill[black] (0.810,-0.465) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-0.465) {1,684};
+\node[font=\tiny, anchor=east] at (4.750,-0.465) {28};
+\fill[cCPU] (0.000,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-0.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (3.300,-0.900) rectangle ++(0.300,0.270);
+\fill[white] (0.150,-0.765) circle (0.075);
+\fill[black] (0.150,-0.765) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-0.765) {1,824};
+\node[font=\tiny, anchor=east] at (4.750,-0.765) {32};
+\fill[cHYB] (0.000,-1.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.330,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-1.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.650,-1.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.980,-1.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-1.200) rectangle ++(0.300,0.270);
+\fill[white] (0.810,-1.065) circle (0.075);
+\fill[black] (0.810,-1.065) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-1.065) {1,536};
+\node[font=\tiny, anchor=east] at (4.750,-1.065) {23};
+\fill[cHYB] (0.000,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-1.500) rectangle ++(0.300,0.270);
+\fill[white] (0.480,-1.365) circle (0.075);
+\fill[black] (0.480,-1.365) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-1.365) {2,409};
+\node[font=\tiny, anchor=east] at (4.750,-1.365) {27};
+\fill[cCPU] (0.000,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-1.800) rectangle ++(0.300,0.270);
+\fill[white] (0.150,-1.665) circle (0.075);
+\fill[black] (0.150,-1.665) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-1.665) {1,676};
+\node[font=\tiny, anchor=east] at (4.750,-1.665) {23};
+\fill[cHYB] (0.000,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.330,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.660,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.990,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.320,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.650,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.980,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-2.100) rectangle ++(0.300,0.270);
+\fill[white] (1.470,-1.965) circle (0.075);
+\fill[black] (1.470,-1.965) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-1.965) {1,554};
+\node[font=\tiny, anchor=east] at (4.750,-1.965) {23};
+\fill[cCPU] (0.000,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.320,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-2.400) rectangle ++(0.300,0.270);
+\fill[white] (0.150,-2.265) circle (0.075);
+\fill[black] (0.150,-2.265) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-2.265) {1,841};
+\node[font=\tiny, anchor=east] at (4.750,-2.265) {25};
+\fill[cHYB] (0.000,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (3.300,-2.700) rectangle ++(0.300,0.270);
+\fill[white] (0.480,-2.565) circle (0.075);
+\fill[black] (0.480,-2.565) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-2.565) {937};
+\node[font=\tiny, anchor=east] at (4.750,-2.565) {30};
+\fill[cCPU] (0.000,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-3.000) rectangle ++(0.300,0.270);
+\fill[white] (1.140,-2.865) circle (0.075);
+\fill[black] (1.140,-2.865) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-2.865) {873};
+\node[font=\tiny, anchor=east] at (4.750,-2.865) {28};
+\fill[cHYB] (0.000,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.660,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.650,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.980,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.970,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (3.300,-3.300) rectangle ++(0.300,0.270);
+\fill[white] (0.480,-3.165) circle (0.075);
+\fill[black] (0.480,-3.165) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-3.165) {774};
+\node[font=\tiny, anchor=east] at (4.750,-3.165) {24};
+\fill[cCPU] (0.000,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.970,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-3.600) rectangle ++(0.300,0.270);
+\fill[white] (0.480,-3.465) circle (0.075);
+\fill[black] (0.480,-3.465) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-3.465) {883};
+\node[font=\tiny, anchor=east] at (4.750,-3.465) {29};
+\fill[cHYB] (0.000,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.320,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.650,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-3.900) rectangle ++(0.300,0.270);
+\fill[white] (1.140,-3.765) circle (0.075);
+\fill[black] (1.140,-3.765) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-3.765) {882};
+\node[font=\tiny, anchor=east] at (4.750,-3.765) {34};
+\fill[cCPU] (0.000,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.320,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.970,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-4.200) rectangle ++(0.300,0.270);
+\fill[white] (0.480,-4.065) circle (0.075);
+\fill[black] (0.480,-4.065) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-4.065) {1,018};
+\node[font=\tiny, anchor=east] at (4.750,-4.065) {39};
+\fill[cHYB] (0.000,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.320,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (3.300,-4.500) rectangle ++(0.300,0.270);
+\fill[white] (2.130,-4.365) circle (0.075);
+\fill[black] (2.130,-4.365) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-4.365) {731};
+\node[font=\tiny, anchor=east] at (4.750,-4.365) {17};
+\fill[cHYB] (0.000,-4.980) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.330,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-4.980) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.320,-4.980) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.650,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.310,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.640,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-4.980) rectangle ++(0.300,0.270);
+\fill[white] (2.460,-4.845) circle (0.075);
+\fill[black] (2.460,-4.845) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-4.845) {1,670};
+\node[font=\tiny, anchor=east] at (4.750,-4.845) {42};
+\fill[cCPU] (0.000,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.990,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.320,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (3.300,-5.280) rectangle ++(0.300,0.270);
+\fill[white] (0.150,-5.145) circle (0.075);
+\fill[black] (0.150,-5.145) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-5.145) {1,792};
+\node[font=\tiny, anchor=east] at (4.750,-5.145) {44};
+\fill[cCPU] (0.000,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.330,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.990,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.320,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.650,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (2.970,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (3.300,-5.580) rectangle ++(0.300,0.270);
+\fill[white] (0.150,-5.445) circle (0.075);
+\fill[black] (0.150,-5.445) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-5.445) {1,037};
+\node[font=\tiny, anchor=east] at (4.750,-5.445) {41};
+\fill[cCPU] (0.000,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.330,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (0.660,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (0.990,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (1.320,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.650,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (1.980,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.310,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.640,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (2.970,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (3.300,-5.880) rectangle ++(0.300,0.270);
+\fill[white] (0.810,-5.745) circle (0.075);
+\fill[black] (0.810,-5.745) circle (0.05);
+\node[font=\tiny, anchor=east] at (4.210,-5.745) {912};
+\node[font=\tiny, anchor=east] at (4.750,-5.745) {37};
+\node[font=\tiny, anchor=north] at (0.150,-5.900) {1};
+\node[font=\tiny, anchor=north] at (0.810,-5.900) {4};
+\node[font=\tiny, anchor=north] at (1.470,-5.900) {16};
+\node[font=\tiny, anchor=north] at (2.130,-5.900) {64};
+\node[font=\tiny, anchor=north] at (2.790,-5.900) {256};
+\node[font=\tiny, anchor=north] at (3.450,-5.900) {1K};
+\node[font=\scriptsize, anchor=north] at (1.800,-6.120) {Chunk size (KiB)};
+\node[font=\footnotesize, anchor=south] at (6.850,0.30) {i9 / RTX 5060 Laptop};
+\node[font=\tiny\bfseries, anchor=south east, align=right] at (9.300,0.00) {best\\MB/s};
+\node[font=\tiny\bfseries, anchor=south east, align=right] at (9.840,0.00) {Expl.\\MB/s};
+\fill[cCPU] (5.050,-0.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.380,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.350,-0.300) rectangle ++(0.300,0.270);
+\fill[white] (5.860,-0.165) circle (0.075);
+\fill[black] (5.860,-0.165) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-0.165) {1,577};
+\node[font=\tiny, anchor=east] at (9.800,-0.165) {23};
+\fill[cCPU] (5.050,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.350,-0.600) rectangle ++(0.300,0.270);
+\fill[white] (5.860,-0.465) circle (0.075);
+\fill[black] (5.860,-0.465) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-0.465) {1,235};
+\node[font=\tiny, anchor=east] at (9.800,-0.465) {25};
+\fill[cCPU] (5.050,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-0.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.020,-0.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.350,-0.900) rectangle ++(0.300,0.270);
+\fill[white] (5.530,-0.765) circle (0.075);
+\fill[black] (5.530,-0.765) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-0.765) {1,252};
+\node[font=\tiny, anchor=east] at (9.800,-0.765) {26};
+\fill[cCPU] (5.050,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-1.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.700,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.350,-1.200) rectangle ++(0.300,0.270);
+\fill[white] (6.190,-1.065) circle (0.075);
+\fill[black] (6.190,-1.065) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-1.065) {1,120};
+\node[font=\tiny, anchor=east] at (9.800,-1.065) {18};
+\fill[cHYB] (5.050,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-1.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.710,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-1.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.370,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.350,-1.500) rectangle ++(0.300,0.270);
+\fill[white] (8.500,-1.365) circle (0.075);
+\fill[black] (8.500,-1.365) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-1.365) {2,046};
+\node[font=\tiny, anchor=east] at (9.800,-1.365) {22};
+\fill[cHYB] (5.050,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.380,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.040,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.370,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.030,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.020,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.350,-1.800) rectangle ++(0.300,0.270);
+\fill[white] (5.200,-1.665) circle (0.075);
+\fill[black] (5.200,-1.665) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-1.665) {1,710};
+\node[font=\tiny, anchor=east] at (9.800,-1.665) {18};
+\fill[cHYB] (5.050,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.710,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.370,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.700,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.030,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.360,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.020,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.350,-2.100) rectangle ++(0.300,0.270);
+\fill[white] (5.530,-1.965) circle (0.075);
+\fill[black] (5.530,-1.965) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-1.965) {1,960};
+\node[font=\tiny, anchor=east] at (9.800,-1.965) {17};
+\fill[cCPU] (5.050,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.710,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.370,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.700,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.030,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.360,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.690,-2.400) rectangle ++(0.300,0.270);
+\fill[cGPU] (8.020,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.350,-2.400) rectangle ++(0.300,0.270);
+\fill[white] (5.200,-2.265) circle (0.075);
+\fill[black] (5.200,-2.265) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-2.265) {735};
+\node[font=\tiny, anchor=east] at (9.800,-2.265) {20};
+\fill[cHYB] (5.050,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.040,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.370,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.700,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.360,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.350,-2.700) rectangle ++(0.300,0.270);
+\fill[white] (5.200,-2.565) circle (0.075);
+\fill[black] (5.200,-2.565) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-2.565) {1,067};
+\node[font=\tiny, anchor=east] at (9.800,-2.565) {24};
+\fill[cHYB] (5.050,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-3.000) rectangle ++(0.300,0.270);
+\fill[cGPU] (5.710,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-3.000) rectangle ++(0.300,0.270);
+\fill[cGPU] (7.030,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-3.000) rectangle ++(0.300,0.270);
+\fill[cGPU] (8.020,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.350,-3.000) rectangle ++(0.300,0.270);
+\fill[white] (7.840,-2.865) circle (0.075);
+\fill[black] (7.840,-2.865) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-2.865) {336};
+\node[font=\tiny, anchor=east] at (9.800,-2.865) {22};
+\fill[cHYB] (5.050,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.380,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-3.300) rectangle ++(0.300,0.270);
+\fill[cGPU] (6.040,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.030,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-3.300) rectangle ++(0.300,0.270);
+\fill[cGPU] (7.690,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.020,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.350,-3.300) rectangle ++(0.300,0.270);
+\fill[white] (5.530,-3.165) circle (0.075);
+\fill[black] (5.530,-3.165) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-3.165) {242};
+\node[font=\tiny, anchor=east] at (9.800,-3.165) {19};
+\fill[cHYB] (5.050,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.380,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.040,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.700,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.030,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-3.600) rectangle ++(0.300,0.270);
+\fill[cGPU] (7.690,-3.600) rectangle ++(0.300,0.270);
+\fill[cGPU] (8.020,-3.600) rectangle ++(0.300,0.270);
+\fill[cGPU] (8.350,-3.600) rectangle ++(0.300,0.270);
+\fill[white] (5.530,-3.465) circle (0.075);
+\fill[black] (5.530,-3.465) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-3.465) {274};
+\node[font=\tiny, anchor=east] at (9.800,-3.465) {23};
+\fill[cCPU] (5.050,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.710,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.040,-3.900) rectangle ++(0.300,0.270);
+\fill[cGPU] (6.370,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.700,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.030,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.350,-3.900) rectangle ++(0.300,0.270);
+\fill[white] (5.200,-3.765) circle (0.075);
+\fill[black] (5.200,-3.765) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-3.765) {416};
+\node[font=\tiny, anchor=east] at (9.800,-3.765) {28};
+\fill[cCPU] (5.050,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.380,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.710,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.040,-4.200) rectangle ++(0.300,0.270);
+\fill[cGPU] (6.370,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.700,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-4.200) rectangle ++(0.300,0.270);
+\fill[cGPU] (7.360,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.020,-4.200) rectangle ++(0.300,0.270);
+\fill[cGPU] (8.350,-4.200) rectangle ++(0.300,0.270);
+\fill[white] (8.170,-4.065) circle (0.075);
+\fill[black] (8.170,-4.065) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-4.065) {182};
+\node[font=\tiny, anchor=east] at (9.800,-4.065) {32};
+\fill[cCPU] (5.050,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-4.500) rectangle ++(0.300,0.270);
+\fill[cGPU] (5.710,-4.500) rectangle ++(0.300,0.270);
+\fill[cGPU] (6.040,-4.500) rectangle ++(0.300,0.270);
+\fill[cGPU] (6.370,-4.500) rectangle ++(0.300,0.270);
+\fill[cGPU] (6.700,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.030,-4.500) rectangle ++(0.300,0.270);
+\fill[cGPU] (7.360,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.690,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-4.500) rectangle ++(0.300,0.270);
+\fill[cGPU] (8.350,-4.500) rectangle ++(0.300,0.270);
+\fill[white] (5.200,-4.365) circle (0.075);
+\fill[black] (5.200,-4.365) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-4.365) {508};
+\node[font=\tiny, anchor=east] at (9.800,-4.365) {14};
+\fill[cCPU] (5.050,-4.980) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.380,-4.980) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.710,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.690,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-4.980) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.350,-4.980) rectangle ++(0.300,0.270);
+\fill[white] (7.510,-4.845) circle (0.075);
+\fill[black] (7.510,-4.845) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-4.845) {1,538};
+\node[font=\tiny, anchor=east] at (9.800,-4.845) {22};
+\fill[cCPU] (5.050,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.380,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.040,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.370,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.700,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.690,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.020,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.350,-5.280) rectangle ++(0.300,0.270);
+\fill[white] (5.860,-5.145) circle (0.075);
+\fill[black] (5.860,-5.145) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-5.145) {2,153};
+\node[font=\tiny, anchor=east] at (9.800,-5.145) {30};
+\fill[cHYB] (5.050,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (5.710,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.040,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.370,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (6.700,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.030,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-5.580) rectangle ++(0.300,0.270);
+\fill[cGPU] (7.690,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (8.020,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.350,-5.580) rectangle ++(0.300,0.270);
+\fill[white] (5.530,-5.445) circle (0.075);
+\fill[black] (5.530,-5.445) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-5.445) {779};
+\node[font=\tiny, anchor=east] at (9.800,-5.445) {33};
+\fill[cCPU] (5.050,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.380,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (5.710,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.040,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (6.370,-5.880) rectangle ++(0.300,0.270);
+\fill[cGPU] (6.700,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.030,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (7.360,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (7.690,-5.880) rectangle ++(0.300,0.270);
+\fill[cGPU] (8.020,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (8.350,-5.880) rectangle ++(0.300,0.270);
+\fill[white] (7.510,-5.745) circle (0.075);
+\fill[black] (7.510,-5.745) circle (0.05);
+\node[font=\tiny, anchor=east] at (9.260,-5.745) {275};
+\node[font=\tiny, anchor=east] at (9.800,-5.745) {30};
+\node[font=\tiny, anchor=north] at (5.200,-5.900) {1};
+\node[font=\tiny, anchor=north] at (5.860,-5.900) {4};
+\node[font=\tiny, anchor=north] at (6.520,-5.900) {16};
+\node[font=\tiny, anchor=north] at (7.180,-5.900) {64};
+\node[font=\tiny, anchor=north] at (7.840,-5.900) {256};
+\node[font=\tiny, anchor=north] at (8.500,-5.900) {1K};
+\node[font=\scriptsize, anchor=north] at (6.850,-6.120) {Chunk size (KiB)};
+\node[font=\footnotesize, anchor=south] at (11.900,0.30) {Ryzen 9 / RTX 5090};
+\node[font=\tiny\bfseries, anchor=south east, align=right] at (14.350,0.00) {best\\MB/s};
+\node[font=\tiny\bfseries, anchor=south east, align=right] at (14.890,0.00) {Expl.\\MB/s};
+\fill[cCPU] (10.100,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-0.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.760,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.090,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-0.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-0.300) rectangle ++(0.300,0.270);
+\fill[white] (11.240,-0.165) circle (0.075);
+\fill[black] (11.240,-0.165) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-0.165) {1,090};
+\node[font=\tiny, anchor=east] at (14.850,-0.165) {39};
+\fill[cHYB] (10.100,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.090,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-0.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-0.600) rectangle ++(0.300,0.270);
+\fill[white] (10.910,-0.465) circle (0.075);
+\fill[black] (10.910,-0.465) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-0.465) {3,597};
+\node[font=\tiny, anchor=east] at (14.850,-0.465) {44};
+\fill[cCPU] (10.100,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-0.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.760,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.090,-0.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.420,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-0.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.080,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-0.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.070,-0.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-0.900) rectangle ++(0.300,0.270);
+\fill[white] (10.910,-0.765) circle (0.075);
+\fill[black] (10.910,-0.765) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-0.765) {2,037};
+\node[font=\tiny, anchor=east] at (14.850,-0.765) {44};
+\fill[cHYB] (10.100,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-1.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.760,-1.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-1.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.070,-1.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-1.200) rectangle ++(0.300,0.270);
+\fill[white] (11.570,-1.065) circle (0.075);
+\fill[black] (11.570,-1.065) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-1.065) {3,143};
+\node[font=\tiny, anchor=east] at (14.850,-1.065) {32};
+\fill[cHYB] (10.100,-1.500) rectangle ++(0.300,0.270);
+\fill[cGPU] (10.430,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.090,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-1.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.750,-1.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.080,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-1.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.740,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-1.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-1.500) rectangle ++(0.300,0.270);
+\fill[white] (12.560,-1.365) circle (0.075);
+\fill[black] (12.560,-1.365) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-1.365) {4,380};
+\node[font=\tiny, anchor=east] at (14.850,-1.365) {41};
+\fill[cHYB] (10.100,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.750,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.080,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-1.800) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.740,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-1.800) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-1.800) rectangle ++(0.300,0.270);
+\fill[white] (13.220,-1.665) circle (0.075);
+\fill[black] (13.220,-1.665) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-1.665) {2,568};
+\node[font=\tiny, anchor=east] at (14.850,-1.665) {31};
+\fill[cCPU] (10.100,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.430,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.760,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.090,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.080,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.410,-2.100) rectangle ++(0.300,0.270);
+\fill[cGPU] (12.740,-2.100) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-2.100) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.400,-2.100) rectangle ++(0.300,0.270);
+\fill[white] (12.560,-1.965) circle (0.075);
+\fill[black] (12.560,-1.965) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-1.965) {2,524};
+\node[font=\tiny, anchor=east] at (14.850,-1.965) {32};
+\fill[cGPU] (10.100,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.420,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.750,-2.400) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.080,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-2.400) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-2.400) rectangle ++(0.300,0.270);
+\fill[white] (12.560,-2.265) circle (0.075);
+\fill[black] (12.560,-2.265) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-2.265) {1,544};
+\node[font=\tiny, anchor=east] at (14.850,-2.265) {35};
+\fill[cHYB] (10.100,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.090,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.420,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.750,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-2.700) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-2.700) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.740,-2.700) rectangle ++(0.300,0.270);
+\fill[cGPU] (13.070,-2.700) rectangle ++(0.300,0.270);
+\fill[cGPU] (13.400,-2.700) rectangle ++(0.300,0.270);
+\fill[white] (11.570,-2.565) circle (0.075);
+\fill[black] (11.570,-2.565) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-2.565) {1,729};
+\node[font=\tiny, anchor=east] at (14.850,-2.565) {41};
+\fill[cHYB] (10.100,-3.000) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.430,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-3.000) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-3.000) rectangle ++(0.300,0.270);
+\fill[cGPU] (12.740,-3.000) rectangle ++(0.300,0.270);
+\fill[cGPU] (13.070,-3.000) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-3.000) rectangle ++(0.300,0.270);
+\fill[white] (10.910,-2.865) circle (0.075);
+\fill[black] (10.910,-2.865) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-2.865) {3,436};
+\node[font=\tiny, anchor=east] at (14.850,-2.865) {38};
+\fill[cHYB] (10.100,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.420,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.080,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.410,-3.300) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-3.300) rectangle ++(0.300,0.270);
+\fill[cGPU] (13.070,-3.300) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.400,-3.300) rectangle ++(0.300,0.270);
+\fill[white] (10.250,-3.165) circle (0.075);
+\fill[black] (10.250,-3.165) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-3.165) {2,886};
+\node[font=\tiny, anchor=east] at (14.850,-3.165) {32};
+\fill[cCPU] (10.100,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.760,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.080,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.410,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-3.600) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.070,-3.600) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-3.600) rectangle ++(0.300,0.270);
+\fill[white] (10.580,-3.465) circle (0.075);
+\fill[black] (10.580,-3.465) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-3.465) {1,222};
+\node[font=\tiny, anchor=east] at (14.850,-3.465) {41};
+\fill[cHYB] (10.100,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.430,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.760,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.750,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.080,-3.900) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.410,-3.900) rectangle ++(0.300,0.270);
+\fill[cGPU] (12.740,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-3.900) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-3.900) rectangle ++(0.300,0.270);
+\fill[white] (11.240,-3.765) circle (0.075);
+\fill[black] (11.240,-3.765) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-3.765) {1,827};
+\node[font=\tiny, anchor=east] at (14.850,-3.765) {48};
+\fill[cCPU] (10.100,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.420,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.740,-4.200) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-4.200) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.400,-4.200) rectangle ++(0.300,0.270);
+\fill[white] (10.580,-4.065) circle (0.075);
+\fill[black] (10.580,-4.065) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-4.065) {2,128};
+\node[font=\tiny, anchor=east] at (14.850,-4.065) {53};
+\fill[cCPU] (10.100,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.430,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (10.760,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.090,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.420,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-4.500) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.410,-4.500) rectangle ++(0.300,0.270);
+\fill[cGPU] (12.740,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.070,-4.500) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.400,-4.500) rectangle ++(0.300,0.270);
+\fill[white] (12.890,-4.365) circle (0.075);
+\fill[black] (12.890,-4.365) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-4.365) {1,621};
+\node[font=\tiny, anchor=east] at (14.850,-4.365) {30};
+\fill[cHYB] (10.100,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.090,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-4.980) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-4.980) rectangle ++(0.300,0.270);
+\fill[white] (11.900,-4.845) circle (0.075);
+\fill[black] (11.900,-4.845) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-4.845) {3,978};
+\node[font=\tiny, anchor=east] at (14.850,-4.845) {23};
+\fill[cCPU] (10.100,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.750,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.740,-5.280) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.070,-5.280) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-5.280) rectangle ++(0.300,0.270);
+\fill[white] (13.550,-5.145) circle (0.075);
+\fill[black] (13.550,-5.145) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-5.145) {4,196};
+\node[font=\tiny, anchor=east] at (14.850,-5.145) {62};
+\fill[cHYB] (10.100,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-5.580) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.420,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (11.750,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.740,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-5.580) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.400,-5.580) rectangle ++(0.300,0.270);
+\fill[white] (12.560,-5.445) circle (0.075);
+\fill[black] (12.560,-5.445) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-5.445) {2,062};
+\node[font=\tiny, anchor=east] at (14.850,-5.445) {56};
+\fill[cCPU] (10.100,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.430,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (10.760,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.090,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.420,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (11.750,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.080,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (12.410,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (12.740,-5.880) rectangle ++(0.300,0.270);
+\fill[cCPU] (13.070,-5.880) rectangle ++(0.300,0.270);
+\fill[cHYB] (13.400,-5.880) rectangle ++(0.300,0.270);
+\fill[white] (11.900,-5.745) circle (0.075);
+\fill[black] (11.900,-5.745) circle (0.05);
+\node[font=\tiny, anchor=east] at (14.310,-5.745) {1,532};
+\node[font=\tiny, anchor=east] at (14.850,-5.745) {52};
+\node[font=\tiny, anchor=north] at (10.250,-5.900) {1};
+\node[font=\tiny, anchor=north] at (10.910,-5.900) {4};
+\node[font=\tiny, anchor=north] at (11.570,-5.900) {16};
+\node[font=\tiny, anchor=north] at (12.230,-5.900) {64};
+\node[font=\tiny, anchor=north] at (12.890,-5.900) {256};
+\node[font=\tiny, anchor=north] at (13.550,-5.900) {1K};
+\node[font=\scriptsize, anchor=north] at (11.900,-6.120) {Chunk size (KiB)};
+\node[font=\scriptsize\bfseries, anchor=south east] at (-0.05,0.00) {Workload (GB)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-0.165) {QMCPACK (0.6)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-0.465) {Brown-Samples (0.8)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-0.765) {XGC (3.1)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-1.065) {EXAALT (4.4)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-1.365) {NSTX-GPI (4.4)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-1.665) {NYX (6.4)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-1.965) {EXAFEL (10.4)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-2.265) {SCALE-LETKF (13.5)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-2.565) {NWChem (19.4)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-2.865) {CESM-ATM (26.3)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-3.165) {Basilisk-Turb. (46.2)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-3.465) {S3D (55.0)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-3.765) {Hurricane-ISABEL (93.2)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-4.065) {Miranda (118.1)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-4.365) {HACC (150.2)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-4.845) {Collection 1 (5.6)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-5.145) {Collection 2 (16.4)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-5.445) {Collection 3 (63.9)};
+\node[font=\scriptsize, anchor=east] at (-0.05,-5.745) {Collection 4 (110.8)};
+\draw[gray!60, line width=0.4pt] (-2.9,-4.605) -- (14.850,-4.605);
+\fill[cCPU] (2.825,-6.930) rectangle ++(0.25,0.2);
+\node[font=\scriptsize, anchor=west] at (3.125,-6.830) {CPU-only};
+\fill[cHYB] (4.725,-6.930) rectangle ++(0.25,0.2);
+\node[font=\scriptsize, anchor=west] at (5.025,-6.830) {CPU+GPU};
+\fill[cGPU] (6.625,-6.930) rectangle ++(0.25,0.2);
+\node[font=\scriptsize, anchor=west] at (6.925,-6.830) {GPU-only};
+\fill[white] (8.645,-6.830) circle (0.075);
+\fill[black] (8.645,-6.830) circle (0.05);
+\node[font=\scriptsize, anchor=west] at (8.825,-6.830) {fastest cell};
+\end{tikzpicture}
+\caption{Fastest execution mode for every workload and chunk size on each platform (one run per cell). The 15 SDRBench datasets are sorted by size, smallest at the top, followed by real-world Collections~1--4 below the line; columns are the 11 chunk sizes from 1~KiB to 1~MiB. The dot marks the fastest cell of each row. At the right of each panel, \emph{best} is that cell's throughput and \emph{Expl.} is the throughput of Windows Explorer's built-in ZIP on the same workload (MB/s). Sizes are in decimal GB.}
+\label{fig:sdrmap}
+\end{figure*}
+
+\subsection{Per-dataset behavior on SDRBench}
+Fig.~\ref{fig:sdrmap} shows the winning mode for every SDRBench dataset and real-world collection at every chunk size, together with the Windows Explorer ZIP throughput for each workload. Three groups stand out among the SDRBench datasets.
+
+\emph{Small datasets.} QMCPACK (0.6~GB) and Brown-Samples (0.8~GB) favored the CPU almost everywhere: CPU-only won 62 of their 66 cells across the three systems, and the GPU alone reached only 17--41\% of the CPU's best throughput. These runs last about one second, so OpenCL start-up and GPU set-up take a large share of the time. NSTX-GPI and EXAALT were also CPU-dominated: their CPU-only best throughputs were 1.1--4.4~GB/s, and the GPU alone reached at most 43\% of them.
+
+\emph{Large datasets.} On HACC, Miranda, Hurricane-ISABEL, S3D, Basilisk-Turbulence, and CESM-ATM, the winners are mixed and change from one chunk size to the next. Here storage limits all three modes, so their throughputs are close and single-run noise decides many cells. On the i9, 18 of its 19 GPU-only wins came from such datasets (HACC 6, Miranda 3, S3D 3, CESM-ATM 3, Basilisk-Turbulence 2, Hurricane-ISABEL 1). On the Ryzen system, the GPU alone exceeded the CPU's best throughput on HACC (1.27$\times$) and Hurricane-ISABEL (1.08$\times$), and 8 of its 10 GPU-only wins were at chunk sizes of 256~KiB to 1~MiB.
+
+\emph{Datasets that favor combined execution.} EXAFEL favored combined execution on all three systems: it won 8 of 11 cells on the i7 and the i9, and on the Ryzen system its best combined throughput was 1.27$\times$ the CPU's. On the Ryzen system, combined execution also exceeded the CPU's best on XGC (1.23$\times$), NWChem (1.19$\times$), HACC (1.18$\times$), and Hurricane-ISABEL (1.17$\times$). On the i9, NWChem (1.20$\times$) and Basilisk-Turbulence (1.07$\times$) gained most. On the i7, combined execution never exceeded the CPU by more than 1\%.
+
+\emph{Comparison with Windows Explorer ZIP.} Explorer compressed the SDRBench datasets at 29.6--52.8~MB/s on the Ryzen system, 17.0--39.0~MB/s on the i7, and 14.0--31.8~MB/s on the i9. The fastest \texttt{oclzip} configuration was a median of 55$\times$, 52$\times$, and 45$\times$ faster per dataset on these systems (ranges 28--107$\times$, 26--88$\times$, and 6--113$\times$); the 6$\times$ minimum is Miranda on the i9, where the shared drive limited \texttt{oclzip} to 182~MB/s. Explorer's archives were smaller (Table~\ref{tab:saved}).
+
+\subsection{Effect of chunk size}
+Fig.~\ref{fig:chunks} shows throughput against chunk size for Collection~1, the smallest real-world collection. GPU-only throughput is roughly flat from 4 to 256~KiB and falls sharply at 512~KiB and 1~MiB: the RTX 5090 dropped from 1,508~MB/s at 16~KiB to 310~MB/s at 1~MiB, the RTX 2070 SUPER from 734 to 239~MB/s, and the RTX 5060 Laptop from 630 to 212~MB/s. Because each chunk is encoded serially by one work-item and the batch size is capped by memory (Section~\ref{sec:encoder}), large chunks give the GPU far fewer, longer work-items per launch (roughly 700--1,000 at 1~MiB instead of 8,192), leaving it under-occupied. Combined throughput follows the GPU downward at large chunks (Ryzen: 2,865~MB/s at 16~KiB, 825~MB/s at 1~MiB), since in-order writing waits for the GPU's batches. CPU throughput is much less sensitive: on the Ryzen system it stayed between 3,534 and 3,978~MB/s from 4 to 512~KiB. The i9 curves are noisy, which illustrates the variability of single runs on a shared laptop drive. The isolated dips on the i7 (combined 119 and 619~MB/s at 4 and 8~KiB, between 1,391~MB/s at 2~KiB and 1,583~MB/s at 16~KiB; CPU-only 664~MB/s at 16~KiB, between 1,522 and 1,598~MB/s) are likewise single-run outliers, most likely write stalls on the i7's nearly full drive, and should not be read as chunk-size effects.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[chunkax, ymax=2000, title={i7-10700K / RTX 2070 SUPER}, ylabel={Throughput (MB/s)}]
+\addplot[cCPU, thick, mark=*, mark size=1.5pt] coordinates {(0,1268) (1,1370) (2,1554) (3,1522) (4,664) (5,1598) (6,1669) (7,1670) (8,1666) (9,1629) (10,1308)};
+\addplot[cHYB, thick, mark=square*, mark size=1.5pt] coordinates {(0,1270) (1,1391) (2,119) (3,619) (4,1583) (5,1630) (6,1496) (7,1408) (8,1203) (9,933) (10,601)};
+\addplot[cGPU, thick, mark=triangle*, mark size=1.5pt] coordinates {(0,597) (1,659) (2,701) (3,628) (4,627) (5,734) (6,690) (7,649) (8,558) (9,377) (10,239)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[chunkax, ymax=2400, title={i9-13900H / RTX 5060 Laptop}, legend style={at={(0.03,0.97)}, anchor=north west, font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1}]
+\addplot[cCPU, thick, mark=*, mark size=1.5pt] coordinates {(0,979) (1,654) (2,720) (3,815) (4,869) (5,867) (6,1054) (7,1538) (8,1513) (9,1109) (10,297)};
+\addplot[cHYB, thick, mark=square*, mark size=1.5pt] coordinates {(0,164) (1,724) (2,777) (3,267) (4,867) (5,336) (6,950) (7,566) (8,422) (9,793) (10,587)};
+\addplot[cGPU, thick, mark=triangle*, mark size=1.5pt] coordinates {(0,471) (1,213) (2,561) (3,588) (4,612) (5,606) (6,565) (7,630) (8,598) (9,377) (10,212)};
+\legend{CPU, CPU+GPU, GPU}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[chunkax, ymax=4500, title={Ryzen 9 9950X3D / RTX 5090}]
+\addplot[cCPU, thick, mark=*, mark size=1.5pt] coordinates {(0,1750) (1,2640) (2,3534) (3,3813) (4,3938) (5,3978) (6,3912) (7,3923) (8,3865) (9,3706) (10,3550)};
+\addplot[cHYB, thick, mark=square*, mark size=1.5pt] coordinates {(0,1986) (1,2528) (2,2636) (3,2768) (4,2865) (5,2846) (6,2739) (7,2137) (8,1628) (9,1425) (10,825)};
+\addplot[cGPU, thick, mark=triangle*, mark size=1.5pt] coordinates {(0,1176) (1,1306) (2,1382) (3,1476) (4,1508) (5,1505) (6,1473) (7,1341) (8,1085) (9,601) (10,310)};
+\end{axis}
+\end{tikzpicture}
+\caption{Throughput versus chunk size on Collection~1 (5.2~GiB), one run per point; y-axis ranges differ per platform. GPU-only and combined throughput fall at 512~KiB--1~MiB, while CPU-only throughput stays high. Space saved rises from 45.6\% at 1~KiB to 57.3\% at 32~KiB and 58.3\% at 1~MiB, identically in all modes.}
+\label{fig:chunks}
+\end{figure*}
+
+Chunk size has a smaller effect on space saved. Because matches cannot cross chunk boundaries, larger chunks compress slightly better, but the gain levels off: from 1~KiB to the best chunk size, Collection~1 rose from 45.6\% to 58.3\%, while Collections~3--4 peaked at 128~KiB (36.9\% and 18.7\%) and were slightly lower at 1~MiB. On SDRBench, no dataset changed by more than 5.3 percentage points between 1~KiB and 1~MiB (largest: NSTX-GPI, 34.0\% to 39.3\%). For throughput, chunk sizes of 16--64~KiB were a reasonable compromise across modes on these systems.
+
+\subsection{Effect of workload size}
+To relate workload size to GPU performance, the 19 workloads of each platform (4 collections and 15 SDRBench datasets) were ordered by size, from QMCPACK (0.63~GB) to HACC (150.2~GB). Fig.~\ref{fig:size} plots, for each workload, the best GPU-only throughput divided by the best CPU-only throughput, and the median share of chunks the GPU compressed in combined runs. Each platform also has a least-squares trend line against the logarithm of workload size.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[sizeax, width=8.4cm, height=6.0cm, ymax=1.5, ylabel={GPU-only / CPU-only best throughput}, title={(a) GPU throughput relative to CPU},
+  legend to name=sizelegend, legend columns=3, legend style={font=\footnotesize, draw=none, /tikz/every even column/.append style={column sep=6pt}}]
+\draw[black, thick, dotted] (axis cs:-0.301,1) -- (axis cs:2.301,1) node[pos=0.02, font=\scriptsize, anchor=south west] {GPU = CPU};
+\addplot[only marks, mark=*, mark size=2pt, color=pI7, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,0.254) (-0.092,0.263) (0.487,0.266) (0.647,0.276) (0.647,0.322) (0.747,0.439) (0.809,0.267) (1.017,0.284) (1.132,0.269) (1.215,0.409) (1.288,0.481) (1.420,0.566) (1.664,0.584) (1.740,0.524) (1.806,0.583) (1.969,0.641) (2.045,0.569) (2.072,0.638) (2.177,0.627)};
+\addlegendentry{i7-10700K / RTX 2070 SUPER}
+\addplot[only marks, mark=square*, mark size=2pt, color=pI9, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,0.170) (-0.092,0.252) (0.487,0.459) (0.647,0.430) (0.647,0.366) (0.747,0.409) (0.809,0.375) (1.017,0.316) (1.132,0.593) (1.215,0.285) (1.288,0.537) (1.420,0.935) (1.664,0.816) (1.740,0.751) (1.806,0.458) (1.969,0.617) (2.045,0.606) (2.072,1.004) (2.177,0.798)};
+\addlegendentry{i9-13900H / RTX 5060 Laptop}
+\addplot[only marks, mark=triangle*, mark size=2pt, color=pR9, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,0.407) (-0.092,0.181) (0.487,0.417) (0.647,0.273) (0.647,0.405) (0.747,0.379) (0.809,0.480) (1.017,0.704) (1.132,0.690) (1.215,0.354) (1.288,0.800) (1.420,0.350) (1.664,0.381) (1.740,0.816) (1.806,0.637) (1.969,1.080) (2.045,0.734) (2.072,0.699) (2.177,1.265)};
+\addlegendentry{Ryzen 9 9950X3D / RTX 5090}
+\addplot[pI7, very thick, forget plot] coordinates {(-0.201,0.171) (2.177,0.622)};
+\addplot[pI9, very thick, forget plot] coordinates {(-0.201,0.182) (2.177,0.787)};
+\addplot[pR9, very thick, forget plot] coordinates {(-0.201,0.190) (2.177,0.860)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[sizeax, width=8.4cm, height=6.0cm, ymax=50, ylabel={Median GPU share of chunks (\%)}, title={(b) GPU share of the work in combined mode}]
+\addplot[only marks, mark=*, mark size=2pt, color=pI7, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,16.000) (-0.092,16.700) (0.487,16.400) (0.647,16.600) (0.647,21.100) (0.747,17.800) (0.809,16.600) (1.017,16.200) (1.132,19.600) (1.215,21.500) (1.288,24.900) (1.420,28.100) (1.664,27.200) (1.740,26.800) (1.806,26.500) (1.969,25.300) (2.045,26.300) (2.072,31.300) (2.177,32.100)};
+\addplot[only marks, mark=square*, mark size=2pt, color=pI9, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,21.300) (-0.092,25.000) (0.487,30.600) (0.647,31.700) (0.647,27.500) (0.747,21.500) (0.809,25.000) (1.017,21.900) (1.132,33.400) (1.215,18.100) (1.288,29.800) (1.420,37.000) (1.664,43.300) (1.740,41.400) (1.806,33.600) (1.969,35.300) (2.045,42.100) (2.072,38.200) (2.177,43.900)};
+\addplot[only marks, mark=triangle*, mark size=2pt, color=pR9, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,26.600) (-0.092,15.400) (0.487,28.400) (0.647,24.100) (0.647,18.500) (0.747,14.800) (0.809,25.000) (1.017,23.200) (1.132,31.100) (1.215,17.900) (1.288,33.200) (1.420,28.700) (1.664,25.300) (1.740,29.700) (1.806,23.400) (1.969,25.000) (2.045,28.200) (2.072,28.600) (2.177,27.400)};
+\addplot[pI7, very thick, forget plot] coordinates {(-0.201,13.071) (2.177,29.156)};
+\addplot[pI9, very thick, forget plot] coordinates {(-0.201,19.853) (2.177,39.967)};
+\addplot[pR9, very thick, forget plot] coordinates {(-0.201,20.744) (2.177,27.979)};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{2pt}\ref{sizelegend}
+\caption{GPU performance relative to the CPU versus workload size, one point per workload (19 per platform) and a least-squares trend line per platform. (a) Best GPU-only throughput divided by best CPU-only throughput; the dotted line marks parity. (b) Median share of chunks compressed by the GPU in combined CPU+GPU runs.}
+\label{fig:size}
+\end{figure*}
+
+The GPU's position relative to the CPU improves clearly with workload size. The Spearman rank correlation between workload size and the GPU/CPU throughput ratio is 0.92 on the i7, 0.77 on the i9, and 0.65 on the Ryzen system. For the ten smallest workloads the GPU reached on average 30\%, 37\%, and 43\% of the CPU's best throughput; for the nine largest, 58\%, 72\%, and 75\%. The GPU reached or exceeded CPU throughput only on large workloads: Miranda on the i9 (1.00) and Hurricane-ISABEL (1.08) and HACC (1.27) on the Ryzen system. The GPU's share of the work in combined mode rose in the same way, from an average of 17.9\% to 27.6\% on the i7 and from 25.6\% to 38.3\% on the i9 (rank correlations 0.88 and 0.77); on the Ryzen system it rose less, from 22.5\% to 27.7\% (0.39).
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[sizeax, width=6.1cm, height=5cm, ymax=2900, title={i7-10700K / RTX 2070 SUPER}, ylabel={Best throughput (MB/s)}]
+\addplot[only marks, mark=*, mark size=1.8pt, color=cCPU, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,1450.700) (-0.092,1683.500) (0.487,1823.900) (0.647,1536.400) (0.647,2408.600) (0.747,1670.300) (0.809,1676.300) (1.017,1540.700) (1.132,1841.400) (1.215,1791.500) (1.288,937.400) (1.420,872.700) (1.664,773.700) (1.740,883.100) (1.806,1036.700) (1.969,882.500) (2.045,911.700) (2.072,1018.000) (2.177,731.200)};
+\addplot[only marks, mark=triangle*, mark size=2.2pt, color=cGPU, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,368.300) (-0.092,442.400) (0.487,485.400) (0.647,424.800) (0.647,774.500) (0.747,733.900) (0.809,448.200) (1.017,437.800) (1.132,495.200) (1.215,732.400) (1.288,451.200) (1.420,494.300) (1.664,452.100) (1.740,463.100) (1.806,604.100) (1.969,566.000) (2.045,519.100) (2.072,649.000) (2.177,458.600)};
+\addplot[cCPU, very thick] coordinates {(-0.201,2014.287) (2.177,861.718)};
+\addplot[cGPU, very thick] coordinates {(-0.201,485.699) (2.177,555.218)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[sizeax, width=6.1cm, height=5cm, ymax=2900, title={i9-13900H / RTX 5060 Laptop}, legend to name=abslegend, legend columns=4, legend style={font=\footnotesize, draw=none, /tikz/every even column/.append style={column sep=6pt}}]
+\addplot[only marks, mark=*, mark size=1.8pt, color=cCPU, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,1576.900) (-0.092,1235.100) (0.487,1252.400) (0.647,1119.500) (0.647,2046.300) (0.747,1538.300) (0.809,1696.700) (1.017,1960.300) (1.132,734.800) (1.215,2152.900) (1.288,891.300) (1.420,336.200) (1.664,225.200) (1.740,268.900) (1.806,778.600) (1.969,415.900) (2.045,274.600) (2.072,179.700) (2.177,507.600)};
+\addplot[only marks, mark=triangle*, mark size=2.2pt, color=cGPU, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,267.400) (-0.092,311.200) (0.487,574.500) (0.647,481.600) (0.647,749.900) (0.747,629.700) (0.809,635.600) (1.017,619.900) (1.132,435.600) (1.215,613.400) (1.288,478.500) (1.420,314.500) (1.664,183.700) (1.740,202.000) (1.806,356.300) (1.969,256.700) (2.045,166.300) (2.072,180.400) (2.177,405.100)};
+\addplot[cCPU, very thick] coordinates {(-0.201,1910.734) (2.177,369.966)};
+\addplot[cGPU, very thick] coordinates {(-0.201,572.011) (2.177,301.370)};
+\legend{CPU (best per workload), GPU (best per workload), CPU trend, GPU trend}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[sizeax, width=6.1cm, height=5cm, ymax=5000, title={Ryzen 9 9950X3D / RTX 5090}]
+\addplot[only marks, mark=*, mark size=1.8pt, color=cCPU, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,1089.500) (-0.092,3597.100) (0.487,1660.200) (0.647,3142.600) (0.647,4380.000) (0.747,3977.700) (0.809,2568.200) (1.017,1980.300) (1.132,1544.300) (1.215,4196.300) (1.288,1456.400) (1.420,3435.800) (1.664,2847.100) (1.740,1222.000) (1.806,2061.700) (1.969,1561.600) (2.045,1313.000) (2.072,2127.700) (2.177,1281.100)};
+\addplot[only marks, mark=triangle*, mark size=2.2pt, color=cGPU, mark options={draw=white, line width=0.3pt}] coordinates {(-0.201,443.800) (-0.092,649.700) (0.487,692.800) (0.647,858.200) (0.647,1773.500) (0.747,1508.200) (0.809,1233.100) (1.017,1393.300) (1.132,1065.600) (1.215,1484.400) (1.288,1164.600) (1.420,1200.900) (1.664,1086.000) (1.740,996.700) (1.806,1313.600) (1.969,1686.400) (2.045,963.300) (2.072,1487.600) (2.177,1621.000)};
+\addplot[cCPU, very thick] coordinates {(-0.201,3108.555) (2.177,1882.265)};
+\addplot[cGPU, very thick] coordinates {(-0.201,798.472) (2.177,1469.398)};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{2pt}\ref{abslegend}
+\caption{Best CPU-only and GPU-only throughput per workload versus workload size, with least-squares trend lines. The Ryzen panel has a larger y-axis range.}
+\label{fig:sizeabs}
+\end{figure*}
+
+Fig.~\ref{fig:sizeabs} shows why. On the Intel systems, the improvement comes mainly from the CPU losing its advantage rather than from the GPU getting faster. On the i7, the GPU's best throughput was about the same for small and large workloads (on average 534 vs.\ 518~MB/s), while the CPU's fell by half (1,742 to 894~MB/s) once the data had to be read from, and written to, the shared drive. On the i9, both fell, but the CPU fell further (1,531 to 431~MB/s, against 532 to 283~MB/s for the GPU). Only on the Ryzen system, with separate source and archive drives and the fastest GPU, did the GPU's own throughput rise with workload size (1,110 to 1,280~MB/s on average), while the CPU's fell from 2,814 to 1,923~MB/s. Two further factors favor large workloads: OpenCL start-up and GPU set-up are a fixed cost that matters more for runs lasting about a second, such as QMCPACK and Brown-Samples, and large workloads supply enough chunks to keep the GPU's batches full. Workload size is, however, confounded with storage limits in these experiments, so the trend should not be read as a pure effect of input size on GPU efficiency.
+
+\subsection{Compression effectiveness}
+At a given input and chunk size, all three modes produced the same archive, so compression effectiveness depends only on the data and the chunk size. Table~\ref{tab:saved} lists the space saved. The mixed real-world files compressed by 18.7--58.3\%. Most SDRBench datasets are raw floating-point arrays whose byte patterns rarely repeat exactly, so LZ77 finds few matches and fixed Huffman codes cannot exploit uneven byte frequencies. Basilisk-Turbulence, EXAFEL, NWChem, NYX, and QMCPACK saved at most 2.2\%, and NYX and QMCPACK did not shrink at any chunk size. At 1~KiB chunks, several datasets grew by up to 0.46\%: such chunks are written as stored blocks, and their 5-byte headers add about 0.5\% at that chunk size. The best-compressing datasets were Miranda (46.3\%), NSTX-GPI (39.3\%), and Hurricane-ISABEL (33.2\%).
+
+\begin{table}[t]
+\caption{Space saved by \texttt{oclzip} (identical in all modes) and by Windows Explorer ZIP (\%). Best = maximum over chunk sizes.}
+\label{tab:saved}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Workload & 1 KiB & Best (chunk) & Explorer \\
+\midrule
+Collection 1 & 45.6 & 58.3 (1 MiB) & 68.9 \\
+Collection 2 & 42.6 & 49.6 (512 KiB) & 58.5 \\
+Collection 3 & 33.2 & 36.9 (128 KiB) & 44.0 \\
+Collection 4 & 17.0 & 18.7 (128 KiB) & 22.9 \\
+\midrule
+Basilisk-Turbulence & $-0.39$ & 0.08 (1 MiB) & 8.7 \\
+Brown-Samples & 18.6 & 19.6 (1 MiB) & 31.1 \\
+CESM-ATM & 13.3 & 13.8 (32 KiB) & 24.0 \\
+EXAALT & 2.0 & 3.4 (512 KiB) & 19.1 \\
+EXAFEL & $-0.29$ & 2.2 (1 MiB) & 25.3 \\
+HACC & 10.2 & 12.3 (256 KiB) & 30.4 \\
+Hurricane-ISABEL & 32.5 & 33.2 (32 KiB) & 41.5 \\
+Miranda & 45.9 & 46.3 (256 KiB) & 54.7 \\
+NSTX-GPI & 34.0 & 39.3 (1 MiB) & 61.6 \\
+NWChem & 0.65 & 0.82 (2 KiB) & 5.5 \\
+NYX & $-0.46$ & 0.00 & 10.2 \\
+QMCPACK & $-0.46$ & $-0.01$ & 6.8 \\
+S3D & 7.5 & 7.7 (16 KiB) & 15.5 \\
+SCALE-LETKF & 11.5 & 12.5 (128 KiB) & 25.8 \\
+XGC & 14.9 & 15.3 (8 KiB) & 19.1 \\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{\columnwidth}{\scriptsize SDRBench values are from the Intel file set; the Ryzen values agree to within 0.01 points.}
+\end{table}
+
+Windows Explorer's ZIP was included as a supplementary reference. It builds dynamic Huffman tables and compresses whole files rather than independent chunks, so it saved more space on every workload (e.g., 8.7\% vs.\ 0.08\% on Basilisk-Turbulence and 54.7\% vs.\ 46.3\% on Miranda), but it ran at only 14--62~MB/s, using about one CPU core (Fig.~\ref{fig:sdrmap}). Because the two compressors use different algorithms and settings, these measurements are not used to rank the \texttt{oclzip} execution modes and are not a controlled compressor-to-compressor comparison.
+
+\section{Discussion}
+The results answer the central research question: GPU execution is not automatically faster for lossless file compression when total application time is measured. CPU-only execution was the most consistent choice across the tested systems and workloads. Combined execution was competitive and occasionally best, especially on selected SDRBench datasets and the largest Ryzen real-world collection. GPU-only execution rarely won, even with a current high-end discrete GPU.
+
+The measurements point to specific causes. First, \texttt{oclzip} encodes each chunk serially in a single work-item, a design chosen so that the CPU port runs exactly the same code; this is not required for byte-identical output, since threads cooperating on one chunk could also be deterministic. As a result, the GPU's parallelism is limited to the number of chunks in flight, and large chunks, with their smaller batches, leave it under-occupied (Fig.~\ref{fig:chunks}). When the GPU runs alone, it is usually the limiting stage. Second, in combined mode, the archive is written in order, so a slower device delays the faster one, and the CPU encoder gives up hardware threads to feed the GPU. Combined execution therefore helped mainly where the GPU was comparatively fast (RTX 5090) and the workload was large enough to amortize start-up. Third, archive writing was the limiting stage in most CPU and combined runs on large workloads, so a faster compressor cannot raise throughput further; storage topology (shared drive on the i7 and i9, a nearly full QLC drive on the i7) strongly affects the results. Fourth, the smaller workloads were read once before their runs and were less affected by the drives, so their results reflect compression speed more than storage speed. This is also why the GPU became more competitive on larger workloads (Figs.~\ref{fig:size}--\ref{fig:sizeabs}): once storage caps throughput, the CPU's compute advantage matters less, the gap between devices narrows, and the GPU's fixed start-up cost is spread over a longer run. On the Ryzen system, whose separate drives kept storage less of a limit, the RTX 5090's own throughput also rose with workload size, which suggests that a fast GPU benefits from large inputs when storage keeps up.
+
+The results are consistent with prior heterogeneous compression work showing that the most suitable device depends on workload size and setup overhead~\cite{hybridsmash}, and they reinforce that task distribution and runtime scheduling determine the benefit of heterogeneous execution~\cite{wen}. The platforms differ in CPU architecture, GPU, memory, operating system, and storage topology, and the SDRBench file lists differ slightly between the Ryzen and Intel systems, so cross-platform differences are system-level observations rather than controlled hardware-only comparisons. This study does not isolate kernel, transfer, and I/O time in a controlled stage-by-stage experiment; the stage reports used above come from \texttt{oclzip}'s own wait-time accounting.
+
+\section{Limitations and Future Work}
+The final matrices contain one run per configuration, and some cells were re-run before recording. Repeated independent trials with a controlled system state and randomized execution order are needed to estimate variability and determine whether small differences are reproducible. The platforms are not controlled against one another: they differ in CPU/GPU architecture, RAM capacity, storage arrangement, and operating-system configuration, and the SDRBench file lists differ slightly on the Ryzen system.
+
+The encoder supports only fixed-Huffman DEFLATE, which limits compression on floating-point data; dynamic Huffman coding on the GPU would trade some throughput for smaller archives. The experiments cover ZIP/DEFLATE only. \texttt{oclzip} also writes a solid archive format using XPRESS+Huffman, but that codec runs on the CPU through the Windows compression API rather than OpenCL, so it is outside the scope of this CPU--GPU comparison. Future work should add repeated trials, measure kernel, transfer, and I/O stages separately, use identical SDRBench file manifests on every platform, place source and archive on separate drives on every system, separate input size from storage effects (e.g., by compressing growing subsets of one dataset), and investigate adaptive chunk sizes and device assignment.
+
+\section{Conclusion}
+This paper presented an end-to-end performance characterization of CPU-only, GPU-only, and combined CPU--GPU ZIP compression with an OpenCL encoder on three Windows systems, using four real-world collections (196.7~GB) and 15 SDRBench datasets (552.1~GB) at 11 chunk sizes. CPU-only execution delivered the most consistent performance and won 306 of 495 SDRBench dataset--chunk-size cells. Combined execution won 160 cells and was the best mode for selected datasets and one large real-world collection. GPU-only execution won 29 cells and was not the best mode for any real-world collection. GPU throughput fell sharply at large chunk sizes, and large workloads were mostly limited by archive writing. The GPU's throughput relative to the CPU rose with workload size on all three systems (rank correlation 0.65--0.92), and the GPU matched or beat the CPU only on large datasets, mainly because storage limits removed the CPU's advantage. All 627 workload--chunk-size groups produced identical archives in all three modes. The findings support workload- and platform-aware selection of the execution mode, rather than assuming that GPU offloading or heterogeneous execution will always improve compression throughput. Conclusions are limited to the tested encoder, settings, systems, and single-run matrices.
+
+\section*{Artifact Availability}
+The source code of \texttt{oclzip}, its OpenCL kernels, and the benchmark scripts are available at \url{https://github.com/abdullah-aldilaijan/OpenCL_File_Compression} (release \texttt{v1.0-coe509}). The repository includes build and replication instructions, the experiment and report scripts, the scripts that generate Fig.~\ref{fig:sdrmap}, a download script for the SDRBench datasets (13 of which are mirrored by the SDRBench team at \url{https://huggingface.co/sdrbench}, the other two on the SDRBench Globus server), and the raw results of all 1,881 runs. The four real-world collections contain third-party software and personal files and are not redistributed.
+
+\section*{Acknowledgment}
+The authors acknowledge the SDRBench project and the DOE NNSA ECP and ECP CODAR projects for the scientific benchmark datasets~\cite{sdrbench},~\cite{sdrbenchweb}. The HACC data is used with attribution to~\cite{hacc}, and the Basilisk-Turbulence data with attribution to~\cite{basilisk}. We also acknowledge the providers of the other datasets as listed by SDRBench: Brown University (Brown-Samples), M.~Taylor, SNL (CESM-ATM), the EXAALT team, LANL (EXAALT), LCLS (EXAFEL), the IEEE Visualization 2004 Contest (Hurricane-ISABEL), P.~Lindstrom, LLNL (Miranda), M.~Churchill, PPPL (NSTX-GPI), the Valeev group, Virginia Tech, via libint (NWChem), Z.~Lukic, LBNL (NYX), Y.~Luo, ANL (QMCPACK), H.~Kolla, SNL (S3D), G.-Y.~Lien and RIKEN (SCALE-LETKF), and PPPL (XGC).
+
+\begin{thebibliography}{20}
+\bibitem{deflate} P. Deutsch, ``DEFLATE compressed data format specification version 1.3,'' RFC 1951, May 1996. [Online]. Available: \url{https://www.rfc-editor.org/rfc/rfc1951}
+\bibitem{opencl} Khronos OpenCL Working Group, ``The OpenCL specification,'' Khronos Group. [Online]. Available: \url{https://registry.khronos.org/OpenCL/}
+\bibitem{patel} R. A. Patel, Y. Zhang, J. Mak, A. Davidson, and J. D. Owens, ``Parallel lossless data compression on the GPU,'' in \textit{Proc. Innovative Parallel Computing (InPar)}, 2012, doi: 10.1109/InPar.2012.6339599.
+\bibitem{hybridsmash} C. Pe\~naranda, C. Rea\~no, and F. Silla, ``Hybrid-Smash: A heterogeneous CPU-GPU compression library,'' \textit{IEEE Access}, vol. 12, pp. 32706--32723, 2024, doi: 10.1109/ACCESS.2024.3371253.
+\bibitem{oclzip} A. Aldilaijan, ``OpenCL\_File\_Compression: oclzip, an OpenCL ZIP encoder,'' GitHub repository, 2026. [Online]. Available: \url{https://github.com/abdullah-aldilaijan/OpenCL_File_Compression}
+\bibitem{wen} Y. Wen, Z. Wang, and M. F. P. O'Boyle, ``Smart multi-task scheduling for OpenCL programs on CPU/GPU heterogeneous platforms,'' in \textit{Proc. 21st Int. Conf. High Performance Computing (HiPC)}, 2014, doi: 10.1109/HiPC.2014.7116910.
+\bibitem{pigz} M. Adler, ``pigz: A parallel implementation of gzip for modern multi-processor, multi-core machines.'' [Online]. Available: \url{https://zlib.net/pigz/}
+\bibitem{takafuji} D. Takafuji, K. Nakano, Y. Ito, and A. Kasagi, ``GPU implementations of deflate encoding and decoding,'' \textit{Concurrency Computat.: Pract. Exper.}, vol. 35, no. 19, Art. no. e7454, 2023, doi: 10.1002/cpe.7454.
+\bibitem{nvcomp} NVIDIA, ``nvCOMP: GDeflate,'' NVIDIA nvCOMP documentation. [Online]. Available: \url{https://docs.nvidia.com/cuda/nvcomp/gdeflate.html}. Accessed: Dec. 11, 2026.
+\bibitem{sdrbench} K. Zhao, S. Di, X. Liang, S. Li, D. Tao, J. Bessac, Z. Chen, and F. Cappello, ``SDRBench: Scientific data reduction benchmark for lossy compressors,'' in \textit{Proc. 2020 IEEE Int. Conf. on Big Data}, pp. 2716--2724, 2020, doi: 10.1109/BigData50022.2020.9378449.
+\bibitem{sdrbenchweb} SDRBench, ``Scientific data reduction benchmarks: Datasets,'' [Online]. Available: \url{https://sdrbench.github.io/datasets.html}. Accessed: Dec. 6, 2026.
+\bibitem{basilisk} M. Xia, Y. Li, P. Jiao, B. Wang, X. Liang, and H. Guo, ``Time-varying vector field compression with preserved critical point trajectories,'' in \textit{Proc. IEEE 42nd Int. Conf. Data Engineering (ICDE)}, 2026, pp. 2235--2249, doi: 10.1109/ICDE65706.2026.00168.
+\bibitem{cesm} J. W. Hurrell \textit{et al.}, ``The Community Earth System Model: A framework for collaborative research,'' \textit{Bull. Amer. Meteor. Soc.}, vol. 94, no. 9, pp. 1339--1360, 2013, doi: 10.1175/BAMS-D-12-00121.1.
+\bibitem{hacc} K. Heitmann \textit{et al.}, ``The Last Journey. I. An extreme-scale simulation on the Mira supercomputer,'' \textit{Astrophysical Journal Supplement Series}, vol. 252, no. 2, Art. no. 19, 2021, doi: 10.3847/1538-4365/abcc67.
+\bibitem{libint} E. F. Valeev, ``Libint: A library for the evaluation of molecular integrals of operators over Gaussian functions,'' GitHub repository. [Online]. Available: \url{https://github.com/evaleev/libint}
+\bibitem{nwchem} M. Valiev \textit{et al.}, ``NWChem: A comprehensive and scalable open-source solution for large scale molecular simulations,'' \textit{Comput. Phys. Commun.}, vol. 181, no. 9, pp. 1477--1489, 2010, doi: 10.1016/j.cpc.2010.04.018.
+\bibitem{nyx} A. S. Almgren, J. B. Bell, M. J. Lijewski, Z. Luki\'c, and E. Van Andel, ``Nyx: A massively parallel AMR code for computational cosmology,'' \textit{Astrophys. J.}, vol. 765, no. 1, Art. no. 39, 2013, doi: 10.1088/0004-637X/765/1/39.
+\bibitem{qmcpack} J. Kim \textit{et al.}, ``QMCPACK: An open source ab initio quantum Monte Carlo package for the electronic structure of atoms, molecules and solids,'' \textit{J. Phys.: Condens. Matter}, vol. 30, no. 19, Art. no. 195901, 2018, doi: 10.1088/1361-648X/aab9c3.
+\bibitem{s3d} J. H. Chen \textit{et al.}, ``Terascale direct numerical simulations of turbulent combustion using S3D,'' \textit{Comput. Sci. Discovery}, vol. 2, no. 1, Art. no. 015001, 2009, doi: 10.1088/1749-4699/2/1/015001.
+\bibitem{xgc} C. S. Chang, S. Ku, P. H. Diamond, Z. Lin, S. Parker, T. S. Hahm, and N. Samatova, ``Compressed ion temperature gradient turbulence in diverted tokamak edge,'' \textit{Phys. Plasmas}, vol. 16, no. 5, Art. no. 056108, 2009, doi: 10.1063/1.3099329.
+\end{thebibliography}
+\end{document}

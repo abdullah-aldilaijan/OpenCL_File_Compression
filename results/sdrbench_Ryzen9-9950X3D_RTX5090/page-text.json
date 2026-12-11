@@ -1,0 +1,13 @@
+{
+  "theme": "dark",
+  "title":"oclzip SDRBench Matrix",
+  "h1": "oclzip test matrix: 15 SDRBench datasets, every device combination",
+  "machine": "AMD Ryzen 9 9950X3D (16 cores, 32 threads), NVIDIA GeForce RTX 5090, 62 GB RAM, Windows 11 Pro",
+  "how_tested": "All 15 datasets of SDRBench (Scientific Data Reduction Benchmarks, sdrbench.github.io), 552 GB in 2,979 files, downloaded from its Globus server and unpacked to D:\\SDRBench. Each dataset was compressed as one whole folder: Basilisk-Turbulence (46.2 GB), Brown-Samples (0.8 GB), CESM-ATM (26.3 GB), EXAALT (4.4 GB), EXAFEL (10.4 GB), HACC (150.2 GB; multi-timestep region 4507 is missing from the server, so it was left out), Hurricane-ISABEL (93.2 GB), Miranda (118.1 GB), NSTX-GPI (4.4 GB), NWChem (19.4 GB), NYX (6.4 GB), QMCPACK (0.6 GB), S3D (55.0 GB), SCALE-LETKF (13.5 GB) and XGC (3.1 GB). Each folder also holds the dataset's small template and property text files. Every chunk size from 1 KiB to 1 MiB (OCLZIP_CHUNK_KB) was run on three device sets: CPU (AMD Ryzen 9 9950X3D), GPU (NVIDIA GeForce RTX 5090) and CPU + GPU. The integrated Radeon GPU (gfx1036) was left out on purpose, so ALL was not run. ZIP only: no .ocpk runs. One compression at a time with nothing else heavy running. The data was read from D: (Crucial T700 4 TB NVMe) and the archives were written to C: (Crucial T705 1 TB NVMe), then deleted after each run. Datasets up to 16 GiB were read once before their first run, so no device paid alone for a cold read. Windows Defender stayed on. Each archive's CRC-32 was compared across device sets at the same chunk size, and the CPU ZIPs of the 8 datasets up to 16 GiB were fully decompressed and checked. After all oclzip runs, each dataset was zipped once with Windows' own Explorer \"Send to &gt; Compressed (zipped) folder\" (timed inside PowerShell). No file names needed renaming for it. The whole run took 11.3 hours.",
+  "reps": "one run per cell",
+  "devnames": {
+    "CPU": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "GPU": "NVIDIA GeForce RTX 5090",
+    "CPU_GPU": "AMD Ryzen 9 9950X3D + NVIDIA GeForce RTX 5090"
+  }
+}

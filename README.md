@@ -1,6 +1,109 @@
-# OpenCL ZIP prototype (C++)
+# oclzip: an OpenCL ZIP encoder (C++)
 
-A native C++ port of the Python prototype [OpenCL_Test](https://github.com/abdullah-aldilaijan/OpenCL_Test). The original Python files are unchanged. This version needs no Python, numpy or pyopencl.
+`oclzip` compresses folders into standard ZIP64 archives on the CPU, on an OpenCL GPU, or on both together, and every mode writes a byte-identical archive. It is the artifact of the paper *Performance Characterization of CPU, GPU, and Heterogeneous Execution for Lossless File Compression with an OpenCL ZIP Encoder* (A. Aldilaijan and M. S. Thayal, COE-509, KFUPM, 2026). The paper source is in [`paper/`](paper/).
+
+It started as a native C++ port of the Python prototype [OpenCL_Test](https://github.com/abdullah-aldilaijan/OpenCL_Test), and needs no Python, numpy or pyopencl to run.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `src/` | The encoder: OpenCL kernels (`kernels.h`), the CPU port, the ZIP writer and pipeline (`zip_create.cpp`), the inflater and the CLI/GUI |
+| `bench/` | Benchmark drivers: `collections_matrix.py` runs the full test matrix used in the paper, `winbuiltin.ps1` times Windows Explorer's ZIP |
+| `bench/sdrbench/` | `download_sdrbench.py` fetches the 15 SDRBench datasets; `run_sdr.sh`, `after_hacc.sh`, `summary.py` run and summarize them |
+| `bench/collections/` | `run.sh` runs the real-world collections; `rename_for_windows_zip.py` renames the few files Explorer's ZIP refuses |
+| `results/` | The raw results behind every number in the paper: one folder per platform and workload (see below) |
+| `paper/` | LaTeX source of the paper, the scripts that build Fig. 3 from `results/`, and the presentation |
+
+## Reproducing the paper
+
+### 1. Requirements
+- Windows 10 or 11, x64.
+- A GPU driver with OpenCL (NVIDIA, AMD or Intel). CPU mode works without one.
+- Visual Studio 2022 or newer with **Desktop development with C++** (or llvm-mingw clang, see [Build](#build)).
+- Python 3.10 or newer (standard library only) and Git Bash, for the benchmark scripts.
+- Free disk space: about 560 GB for SDRBench, plus room for the largest archive. For clean results, put the source data and the archive output on separate drives.
+
+### 2. Build
+```bat
+build.cmd
+build\oclzip.exe devices
+build\oclzip.exe selftest
+```
+`devices` prints the exact GPU name to use as `MATRIX_GPU` below. `selftest` checks the CPU encoder byte for byte against the reference encoder.
+
+### 3. Get the data
+
+**SDRBench (15 datasets, 552.1 GB).** The paper uses these datasets as distributed by [SDRBench](https://sdrbench.github.io/datasets.html). The SDRBench team mirrors 13 of them unmodified on Hugging Face ([huggingface.co/sdrbench](https://huggingface.co/sdrbench)); the other two come from SDRBench's Globus server at Argonne:
+
+| Dataset | Source |
+|---|---|
+| Basilisk-Turbulence | [sdrbench/basilisk-turbulence](https://huggingface.co/datasets/sdrbench/basilisk-turbulence) |
+| CESM-ATM | [sdrbench/cesm-atm](https://huggingface.co/datasets/sdrbench/cesm-atm) |
+| EXAALT | [sdrbench/exaalt](https://huggingface.co/datasets/sdrbench/exaalt) |
+| EXAFEL | [sdrbench/exafel](https://huggingface.co/datasets/sdrbench/exafel) |
+| HACC | [sdrbench/hacc](https://huggingface.co/datasets/sdrbench/hacc) |
+| Hurricane-ISABEL | [sdrbench/hurricane-isabel](https://huggingface.co/datasets/sdrbench/hurricane-isabel) |
+| Miranda | [sdrbench/miranda](https://huggingface.co/datasets/sdrbench/miranda) |
+| NWChem | [sdrbench/nwchem](https://huggingface.co/datasets/sdrbench/nwchem) |
+| NYX | [sdrbench/nyx](https://huggingface.co/datasets/sdrbench/nyx) |
+| QMCPACK | [sdrbench/qmcpack](https://huggingface.co/datasets/sdrbench/qmcpack) |
+| S3D | [sdrbench/s3d](https://huggingface.co/datasets/sdrbench/s3d) |
+| SCALE-LETKF | [sdrbench/scale-letkf](https://huggingface.co/datasets/sdrbench/scale-letkf) |
+| XGC | [sdrbench/xgc](https://huggingface.co/datasets/sdrbench/xgc) |
+| NSTX-GPI | [nstx_data_ornl_demo.bp](https://g-d0cd3f.fd635.8443.data.globus.org/raw-data/NSTX_GPI/nstx_data_ornl_demo.bp) (Globus) |
+| Brown-Samples | [SDRBENCH-BROWN-33554433.tar.gz](https://g-d0cd3f.fd635.8443.data.globus.org/raw-data/brown_synth/SDRBENCH-BROWN-33554433.tar.gz) (Globus) |
+
+The script downloads all of them, resumes after interruptions, and checks every Hugging Face file's SHA-256:
+```bash
+python -I -u bench/sdrbench/download_sdrbench.py 'C:\SDRBench\data' list
+python -I -u bench/sdrbench/download_sdrbench.py 'C:\SDRBench\data' get exaalt basilisk-turbulence cesm-atm hacc exafel nyx hurricane-isabel miranda nwchem qmcpack s3d xgc scale-letkf nstx-gpi brown-samples
+```
+The data remain under the original providers' terms; see the dataset pages and the paper's acknowledgment.
+
+**Real-world collections (4 folders, 196.7 GB).** These are folders of installed software, media and documents from the authors' machines, so they are not redistributed. To run the same kind of test, put any folders you want to compare as sub-folders of one folder (for example `C:\EXPERIMENT\Collection 1`, `C:\EXPERIMENT\Collection 2`, ...). The file lists that were renamed for Explorer's ZIP are in `results/collections_*/renamed_for_windows_zip.csv`.
+
+### 4. Run the matrices
+Each run compresses every sub-folder at 11 chunk sizes (1 KiB to 1 MiB) on CPU, GPU and CPU+GPU, then once with Windows Explorer's ZIP. It runs one compression at a time, checks archive CRCs across modes, and can be restarted: finished runs are skipped. From Git Bash, in this folder:
+```bash
+export MATRIX_GPU="NVIDIA GeForce RTX 5090"   # your GPU's name from `oclzip devices`
+export MATRIX_IGPU= PYTHONIOENCODING=utf-8      # empty: leave integrated GPUs out, as in the paper
+python -I -u bench/collections_matrix.py build/oclzip.exe 'C:\EXPERIMENT'    'D:\oclzip_out'
+python -I -u bench/collections_matrix.py build/oclzip.exe 'C:\SDRBench\data' 'D:\SDRBench_out'
+```
+Each run writes `<out-folder>/matrix.jsonl`. To turn it into the report and CSV (take `findings.html` and `page-text.json` from any `results/` folder as a starting point and edit the machine description):
+```bash
+python -I bench/collections_report.py 'D:\SDRBench_out\matrix.jsonl' findings.html page-text.json report.html results.csv
+```
+The report prints the failed and mismatched counts; both must be 0.
+`bench/collections/run.sh` and `bench/sdrbench/run_sdr.sh` are the exact commands used on the i9 laptop; edit the paths and GPU name for your machine. Before each run, close other programs and let the drive rest, since a busy or full SSD changes the results a lot.
+
+### 5. Rebuild the figures
+```bash
+python -I paper/figures/export_winmap_data.py results paper/figures/winmap_data.json
+python -I paper/figures/make_fig_winmap.py   results paper/figures/fig_winmap.tex paper/figures/preview_winmap.svg
+```
+Then compile `paper/oclzip_paper.tex` (IEEEtran, pgfplots; for example on Overleaf).
+
+## Results in this repository
+
+| Folder | Platform | Workload |
+|---|---|---|
+| `results/collections_i7-10700K_RTX2070SUPER` | Intel Core i7-10700K, RTX 2070 SUPER, 32 GB | 4 collections |
+| `results/collections_i9-13900H_RTX5060-Laptop` | Intel Core i9-13900H, RTX 5060 Laptop, 32 GB | 4 collections |
+| `results/collections_Ryzen9-9950X3D_RTX5090` | AMD Ryzen 9 9950X3D, RTX 5090, 64 GB | 4 collections |
+| `results/sdrbench_i7-10700K_RTX2070SUPER` | i7 desktop | 15 SDRBench datasets |
+| `results/sdrbench_i9-13900H_RTX5060-Laptop` | i9 laptop | 15 SDRBench datasets |
+| `results/sdrbench_Ryzen9-9950X3D_RTX5090` | Ryzen desktop | 15 SDRBench datasets |
+
+In each folder:
+- `results.csv`: one row per run, with workload, mode, chunk size, seconds, MB/s, archive size, space saved, archive CRC-32, whether it matched the CPU archive, the limiting stage, and the CPU/GPU work split.
+- `matrix.jsonl` (or `raw/matrix.jsonl`): the full raw record of every run, as written by `collections_matrix.py`.
+- `report.html`: the generated report with all tables and charts.
+- `run.log` / `*_progress.log`: the console log of the run.
+- `scripts_used/`: the exact script versions that produced that folder, where they differ from `bench/`.
+
+Every value is a single run per configuration (1,881 runs in total), as the paper states.
 
 ## Build
 
@@ -33,8 +136,7 @@ oclzip decompress old.folder.oclr "C:\path\new-folder" --device Intel
 oclzip decompress old.oclr restored.bin --device NVIDIA
 oclzip pack "C:\path\My Folder" "C:\elsewhere\My Folder.ocpk"
 oclzip pack "C:\path\My Folder" "C:\elsewhere\small.ocpk" --level max
-oclzip unpack "C:\elsewhere\My Folder.ocpk" "C:\path
-ew-folder"
+oclzip unpack "C:\elsewhere\My Folder.ocpk" "C:\path\new-folder"
 oclzip test "C:\elsewhere\My Folder.ocpk"
 ```
 

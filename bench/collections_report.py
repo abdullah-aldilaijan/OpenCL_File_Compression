@@ -1,140 +1,130 @@
-"""Builds the collections report and CSV from collections_matrix.py's results.
+"""Report and CSV for collections_matrix.py.
 
 python -I collections_report.py <matrix.jsonl> <findings.html> <page-text.json> <report.html> <results.csv>
 
 findings.html holds the <li> items for "What the runs show"; page-text.json holds "machine",
-"how_tested", "reps" and "devnames" (device set -> device names). Prints the run, failed, identity
-group and mismatch counts; failed and mismatched must both be 0.
+"how_tested", "reps" and "devnames" (device set -> full device names). Prints the run, failed,
+identity-group and mismatched counts: failed and mismatched must both be 0.
 """
-import csv, json, os, sys
+import csv, json, os, re, sys
 from collections import defaultdict
 
 here = os.path.dirname(os.path.abspath(__file__))
-path, find_path, text_path, out_html, out_csv = sys.argv[1:6]
-rows = [json.loads(l) for l in open(path, encoding="utf-8")]
-# A later run of the same (source, mode) replaces an earlier one.
-last = {}
-for r in rows:
-    last[(r["source"], r["mode"])] = r
-rows = list(last.values())
+src_path, find_path, text_path, out_html, out_csv = sys.argv[1:6]
+rows = [json.loads(l) for l in open(src_path, encoding="utf-8")]
+DORDER = ["CPU", "GPU", "CPU_GPU", "iGPU", "CPU_iGPU", "iGPU_GPU", "ALL"]
 
 
-def good(r):
-    return (r["exit"] == 0 and "bytes" in r and r.get("entries_ok") is not False
-            and r.get("inflate_ok") is not False)
+def order(r):  # collection by name; oclzip runs by chunk size and device set; Windows' ZIP last
+    if r["mode"].startswith("windows-"):
+        return (r["source"], 1, 0, 0)
+    _, dev, kb = r["mode"].split("-")
+    return (r["source"], 0, int(kb[:-1]), DORDER.index(dev) if dev in DORDER else 99)
 
 
-ocl = [r for r in rows if r["mode"].startswith("zip-")]
-win = [r for r in rows if r["mode"] == "win-explorer-zip"]
-failed = [r for r in ocl if not good(r)]
-print(f"{len(ocl)} oclzip runs, {len(failed)} failed")
-for r in failed:
-    print("  FAILED", r["source"], r["mode"], r.get("error"), "entries_ok", r.get("entries_ok"), "inflate_ok", r.get("inflate_ok"))
-
-# Identity: every device set at one chunk size must write the same archive.
-groups = defaultdict(dict)
-for r in ocl:
-    if good(r):
-        groups[(r["source"], r["chunk_kb"])][r["mode"].split("-")[1]] = r["archive_crc"]
-mism = [(k, v) for k, v in groups.items() if len(set(v.values())) > 1]
-multi = [k for k, v in groups.items() if len(v) > 1]
-print(f"identity groups checked: {len(multi)}, mismatched: {len(mism)}")
-for k, v in mism:
-    print("  MISMATCH", k, v)
-verified = sum(1 for r in ocl if r.get("inflate_ok"))
-print(f"CPU ZIPs fully inflated: {verified}; ZIPs with the right number of entries: "
-      f"{sum(1 for r in ocl if r.get('entries_ok'))} / {len(ocl)}")
-for r in win:
-    print(f"  Windows ZIP {r['source']}: exit {r['exit']}, entries_ok {r.get('entries_ok')}, "
-          f"{r.get('seconds', '-')} s, {r.get('saved_pct', '-')}% saved", r.get("error", ""))
-
-order = sorted({r["source"] for r in rows})
-src = []
-winmap = {}
-for name in order:
-    rs = [r for r in rows if r["source"] == name]
-    any_r = rs[0]
-    label = f"{name} ({any_r['src_files']:,} files)"
-    m = {r["mode"]: [r["seconds"], r["mb_s"], r["saved_pct"]] for r in rs if good(r) or (r["mode"] == "win-explorer-zip" and r["exit"] == 0 and "bytes" in r)}
-    split = {r["mode"]: r["split"] for r in rs if r["mode"].startswith("zip-") and r.get("split") and good(r)}
-    src.append({"key": name, "label": label, "bytes": any_r["src_bytes"], "files": any_r["src_files"], "m": m, "split": split})
-    oc = [r for r in rs if r["mode"].startswith("zip-") and good(r)]
-    best = min(oc, key=lambda r: r["seconds"]) if oc else None
-    w = next((r for r in rs if r["mode"] == "win-explorer-zip"), None)
-    if w:
-        ok = w["exit"] == 0 and "bytes" in w and w.get("entries_ok") is not False
-        winmap[name] = {"ok": ok, "t": w.get("seconds"), "mbs": w.get("mb_s"), "saved": w.get("saved_pct"),
-                        "err": " ".join(w.get("error", [])) if not ok else "",
-                        "ocl": {"dev": best["mode"].split("-")[1], "chunk": f"{best['chunk_kb']}k", "t": best["seconds"],
-                                "mbs": best["mb_s"], "saved": best["saved_pct"]} if best else None}
-
+rows.sort(key=order)
 text = json.load(open(text_path, encoding="utf-8"))
-data = {"sources": src, "runs": len(ocl), "failed": len(failed), "verified": verified, "groups": len(multi),
-        "mism": len(mism), "winruns": len(win), "win": winmap, "devnames": text.get("devnames", {})}
+findings = open(find_path, encoding="utf-8").read()
+
+zip_rows = [r for r in rows if r["mode"].startswith("zip-")]
+win_rows = [r for r in rows if r["mode"].startswith("windows-")]
+ok = [r for r in rows if r["exit"] == 0 and "bytes" in r]
+failed = [r for r in rows if r not in ok]
+
+# Identity: every device set at one chunk size must write the same bytes.
+crc = defaultdict(dict)
+for r in ok:
+    if r["mode"].startswith("zip-"):
+        _, dev, kb = r["mode"].split("-")
+        crc[(r["source"], kb)][dev] = (r["archive_crc"], r["bytes"])
+mism = {k for k, v in crc.items() if len(set(v.values())) > 1}
+inflated = sum(1 for r in ok if r.get("inflate_ok"))
+bad_inflate = [r for r in ok if r.get("inflate_ok") is False]
+win_ok = sum(1 for r in ok if r.get("entries_ok") and r["mode"].startswith("windows-"))
+
+print(f"{len(zip_rows)} oclzip runs, {len(win_rows)} Windows ZIP runs, failed: {len(failed)}")
+for r in failed:
+    print("  FAILED", r["source"], r["mode"], r.get("error"))
+print(f"identity groups checked: {len(crc)}, mismatched: {len(mism)}")
+for k in sorted(mism):
+    print("  MISMATCH", k, crc[k])
+print(f"CPU ZIPs fully inflated: {inflated} (failed: {len(bad_inflate)}); Windows ZIPs with every file: {win_ok}/{len(win_rows)}")
+
+
+def label(name, files):
+    m = re.match(r"(.*?)\s*-\s*[\d.]+\s*GB$", name)
+    return f"{m.group(1) if m else name} ({files:,} files)"
+
+
+sources = []
+for name in dict.fromkeys(r["source"] for r in rows):
+    rs = [r for r in ok if r["source"] == name]
+    if not rs:
+        continue
+    s = {"key": name, "label": label(name, rs[0]["src_files"]), "bytes": rs[0]["src_bytes"], "files": rs[0]["src_files"],
+         "m": {r["mode"]: [r["wall"], r["mb_s"], r["saved_pct"]] for r in rs if r["mode"].startswith("zip-")},
+         "split": {r["mode"]: r["split"] for r in rs if r.get("split")}}
+    w = [r for r in rs if r["mode"].startswith("windows-")]
+    if w:
+        s["win"] = [w[0]["wall"], w[0]["mb_s"], w[0]["saved_pct"], w[0].get("entries"), w[0].get("methods")]
+    sources.append(s)
+
+data = {"sources": sources, "runs": len(zip_rows), "failed": len(failed), "verified": inflated, "groups": len(crc),
+        "mism": len(mism), "win_runs": len(win_rows), "win_ok": win_ok, "devnames": text.get("devnames", {})}
 page = open(os.path.join(here, "collections_template.html"), encoding="utf-8").read()
-page = (page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
-        .replace("<!--FINDINGS-->", open(find_path, encoding="utf-8").read())
+page = (page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":"))).replace("<!--FINDINGS-->", findings)
         .replace("<!--MACHINE-->", text.get("machine", "")).replace("<!--HOWTESTED-->", text.get("how_tested", ""))
         .replace("<!--REPS-->", text.get("reps", "one run per cell")))
-# Optional wording for other data sets (e.g. SDRBench "datasets" rather than "collections").
-unit = text.get("unit", "collection")
-if "title" in text:
-    page = page.replace("<title>oclzip Collections Matrix</title>", f"<title>{text['title']}</title>")
-if "h1" in text:
-    page = page.replace("<h1>oclzip test matrix: real folders on every device set</h1>", f"<h1>{text['h1']}</h1>")
-if unit != "collection":
-    page = (page.replace("for that collection.", f"for that {unit}.")
-            .replace("<th>Collection</th>", f"<th>{unit.capitalize()}</th>"))
+for old, new in text.get("replace", {}).items():  # optional wording changes, e.g. "collection" -> "dataset"
+    page = page.replace(old, new)
 open(out_html, "w", encoding="utf-8").write(page)
-print("wrote", out_html, len(page), "bytes")
 
-# CSV: one row per run, with each device's share of the chunks (CPU, GPU, iGPU).
-dn = text.get("devnames", {})
-roles = [x for x in ("CPU", "GPU", "iGPU") if x in dn or x == "CPU"]
+# CSV: one row per run.
+names = text.get("devnames", {})
+SET = {"CPU": "CPU", "GPU": "GPU", "CPU_GPU": "CPU + GPU", "iGPU": "iGPU", "CPU_iGPU": "CPU + iGPU", "iGPU_GPU": "iGPU + GPU", "ALL": "ALL"}
 
 
-def role(name):
-    if name.startswith("CPU"):
+def kind(dev_name):
+    if dev_name.startswith("CPU"):
         return "CPU"
-    if dn.get("iGPU") and dn["iGPU"].lower() in name.lower():
+    if IGPU_HINT and IGPU_HINT.lower() in dev_name.lower():
         return "iGPU"
     return "GPU"
 
 
-def shares(r):
-    if not r["mode"].startswith("zip-") or not good(r):
-        return {}
-    dset = r["mode"].split("-")[1]
-    if dset in ("CPU", "GPU", "iGPU"):
-        return {dset: 100.0}  # one device did all the work
-    out = defaultdict(float)
-    for n, p in (r.get("split") or {}).items():
-        out[role(n)] += p
-    return out
-
-
-devnames = roles
+IGPU_HINT = os.environ.get("MATRIX_IGPU", "")
+share_cols = ["CPU", "GPU"] + (["iGPU"] if any("iGPU" in r["mode"] or r["mode"].startswith("zip-ALL") for r in rows) else [])
 with open(out_csv, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow([unit, "files", "source_bytes", "device_set", "device_arg", "chunk_kib", "seconds", "mb_s",
-                "archive_bytes", "saved_pct", "archive_crc", "verified", "limited_by"] + [f"share_{n}_pct" for n in devnames])
-    for r in sorted(rows, key=lambda r: (order.index(r["source"]), r["mode"] == "win-explorer-zip", r.get("chunk_kb") or 0)):
-        if r["mode"] == "win-explorer-zip":
-            dset = "Windows Explorer ZIP"
+    w.writerow([text.get("first_col", "collection"), "files", "source_bytes", "device_set", "devices", "chunk_kib", "seconds", "mb_s", "archive_bytes",
+                "saved_pct", "archive_crc", "verified", "limited_by"] + [f"share_{c}_pct" for c in share_cols] + ["exit", "error"])
+    for r in rows:
+        good = r in ok
+        if r["mode"].startswith("windows-"):
+            dset, devs, kb = "Windows Explorer ZIP", "Explorer (zipfldr.dll)", ""
+            meth = {8: "Deflate", 9: "Deflate64", 0: "Stored"}
+            ver = (f"opens; {r.get('entries')} entries for {r['src_files']} files; method "
+                   + "/".join(meth.get(m, str(m)) for m in r.get("methods", []))) if good else ""
+            shares = [""] * len(share_cols)
         else:
-            dset = r["mode"].split("-")[1].replace("_", "+")
-        if r["exit"] != 0 or "bytes" not in r:
-            ver = "FAILED"
-        elif r.get("inflate_ok"):
-            ver = "fully inflated, CRCs and entry count OK"
-        elif r.get("inflate_ok") is False or r.get("entries_ok") is False:
-            ver = "FAILED"
-        elif r.get("entries_ok"):
-            ver = "entry count OK" + ("" if r["mode"] == "win-explorer-zip" else ", CRC compared across device sets")
-        else:
-            ver = ""
-        sp = shares(r)
-        w.writerow([r["source"], r["src_files"], r["src_bytes"], dset, r.get("device", ""), r.get("chunk_kb") or "",
-                    r.get("seconds", ""), r.get("mb_s", ""), r.get("bytes", ""), r.get("saved_pct", ""),
-                    r.get("archive_crc", ""), ver, r.get("limited_by", "")] + [sp.get(n, "") for n in devnames])
-print("wrote", out_csv)
+            _, dev, kbs = r["mode"].split("-")
+            dset, devs, kb = SET.get(dev, dev), r.get("device", ""), r.get("chunk_kib", kbs[:-1])
+            if not good:
+                ver = ""
+            elif r.get("inflate_ok"):
+                ver = "fully inflated, every CRC OK"
+            elif (r["source"], kbs) in mism:
+                ver = "MISMATCH across device sets"
+            elif len(crc[(r["source"], kbs)]) > 1:
+                ver = "byte-identical to the other device sets"
+            else:
+                ver = "not compared yet"
+            sp = r.get("split") or ({devs: 100.0} if good else {})
+            tot = defaultdict(float)
+            for n, p in sp.items():
+                tot[kind(n)] += p
+            shares = [round(tot[c], 1) if good else "" for c in share_cols]
+        w.writerow([r["source"], r["src_files"], r["src_bytes"], dset, devs, kb, r.get("wall"), r.get("mb_s", ""), r.get("bytes", ""),
+                    r.get("saved_pct", ""), r.get("archive_crc", ""), ver, r.get("limited_by", "")] + shares
+                   + [r["exit"], " | ".join(r.get("error", []) or [])])
+print("wrote", out_html, "and", out_csv)

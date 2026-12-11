@@ -1,0 +1,222 @@
+device sets: CPU=CPU, GPU=NVIDIA GeForce RTX 2070 SUPER, CPU_GPU=CPU+NVIDIA GeForce RTX 2070 SUPER; 136 runs, 0 already done
+== restart 2026-12-03 23:05:35 with the faster ZIP check
+device sets: CPU=CPU, GPU=NVIDIA GeForce RTX 2070 SUPER, CPU_GPU=CPU+NVIDIA GeForce RTX 2070 SUPER; 136 runs, 0 already done
+[1/136] Collection 1 - 5.2 GB    zip-CPU-1k                 4.49s   1245.2 MB/s  45.56% compression (the devices are True
+[2/136] Collection 1 - 5.2 GB    zip-GPU-1k                 9.34s    598.1 MB/s  45.56% compression (the devices are True
+[3/136] Collection 1 - 5.2 GB    zip-CPU_GPU-1k             6.72s    830.7 MB/s  45.56% writing the ZIP to disk      True
+[4/136] Collection 1 - 5.2 GB    zip-CPU-2k                 6.01s    929.1 MB/s  49.77% compression (the devices are True
+[5/136] Collection 1 - 5.2 GB    zip-GPU-2k                 8.57s    651.9 MB/s  49.77% compression (the devices are True
+[6/136] Collection 1 - 5.2 GB    zip-CPU_GPU-2k             6.34s    880.9 MB/s  49.77% writing the ZIP to disk      True
+[7/136] Collection 1 - 5.2 GB    zip-CPU-4k                 5.71s    978.9 MB/s  52.81% writing the ZIP to disk      True
+[8/136] Collection 1 - 5.2 GB    zip-GPU-4k                 8.03s    695.5 MB/s  52.81% compression (the devices are True
+[9/136] Collection 1 - 5.2 GB    zip-CPU_GPU-4k             6.06s    921.7 MB/s  52.81% writing the ZIP to disk      True
+[10/136] Collection 1 - 5.2 GB    zip-CPU-8k                 5.39s   1036.2 MB/s  54.88% writing the ZIP to disk      True
+[11/136] Collection 1 - 5.2 GB    zip-GPU-8k                 7.72s    723.7 MB/s  54.88% compression (the devices are True
+[12/136] Collection 1 - 5.2 GB    zip-CPU_GPU-8k             5.70s    979.8 MB/s  54.88% writing the ZIP to disk      True
+[13/136] Collection 1 - 5.2 GB    zip-CPU-16k                5.37s   1040.8 MB/s  56.30% writing the ZIP to disk      True
+[14/136] Collection 1 - 5.2 GB    zip-GPU-16k                7.55s    739.7 MB/s  56.30% compression (the devices are True
+[15/136] Collection 1 - 5.2 GB    zip-CPU_GPU-16k            5.53s   1009.5 MB/s  56.30% writing the ZIP to disk      True
+[16/136] Collection 1 - 5.2 GB    zip-CPU-32k                5.40s   1034.3 MB/s  57.32% writing the ZIP to disk      True
+[17/136] Collection 1 - 5.2 GB    zip-GPU-32k                7.85s    711.5 MB/s  57.32% compression (the devices are True
+[18/136] Collection 1 - 5.2 GB    zip-CPU_GPU-32k            5.61s    994.8 MB/s  57.32% writing the ZIP to disk      True
+[19/136] Collection 1 - 5.2 GB    zip-CPU-64k                5.09s   1097.7 MB/s  57.87% writing the ZIP to disk      True
+[20/136] Collection 1 - 5.2 GB    zip-GPU-64k                8.49s    658.2 MB/s  57.87% compression (the devices are True
+[21/136] Collection 1 - 5.2 GB    zip-CPU_GPU-64k            5.48s   1018.6 MB/s  57.87% writing the ZIP to disk      True
+[22/136] Collection 1 - 5.2 GB    zip-CPU-128k               3.65s   1530.3 MB/s  58.12% reading the source files fro True
+[23/136] Collection 1 - 5.2 GB    zip-GPU-128k               8.82s    633.5 MB/s  58.12% compression (the devices are True
+[24/136] Collection 1 - 5.2 GB    zip-CPU_GPU-128k           5.53s   1010.8 MB/s  58.12% writing the ZIP to disk      True
+[25/136] Collection 1 - 5.2 GB    zip-CPU-256k               3.50s   1596.9 MB/s  58.24% reading the source files fro True
+[26/136] Collection 1 - 5.2 GB    zip-GPU-256k              10.42s    535.9 MB/s  58.24% compression (the devices are True
+[27/136] Collection 1 - 5.2 GB    zip-CPU_GPU-256k           5.86s    953.3 MB/s  58.24% writing the ZIP to disk      True
+[28/136] Collection 1 - 5.2 GB    zip-CPU-512k               4.16s   1343.4 MB/s  58.30% reading the source files fro True
+[29/136] Collection 1 - 5.2 GB    zip-GPU-512k              15.06s    371.0 MB/s  58.30% compression (the devices are True
+[30/136] Collection 1 - 5.2 GB    zip-CPU_GPU-512k           6.47s    863.5 MB/s  58.30% writing the ZIP to disk      True
+[31/136] Collection 1 - 5.2 GB    zip-CPU-1024k              5.54s   1007.8 MB/s  58.33% writing the ZIP to disk      True
+[32/136] Collection 1 - 5.2 GB    zip-GPU-1024k             23.49s    237.8 MB/s  58.33% compression (the devices are True
+[33/136] Collection 1 - 5.2 GB    zip-CPU_GPU-1024k          8.86s    630.8 MB/s  58.33% compression (the devices are True
+[34/136] Collection 2 - 15.3 GB   zip-CPU-1k                 9.15s   1791.9 MB/s  42.57% compression (the devices are True
+[35/136] Collection 2 - 15.3 GB   zip-GPU-1k                26.50s    618.5 MB/s  42.57% compression (the devices are True
+[36/136] Collection 2 - 15.3 GB   zip-CPU_GPU-1k            19.01s    862.4 MB/s  42.57% writing the ZIP to disk      True
+[37/136] Collection 2 - 15.3 GB   zip-CPU-2k                17.58s    932.4 MB/s  44.89% writing the ZIP to disk      True
+[38/136] Collection 2 - 15.3 GB   zip-GPU-2k                24.69s    663.9 MB/s  44.89% compression (the devices are True
+[39/136] Collection 2 - 15.3 GB   zip-CPU_GPU-2k            18.22s    899.6 MB/s  44.89% writing the ZIP to disk      True
+[40/136] Collection 2 - 15.3 GB   zip-CPU-4k                17.34s    945.0 MB/s  46.55% writing the ZIP to disk      True
+[41/136] Collection 2 - 15.3 GB   zip-GPU-4k                24.01s    682.7 MB/s  46.55% compression (the devices are True
+[42/136] Collection 2 - 15.3 GB   zip-CPU_GPU-4k            17.32s    946.2 MB/s  46.55% writing the ZIP to disk      True
+[43/136] Collection 2 - 15.3 GB   zip-CPU-8k                16.83s    973.6 MB/s  47.70% writing the ZIP to disk      True
+[44/136] Collection 2 - 15.3 GB   zip-GPU-8k                23.17s    707.4 MB/s  47.70% compression (the devices are True
+[45/136] Collection 2 - 15.3 GB   zip-CPU_GPU-8k            16.68s    982.7 MB/s  47.70% writing the ZIP to disk      True
+[46/136] Collection 2 - 15.3 GB   zip-CPU-16k               17.04s    962.0 MB/s  48.54% writing the ZIP to disk      True
+[47/136] Collection 2 - 15.3 GB   zip-GPU-16k               22.67s    723.0 MB/s  48.54% compression (the devices are True
+[48/136] Collection 2 - 15.3 GB   zip-CPU_GPU-16k           29.38s    557.9 MB/s  48.54% writing the ZIP to disk      True
+[49/136] Collection 2 - 15.3 GB   zip-CPU-32k               22.67s    722.9 MB/s  49.10% writing the ZIP to disk      True
+[50/136] Collection 2 - 15.3 GB   zip-GPU-32k               23.86s    686.9 MB/s  49.10% compression (the devices are True
+[51/136] Collection 2 - 15.3 GB   zip-CPU_GPU-32k           21.19s    773.3 MB/s  49.10% writing the ZIP to disk      True
+[52/136] Collection 2 - 15.3 GB   zip-CPU-64k               16.53s    991.3 MB/s  49.39% writing the ZIP to disk      True
+[53/136] Collection 2 - 15.3 GB   zip-GPU-64k               23.12s    708.9 MB/s  49.39% compression (the devices are True
+[54/136] Collection 2 - 15.3 GB   zip-CPU_GPU-64k           16.47s    995.4 MB/s  49.39% writing the ZIP to disk      True
+[55/136] Collection 2 - 15.3 GB   zip-CPU-128k              16.69s    982.1 MB/s  49.51% writing the ZIP to disk      True
+[56/136] Collection 2 - 15.3 GB   zip-GPU-128k              25.16s    651.4 MB/s  49.51% compression (the devices are True
+[57/136] Collection 2 - 15.3 GB   zip-CPU_GPU-128k          16.66s    983.8 MB/s  49.51% writing the ZIP to disk      True
+[58/136] Collection 2 - 15.3 GB   zip-CPU-256k              16.57s    989.4 MB/s  49.57% writing the ZIP to disk      True
+[59/136] Collection 2 - 15.3 GB   zip-GPU-256k              28.84s    568.3 MB/s  49.57% compression (the devices are True
+[60/136] Collection 2 - 15.3 GB   zip-CPU_GPU-256k          31.29s    523.9 MB/s  49.57% writing the ZIP to disk      True
+[61/136] Collection 2 - 15.3 GB   zip-CPU-512k              16.80s    975.4 MB/s  49.59% writing the ZIP to disk      True
+[62/136] Collection 2 - 15.3 GB   zip-GPU-512k              32.22s    508.6 MB/s  49.59% compression (the devices are True
+[63/136] Collection 2 - 15.3 GB   zip-CPU_GPU-512k          17.44s    939.5 MB/s  49.59% writing the ZIP to disk      True
+[64/136] Collection 2 - 15.3 GB   zip-CPU-1024k             17.11s    957.7 MB/s  49.59% writing the ZIP to disk      True
+[65/136] Collection 2 - 15.3 GB   zip-GPU-1024k             43.21s    379.3 MB/s  49.59% compression (the devices are True
+[66/136] Collection 2 - 15.3 GB   zip-CPU_GPU-1024k         19.20s    853.6 MB/s  49.59% writing the ZIP to disk      True
+[67/136] Collection 3 - 59.5 GB   zip-CPU-1k                61.66s   1036.7 MB/s  33.22% compression (the devices are True
+[68/136] Collection 3 - 59.5 GB   zip-GPU-1k               114.11s    560.1 MB/s  33.22% compression (the devices are True
+[69/136] Collection 3 - 59.5 GB   zip-CPU_GPU-1k            67.58s    945.8 MB/s  33.22% compression (the devices are True
+[70/136] Collection 3 - 59.5 GB   zip-CPU-2k               109.62s    583.1 MB/s  34.55% reading the source files fro True
+[71/136] Collection 3 - 59.5 GB   zip-GPU-2k               112.15s    569.9 MB/s  34.55% compression (the devices are True
+[72/136] Collection 3 - 59.5 GB   zip-CPU_GPU-2k            79.31s    806.0 MB/s  34.55% compression (the devices are True
+[73/136] Collection 3 - 59.5 GB   zip-CPU-4k                65.75s    972.2 MB/s  35.44% reading the source files fro True
+[74/136] Collection 3 - 59.5 GB   zip-GPU-4k               109.56s    583.4 MB/s  35.44% compression (the devices are True
+[75/136] Collection 3 - 59.5 GB   zip-CPU_GPU-4k            67.25s    950.5 MB/s  35.44% reading the source files fro True
+[76/136] Collection 3 - 59.5 GB   zip-CPU-8k                63.21s   1011.2 MB/s  36.01% reading the source files fro True
+[77/136] Collection 3 - 59.5 GB   zip-GPU-8k               108.42s    589.5 MB/s  36.01% compression (the devices are True
+[78/136] Collection 3 - 59.5 GB   zip-CPU_GPU-8k            63.89s   1000.5 MB/s  36.01% reading the source files fro True
+[79/136] Collection 3 - 59.5 GB   zip-CPU-16k               72.46s    882.1 MB/s  36.41% reading the source files fro True
+[80/136] Collection 3 - 59.5 GB   zip-GPU-16k              113.21s    564.6 MB/s  36.41% compression (the devices are True
+[81/136] Collection 3 - 59.5 GB   zip-CPU_GPU-16k           63.98s    999.0 MB/s  36.41% reading the source files fro True
+[82/136] Collection 3 - 59.5 GB   zip-CPU-32k               70.12s    911.5 MB/s  36.70% reading the source files fro True
+[83/136] Collection 3 - 59.5 GB   zip-GPU-32k              105.80s    604.1 MB/s  36.70% compression (the devices are True
+[84/136] Collection 3 - 59.5 GB   zip-CPU_GPU-32k           63.70s   1003.4 MB/s  36.70% reading the source files fro True
+[85/136] Collection 3 - 59.5 GB   zip-CPU-64k               64.57s    989.9 MB/s  36.84% reading the source files fro True
+[86/136] Collection 3 - 59.5 GB   zip-GPU-64k              108.21s    590.7 MB/s  36.84% compression (the devices are True
+[87/136] Collection 3 - 59.5 GB   zip-CPU_GPU-64k           85.10s    751.1 MB/s  36.84% reading the source files fro True
+[88/136] Collection 3 - 59.5 GB   zip-CPU-128k              67.75s    943.4 MB/s  36.88% reading the source files fro True
+[89/136] Collection 3 - 59.5 GB   zip-GPU-128k             121.02s    528.2 MB/s  36.88% compression (the devices are True
+[90/136] Collection 3 - 59.5 GB   zip-CPU_GPU-128k          64.45s    991.8 MB/s  36.88% reading the source files fro True
+[91/136] Collection 3 - 59.5 GB   zip-CPU-256k              71.01s    900.1 MB/s  36.88% writing the ZIP to disk      True
+[92/136] Collection 3 - 59.5 GB   zip-GPU-256k             137.64s    464.4 MB/s  36.88% compression (the devices are True
+[93/136] Collection 3 - 59.5 GB   zip-CPU_GPU-256k          65.12s    981.6 MB/s  36.88% reading the source files fro True
+[94/136] Collection 3 - 59.5 GB   zip-CPU-512k              70.76s    903.3 MB/s  36.85% reading the source files fro True
+[95/136] Collection 3 - 59.5 GB   zip-GPU-512k             137.27s    465.6 MB/s  36.85% compression (the devices are True
+[96/136] Collection 3 - 59.5 GB   zip-CPU_GPU-512k          86.18s    741.7 MB/s  36.85% reading the source files fro True
+[97/136] Collection 3 - 59.5 GB   zip-CPU-1024k             68.97s    926.8 MB/s  36.81% reading the source files fro True
+[98/136] Collection 3 - 59.5 GB   zip-GPU-1024k            146.82s    435.4 MB/s  36.81% compression (the devices are True
+[99/136] Collection 3 - 59.5 GB   zip-CPU_GPU-1024k         65.71s    972.8 MB/s  36.81% reading the source files fro True
+[100/136] Collection 4 - 103.2 GB  zip-CPU-1k               144.08s    769.3 MB/s  16.99% compression (the devices are True
+[101/136] Collection 4 - 103.2 GB  zip-GPU-1k               237.07s    467.5 MB/s  16.99% compression (the devices are True
+[102/136] Collection 4 - 103.2 GB  zip-CPU_GPU-1k           150.90s    734.5 MB/s  16.99% compression (the devices are True
+[103/136] Collection 4 - 103.2 GB  zip-CPU-2k               152.09s    728.8 MB/s  17.61% compression (the devices are True
+[104/136] Collection 4 - 103.2 GB  zip-GPU-2k               217.32s    510.0 MB/s  17.61% compression (the devices are True
+[105/136] Collection 4 - 103.2 GB  zip-CPU_GPU-2k           197.45s    561.3 MB/s  17.61% compression (the devices are True
+[106/136] Collection 4 - 103.2 GB  zip-CPU-4k               121.58s    911.7 MB/s  18.02% compression (the devices are True
+[107/136] Collection 4 - 103.2 GB  zip-GPU-4k               231.86s    478.0 MB/s  18.02% compression (the devices are True
+[108/136] Collection 4 - 103.2 GB  zip-CPU_GPU-4k           123.11s    900.4 MB/s  18.02% reading the source files fro True
+[109/136] Collection 4 - 103.2 GB  zip-CPU-8k               126.97s    872.9 MB/s  18.30% compression (the devices are True
+[110/136] Collection 4 - 103.2 GB  zip-GPU-8k               246.94s    448.9 MB/s  18.30% compression (the devices are True
+[111/136] Collection 4 - 103.2 GB  zip-CPU_GPU-8k           122.54s    904.5 MB/s  18.30% reading the source files fro True
+[112/136] Collection 4 - 103.2 GB  zip-CPU-16k              170.05s    651.8 MB/s  18.51% writing the ZIP to disk      True
+[113/136] Collection 4 - 103.2 GB  zip-GPU-16k              226.28s    489.8 MB/s  18.51% compression (the devices are True
+[114/136] Collection 4 - 103.2 GB  zip-CPU_GPU-16k          130.80s    847.4 MB/s  18.51% reading the source files fro True
+[115/136] Collection 4 - 103.2 GB  zip-CPU-32k              145.02s    764.3 MB/s  18.64% reading the source files fro True
+[116/136] Collection 4 - 103.2 GB  zip-GPU-32k              213.54s    519.1 MB/s  18.64% compression (the devices are True
+[117/136] Collection 4 - 103.2 GB  zip-CPU_GPU-32k          178.51s    620.9 MB/s  18.64% reading the source files fro True
+[118/136] Collection 4 - 103.2 GB  zip-CPU-64k              124.13s    893.0 MB/s  18.69% reading the source files fro True
+[119/136] Collection 4 - 103.2 GB  zip-GPU-64k              222.50s    498.1 MB/s  18.69% compression (the devices are True
+[120/136] Collection 4 - 103.2 GB  zip-CPU_GPU-64k          175.44s    631.8 MB/s  18.69% reading the source files fro True
+[121/136] Collection 4 - 103.2 GB  zip-CPU-128k             135.68s    816.9 MB/s  18.70% writing the ZIP to disk      True
+[122/136] Collection 4 - 103.2 GB  zip-GPU-128k             255.05s    434.6 MB/s  18.70% compression (the devices are True
+[123/136] Collection 4 - 103.2 GB  zip-CPU_GPU-128k         123.01s    901.1 MB/s  18.70% reading the source files fro True
+[124/136] Collection 4 - 103.2 GB  zip-CPU-256k             152.98s    724.5 MB/s  18.65% writing the ZIP to disk      True
+[125/136] Collection 4 - 103.2 GB  zip-GPU-256k             290.36s    381.7 MB/s  18.65% compression (the devices are True
+[126/136] Collection 4 - 103.2 GB  zip-CPU_GPU-256k         146.66s    755.8 MB/s  18.65% reading the source files fro True
+[127/136] Collection 4 - 103.2 GB  zip-CPU-512k             141.85s    781.4 MB/s  18.54% writing the ZIP to disk      True
+[128/136] Collection 4 - 103.2 GB  zip-GPU-512k             313.40s    353.7 MB/s  18.54% compression (the devices are True
+[129/136] Collection 4 - 103.2 GB  zip-CPU_GPU-512k         124.92s    887.3 MB/s  18.54% reading the source files fro True
+[130/136] Collection 4 - 103.2 GB  zip-CPU-1024k            160.42s    690.9 MB/s  18.32% writing the ZIP to disk      True
+[131/136] Collection 4 - 103.2 GB  zip-GPU-1024k            311.79s    355.5 MB/s  18.32% compression (the devices are True
+[132/136] Collection 4 - 103.2 GB  zip-CPU_GPU-1024k        127.68s    868.1 MB/s  18.32% reading the source files fro True
+[133/136] Collection 1 - 5.2 GB    win-explorer-zip       10801.49s      0.0 MB/s   0.00%                              
+== restart 2026-12-04 06:54:53 Windows ZIPs with name check, 12 h limit
+  File "E:\FORTEST\oclzip_devcombos_Claude\bench\collections_matrix_Claude.py", line 176
+    f.write(json.dumps(rec) + "
+                              ^
+SyntaxError: unterminated string literal (detected at line 176)
+== restart 2026-12-04 06:55:09 Windows ZIPs with name check, 12 h limit
+device sets: CPU=CPU, GPU=NVIDIA GeForce RTX 2070 SUPER, CPU_GPU=CPU+NVIDIA GeForce RTX 2070 SUPER; 136 runs, 132 already done
+[133/136] Collection 1 - 5.2 GB    win-explorer-zip       refused: 8 names
+[134/136] Collection 2 - 15.3 GB   win-explorer-zip       refused: 13 names
+== restart 2026-12-04 07:41:14 Windows ZIPs, renamed files, TEMP on E:
+device sets: CPU=CPU, GPU=NVIDIA GeForce RTX 2070 SUPER, CPU_GPU=CPU+NVIDIA GeForce RTX 2070 SUPER; 136 runs, 132 already done
+[133/136] Collection 1 - 5.2 GB    win-explorer-zip         155.75s     35.9 MB/s  68.90%                              True
+[134/136] Collection 2 - 15.3 GB   win-explorer-zip         362.51s     45.2 MB/s  58.55%                              True
+[135/136] Collection 3 - 59.5 GB   win-explorer-zip        1549.34s     41.3 MB/s  44.02%                              True
+== restart 2026-12-04 08:31:06 Collections 1-2 re-run after the 57 renames; Windows ZIPs 1, 2, 4
+device sets: CPU=CPU, GPU=NVIDIA GeForce RTX 2070 SUPER, CPU_GPU=CPU+NVIDIA GeForce RTX 2070 SUPER; 136 runs, 67 already done
+[68/136] Collection 1 - 5.2 GB    zip-CPU-1k                 4.41s   1267.5 MB/s  45.56% compression (the devices are True
+[69/136] Collection 1 - 5.2 GB    zip-GPU-1k                 9.36s    596.7 MB/s  45.56% compression (the devices are True
+[70/136] Collection 1 - 5.2 GB    zip-CPU_GPU-1k             4.40s   1269.8 MB/s  45.56% compression (the devices are True
+[71/136] Collection 1 - 5.2 GB    zip-CPU-2k                 4.08s   1369.5 MB/s  49.77% compression (the devices are True
+[72/136] Collection 1 - 5.2 GB    zip-GPU-2k                 8.47s    659.4 MB/s  49.77% compression (the devices are True
+[73/136] Collection 1 - 5.2 GB    zip-CPU_GPU-2k             4.01s   1391.2 MB/s  49.77% compression (the devices are True
+[74/136] Collection 1 - 5.2 GB    zip-CPU-4k                 3.59s   1554.3 MB/s  52.81% no single stage (well balanc True
+[75/136] Collection 1 - 5.2 GB    zip-GPU-4k                 7.97s    700.8 MB/s  52.81% compression (the devices are True
+[76/136] Collection 1 - 5.2 GB    zip-CPU_GPU-4k            46.97s    118.9 MB/s  52.81% reading the source files fro True
+[77/136] Collection 1 - 5.2 GB    zip-CPU-8k                 3.67s   1521.7 MB/s  54.88% no single stage (well balanc True
+[78/136] Collection 1 - 5.2 GB    zip-GPU-8k                 8.89s    628.3 MB/s  54.88% writing the ZIP to disk      True
+[79/136] Collection 1 - 5.2 GB    zip-CPU_GPU-8k             9.03s    618.7 MB/s  54.88% writing the ZIP to disk      True
+[80/136] Collection 1 - 5.2 GB    zip-CPU-16k                8.41s    664.3 MB/s  56.30% writing the ZIP to disk      True
+[81/136] Collection 1 - 5.2 GB    zip-GPU-16k                8.91s    627.1 MB/s  56.30% writing the ZIP to disk      True
+[82/136] Collection 1 - 5.2 GB    zip-CPU_GPU-16k            3.53s   1583.3 MB/s  56.30% no single stage (well balanc True
+[83/136] Collection 1 - 5.2 GB    zip-CPU-32k                3.50s   1597.5 MB/s  57.32% reading the source files fro True
+[84/136] Collection 1 - 5.2 GB    zip-GPU-32k                7.61s    733.9 MB/s  57.32% compression (the devices are True
+[85/136] Collection 1 - 5.2 GB    zip-CPU_GPU-32k            3.43s   1630.4 MB/s  57.32% no single stage (well balanc True
+[86/136] Collection 1 - 5.2 GB    zip-CPU-64k                3.35s   1669.2 MB/s  57.87% reading the source files fro True
+[87/136] Collection 1 - 5.2 GB    zip-GPU-64k                8.09s    690.2 MB/s  57.87% compression (the devices are True
+[88/136] Collection 1 - 5.2 GB    zip-CPU_GPU-64k            3.73s   1496.3 MB/s  57.87% no single stage (well balanc True
+[89/136] Collection 1 - 5.2 GB    zip-CPU-128k               3.34s   1670.3 MB/s  58.12% reading the source files fro True
+[90/136] Collection 1 - 5.2 GB    zip-GPU-128k               8.60s    649.2 MB/s  58.12% compression (the devices are True
+[91/136] Collection 1 - 5.2 GB    zip-CPU_GPU-128k           3.97s   1408.3 MB/s  58.12% reading the source files fro True
+[92/136] Collection 1 - 5.2 GB    zip-CPU-256k               3.35s   1666.0 MB/s  58.24% reading the source files fro True
+[93/136] Collection 1 - 5.2 GB    zip-GPU-256k              10.02s    557.5 MB/s  58.24% compression (the devices are True
+[94/136] Collection 1 - 5.2 GB    zip-CPU_GPU-256k           4.64s   1203.3 MB/s  58.24% compression (the devices are True
+[95/136] Collection 1 - 5.2 GB    zip-CPU-512k               3.43s   1629.1 MB/s  58.30% reading the source files fro True
+[96/136] Collection 1 - 5.2 GB    zip-GPU-512k              14.81s    377.2 MB/s  58.30% compression (the devices are True
+[97/136] Collection 1 - 5.2 GB    zip-CPU_GPU-512k           5.99s    932.9 MB/s  58.30% writing the ZIP to disk      True
+[98/136] Collection 1 - 5.2 GB    zip-CPU-1024k              4.27s   1308.2 MB/s  58.33% reading the source files fro True
+[99/136] Collection 1 - 5.2 GB    zip-GPU-1024k             23.37s    239.0 MB/s  58.33% compression (the devices are True
+[100/136] Collection 1 - 5.2 GB    zip-CPU_GPU-1024k          9.29s    601.4 MB/s  58.33% compression (the devices are True
+[101/136] Collection 2 - 15.3 GB   zip-CPU-1k                 9.15s   1791.5 MB/s  42.57% compression (the devices are True
+[102/136] Collection 2 - 15.3 GB   zip-GPU-1k                26.30s    623.3 MB/s  42.57% compression (the devices are True
+[103/136] Collection 2 - 15.3 GB   zip-CPU_GPU-1k            23.92s    685.3 MB/s  42.57% writing the ZIP to disk      True
+[104/136] Collection 2 - 15.3 GB   zip-CPU-2k                15.64s   1047.7 MB/s  44.89% writing the ZIP to disk      True
+[105/136] Collection 2 - 15.3 GB   zip-GPU-2k                24.56s    667.3 MB/s  44.89% compression (the devices are True
+[106/136] Collection 2 - 15.3 GB   zip-CPU_GPU-2k            16.42s    998.4 MB/s  44.89% writing the ZIP to disk      True
+[107/136] Collection 2 - 15.3 GB   zip-CPU-4k                15.17s   1080.7 MB/s  46.55% writing the ZIP to disk      True
+[108/136] Collection 2 - 15.3 GB   zip-GPU-4k                23.61s    694.3 MB/s  46.55% compression (the devices are True
+[109/136] Collection 2 - 15.3 GB   zip-CPU_GPU-4k            15.41s   1063.3 MB/s  46.55% writing the ZIP to disk      True
+[110/136] Collection 2 - 15.3 GB   zip-CPU-8k                14.86s   1102.9 MB/s  47.70% writing the ZIP to disk      True
+[111/136] Collection 2 - 15.3 GB   zip-GPU-8k                23.08s    710.1 MB/s  47.70% compression (the devices are True
+[112/136] Collection 2 - 15.3 GB   zip-CPU_GPU-8k            14.43s   1135.9 MB/s  47.70% writing the ZIP to disk      True
+[113/136] Collection 2 - 15.3 GB   zip-CPU-16k               14.66s   1117.9 MB/s  48.54% writing the ZIP to disk      True
+[114/136] Collection 2 - 15.3 GB   zip-GPU-16k               22.55s    726.8 MB/s  48.54% compression (the devices are True
+[115/136] Collection 2 - 15.3 GB   zip-CPU_GPU-16k           14.39s   1138.6 MB/s  48.54% writing the ZIP to disk      True
+[116/136] Collection 2 - 15.3 GB   zip-CPU-32k               14.44s   1135.2 MB/s  49.10% writing the ZIP to disk      True
+[117/136] Collection 2 - 15.3 GB   zip-GPU-32k               22.38s    732.4 MB/s  49.10% compression (the devices are True
+[118/136] Collection 2 - 15.3 GB   zip-CPU_GPU-32k           14.56s   1126.0 MB/s  49.10% writing the ZIP to disk      True
+[119/136] Collection 2 - 15.3 GB   zip-CPU-64k               14.56s   1125.5 MB/s  49.39% writing the ZIP to disk      True
+[120/136] Collection 2 - 15.3 GB   zip-GPU-64k               23.12s    708.9 MB/s  49.39% compression (the devices are True
+[121/136] Collection 2 - 15.3 GB   zip-CPU_GPU-64k           14.73s   1112.4 MB/s  49.39% writing the ZIP to disk      True
+[122/136] Collection 2 - 15.3 GB   zip-CPU-128k              14.71s   1114.2 MB/s  49.51% writing the ZIP to disk      True
+[123/136] Collection 2 - 15.3 GB   zip-GPU-128k              24.82s    660.3 MB/s  49.51% compression (the devices are True
+[124/136] Collection 2 - 15.3 GB   zip-CPU_GPU-128k          14.41s   1137.5 MB/s  49.51% writing the ZIP to disk      True
+[125/136] Collection 2 - 15.3 GB   zip-CPU-256k              15.23s   1075.8 MB/s  49.57% writing the ZIP to disk      True
+[126/136] Collection 2 - 15.3 GB   zip-GPU-256k              27.56s    594.7 MB/s  49.57% compression (the devices are True
+[127/136] Collection 2 - 15.3 GB   zip-CPU_GPU-256k          14.77s   1109.8 MB/s  49.57% writing the ZIP to disk      True
+[128/136] Collection 2 - 15.3 GB   zip-CPU-512k              15.22s   1076.9 MB/s  49.59% writing the ZIP to disk      True
+[129/136] Collection 2 - 15.3 GB   zip-GPU-512k              32.37s    506.3 MB/s  49.59% compression (the devices are True
+[130/136] Collection 2 - 15.3 GB   zip-CPU_GPU-512k          15.75s   1040.6 MB/s  49.59% writing the ZIP to disk      True
+[131/136] Collection 2 - 15.3 GB   zip-CPU-1024k             15.53s   1055.1 MB/s  49.59% writing the ZIP to disk      True
+[132/136] Collection 2 - 15.3 GB   zip-GPU-1024k             43.31s    378.4 MB/s  49.59% compression (the devices are True
+[133/136] Collection 2 - 15.3 GB   zip-CPU_GPU-1024k         17.76s    922.8 MB/s  49.59% writing the ZIP to disk      True
+[134/136] Collection 1 - 5.2 GB    win-explorer-zip         134.13s     41.6 MB/s  68.90%                              True
+[135/136] Collection 2 - 15.3 GB   win-explorer-zip         376.33s     43.6 MB/s  58.55%                              True
+[136/136] Collection 4 - 103.2 GB  win-explorer-zip        2967.27s     37.4 MB/s  22.91%                              True
+== all runs done

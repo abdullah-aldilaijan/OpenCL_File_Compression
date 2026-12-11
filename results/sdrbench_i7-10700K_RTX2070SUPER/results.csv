@@ -1,0 +1,511 @@
+dataset,files,source_bytes,device_set,device_arg,chunk_kib,seconds,mb_s,archive_bytes,saved_pct,archive_crc,verified,limited_by,share_CPU_pct,share_GPU_pct
+basilisk-turbulence,13,46179308770,CPU,CPU,1,342.728,134.7,46360665753,-0.393,e5567803,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,1,158.672,291.0,46360665753,-0.393,e5567803,"entry count OK, CRC compared across device sets",writing the ZIP to disk,,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,110.535,417.8,46360665753,-0.393,e5567803,"entry count OK, CRC compared across device sets",writing the ZIP to disk,81.8,18.2
+basilisk-turbulence,13,46179308770,CPU,CPU,2,59.686,773.7,46249483998,-0.152,1239eee7,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,2,160.585,287.6,46249483998,-0.152,1239eee7,"entry count OK, CRC compared across device sets",writing the ZIP to disk,,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,121.823,379.1,46249483998,-0.152,1239eee7,"entry count OK, CRC compared across device sets",writing the ZIP to disk,81.4,18.6
+basilisk-turbulence,13,46179308770,CPU,CPU,4,112.126,411.9,46193985883,-0.032,ac6b4286,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,4,114.657,402.8,46193985883,-0.032,ac6b4286,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,81.215,568.6,46193985883,-0.032,ac6b4286,"entry count OK, CRC compared across device sets",writing the ZIP to disk,75.0,25.0
+basilisk-turbulence,13,46179308770,CPU,CPU,8,81.036,569.9,46165939560,0.029,6180510e,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,8,106.532,433.5,46165939560,0.029,6180510e,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,98.814,467.3,46165939560,0.029,6180510e,"entry count OK, CRC compared across device sets",writing the ZIP to disk,66.8,33.2
+basilisk-turbulence,13,46179308770,CPU,CPU,16,59.753,772.8,46151837309,0.059,48ddf667,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,16,102.148,452.1,46151837309,0.059,48ddf667,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,104.636,441.3,46151837309,0.059,48ddf667,"entry count OK, CRC compared across device sets",writing the ZIP to disk,66.1,33.9
+basilisk-turbulence,13,46179308770,CPU,CPU,32,113.002,408.7,46144784176,0.075,63121dca,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,32,102.824,449.1,46144784176,0.075,63121dca,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,77.811,593.5,46144784176,0.075,63121dca,"entry count OK, CRC compared across device sets",writing the ZIP to disk,70.1,29.9
+basilisk-turbulence,13,46179308770,CPU,CPU,64,83.963,550.0,46144779791,0.075,3bdc958a,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,64,115.459,400.0,46144779791,0.075,3bdc958a,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,61.959,745.3,46144779791,0.075,3bdc958a,"entry count OK, CRC compared across device sets",writing the ZIP to disk,72.8,27.2
+basilisk-turbulence,13,46179308770,CPU,CPU,128,68.052,678.6,46143019889,0.079,7aa40cb2,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,128,125.638,367.6,46143019889,0.079,7aa40cb2,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,92.535,499.0,46143019889,0.079,7aa40cb2,"entry count OK, CRC compared across device sets",writing the ZIP to disk,66.7,33.3
+basilisk-turbulence,13,46179308770,CPU,CPU,256,70.18,658.0,46142151025,0.08,e910ffe9,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,256,145.475,317.4,46142151025,0.08,e910ffe9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,60.6,762.0,46142151025,0.08,e910ffe9,"entry count OK, CRC compared across device sets",writing the ZIP to disk,72.7,27.3
+basilisk-turbulence,13,46179308770,CPU,CPU,512,65.33,706.9,46141717497,0.081,db3bce21,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,512,152.507,302.8,46141717497,0.081,db3bce21,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,61.717,748.2,46141717497,0.081,db3bce21,"entry count OK, CRC compared across device sets",writing the ZIP to disk,73.3,26.7
+basilisk-turbulence,13,46179308770,CPU,CPU,1024,83.156,555.3,46141505949,0.082,eae3b37e,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+basilisk-turbulence,13,46179308770,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,153.401,301.0,46141505949,0.082,eae3b37e,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+basilisk-turbulence,13,46179308770,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,62.318,741.0,46141505949,0.082,eae3b37e,"entry count OK, CRC compared across device sets",writing the ZIP to disk,73.2,26.8
+basilisk-turbulence,13,46179308770,Windows Explorer ZIP,Windows Explorer,,1949.432,23.7,42153390498,8.718,785e7208,entry count OK,,,
+brown-samples,3,805306392,CPU,CPU,1,0.555,1451.6,655488259,18.604,3a9dee06,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,1,1.82,442.4,655488259,18.604,3a9dee06,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,2.356,341.9,655488259,18.604,3a9dee06,"entry count OK, CRC compared across device sets",writing the ZIP to disk,84.5,15.5
+brown-samples,3,805306392,CPU,CPU,2,0.787,1023.4,651544439,19.094,6116c626,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,2,1.842,437.1,651544439,19.094,6116c626,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,0.862,934.2,651544439,19.094,6116c626,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.4,17.6
+brown-samples,3,805306392,CPU,CPU,4,0.478,1683.5,649484449,19.349,bdb2b2f9,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,4,1.846,436.1,649484449,19.349,bdb2b2f9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,0.649,1240.9,649484449,19.349,bdb2b2f9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.1,15.9
+brown-samples,3,805306392,CPU,CPU,8,0.529,1521.7,648462365,19.476,31d038a4,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,8,1.927,417.9,648462365,19.476,31d038a4,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,0.675,1193.0,648462365,19.476,31d038a4,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),82.8,17.2
+brown-samples,3,805306392,CPU,CPU,16,0.507,1589.2,648004924,19.533,cc7fe73a,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,16,2.021,398.5,648004924,19.533,cc7fe73a,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,0.714,1127.4,648004924,19.533,cc7fe73a,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.4,15.6
+brown-samples,3,805306392,CPU,CPU,32,0.561,1435.5,647814149,19.557,df91d8e7,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,32,2.363,340.8,647814149,19.557,df91d8e7,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,0.748,1077.3,647814149,19.557,df91d8e7,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.3,16.7
+brown-samples,3,805306392,CPU,CPU,64,0.59,1365.8,647727054,19.568,2c1fc2f9,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,64,2.785,289.2,647727054,19.568,2c1fc2f9,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,0.866,929.8,647727054,19.568,2c1fc2f9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),83.3,16.7
+brown-samples,3,805306392,CPU,CPU,128,1.243,648.1,647684131,19.573,0c9ed030,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,128,2.886,279.0,647684131,19.573,0c9ed030,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,1.023,787.1,647684131,19.573,0c9ed030,"entry count OK, CRC compared across device sets",no single stage (well balanced),83.3,16.7
+brown-samples,3,805306392,CPU,CPU,256,0.678,1188.4,647665893,19.575,40cc3d5b,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,256,2.984,269.9,647665893,19.575,40cc3d5b,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,1.459,552.1,647665893,19.575,40cc3d5b,"entry count OK, CRC compared across device sets",no single stage (well balanced),83.3,16.7
+brown-samples,3,805306392,CPU,CPU,512,0.765,1052.0,647655833,19.576,63985e96,"fully inflated, CRCs and entry count OK",no single stage (well balanced),100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,512,3.189,252.5,647655833,19.576,63985e96,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,2.327,346.1,647655833,19.576,63985e96,"entry count OK, CRC compared across device sets",no single stage (well balanced),66.7,33.3
+brown-samples,3,805306392,CPU,CPU,1024,0.992,811.6,647650318,19.577,55330c5d,"fully inflated, CRCs and entry count OK",no single stage (well balanced),100.0,
+brown-samples,3,805306392,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,3.858,208.8,647650318,19.577,55330c5d,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+brown-samples,3,805306392,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,3.673,219.3,647650318,19.577,55330c5d,"entry count OK, CRC compared across device sets",no single stage (well balanced),33.6,66.4
+brown-samples,3,805306392,Windows Explorer ZIP,Windows Explorer,,28.908,27.9,554855125,31.1,1bf308fa,entry count OK,,,
+cesm-atm,195,26283001308,CPU,CPU,1,33.239,790.7,22801479164,13.246,f6a40e31,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,1,54.919,478.6,22801479164,13.246,f6a40e31,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,35.07,749.4,22801479164,13.246,f6a40e31,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.1,17.9
+cesm-atm,195,26283001308,CPU,CPU,2,30.271,868.3,22722535326,13.547,695894b2,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,2,54.1,485.8,22722535326,13.547,695894b2,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,30.543,860.5,22722535326,13.547,695894b2,"entry count OK, CRC compared across device sets",writing the ZIP to disk,81.3,18.7
+cesm-atm,195,26283001308,CPU,CPU,4,34.837,754.5,22685430397,13.688,fc58d938,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,4,53.764,488.9,22685430397,13.688,fc58d938,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,35.03,750.3,22685430397,13.688,fc58d938,"entry count OK, CRC compared across device sets",writing the ZIP to disk,76.5,23.5
+cesm-atm,195,26283001308,CPU,CPU,8,30.117,872.7,22670921534,13.743,d83e83dd,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,8,53.893,487.7,22670921534,13.743,d83e83dd,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,30.835,852.4,22670921534,13.743,d83e83dd,"entry count OK, CRC compared across device sets",writing the ZIP to disk,73.6,26.4
+cesm-atm,195,26283001308,CPU,CPU,16,34.666,758.2,22665815493,13.762,41497ed4,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,16,53.188,494.2,22665815493,13.762,41497ed4,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,34.975,751.5,22665815493,13.762,41497ed4,"entry count OK, CRC compared across device sets",writing the ZIP to disk,71.2,28.8
+cesm-atm,195,26283001308,CPU,CPU,32,30.306,867.3,22663196355,13.772,53f2e070,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,32,53.17,494.3,22663196355,13.772,53f2e070,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,32.516,808.3,22663196355,13.772,53f2e070,"entry count OK, CRC compared across device sets",writing the ZIP to disk,73.6,26.4
+cesm-atm,195,26283001308,CPU,CPU,64,35.192,746.8,22664391673,13.768,5f920b4f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,64,54.892,478.8,22664391673,13.768,5f920b4f,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,35.749,735.2,22664391673,13.768,5f920b4f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,71.7,28.3
+cesm-atm,195,26283001308,CPU,CPU,128,34.045,772.0,22664651084,13.767,9b0a7f43,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,128,63.279,415.3,22664651084,13.767,9b0a7f43,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,35.85,733.1,22664651084,13.767,9b0a7f43,"entry count OK, CRC compared across device sets",writing the ZIP to disk,71.7,28.3
+cesm-atm,195,26283001308,CPU,CPU,256,34.596,759.7,22665532769,13.764,dec32a4f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,256,72.44,362.8,22665532769,13.764,dec32a4f,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,35.771,734.8,22665532769,13.764,dec32a4f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,71.9,28.1
+cesm-atm,195,26283001308,CPU,CPU,512,32.281,814.2,22667561702,13.756,801c73af,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,512,74.968,350.6,22667561702,13.756,801c73af,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,36.048,729.1,22667561702,13.756,801c73af,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),70.4,29.6
+cesm-atm,195,26283001308,CPU,CPU,1024,32.078,819.3,22672429157,13.737,5b84d94b,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+cesm-atm,195,26283001308,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,76.742,342.5,22672429157,13.737,5b84d94b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+cesm-atm,195,26283001308,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,36.909,712.1,22672429157,13.737,5b84d94b,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),71.5,28.5
+cesm-atm,195,26283001308,Windows Explorer ZIP,Windows Explorer,,952.791,27.6,19979512199,23.983,657f4e0a,entry count OK,,,
+exaalt,29,4437610109,CPU,CPU,1,3.762,1179.5,4346907619,2.044,6c996a15,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,1,10.51,422.2,4346907619,2.044,6c996a15,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,3.065,1447.6,4346907619,2.044,6c996a15,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.7,14.3
+exaalt,29,4437610109,CPU,CPU,2,4.041,1098.2,4324158230,2.557,27f5c88d,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,2,10.447,424.8,4324158230,2.557,27f5c88d,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,3.028,1465.7,4324158230,2.557,27f5c88d,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.6,14.4
+exaalt,29,4437610109,CPU,CPU,4,2.888,1536.4,4310273877,2.869,19c5c308,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,4,10.464,424.1,4310273877,2.869,19c5c308,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,3.094,1434.2,4310273877,2.869,19c5c308,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.5,15.5
+exaalt,29,4437610109,CPU,CPU,8,2.97,1494.0,4301133549,3.075,69db4b55,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,8,11.493,386.1,4301133549,3.075,69db4b55,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,13.999,317.0,4301133549,3.075,69db4b55,"entry count OK, CRC compared across device sets",writing the ZIP to disk,56.6,43.4
+exaalt,29,4437610109,CPU,CPU,16,8.65,513.0,4294539548,3.224,8a2bc470,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,16,30.903,143.6,4294539548,3.224,8a2bc470,"entry count OK, CRC compared across device sets",writing the ZIP to disk,,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,13.95,318.1,4294539548,3.224,8a2bc470,"entry count OK, CRC compared across device sets",writing the ZIP to disk,57.1,42.9
+exaalt,29,4437610109,CPU,CPU,32,8.223,539.7,4289906041,3.328,d2c0673c,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,32,10.682,415.4,4289906041,3.328,d2c0673c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,3.179,1396.0,4289906041,3.328,d2c0673c,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.4,16.6
+exaalt,29,4437610109,CPU,CPU,64,15.858,279.8,4287661094,3.379,b75e9ac9,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,64,11.232,395.1,4287661094,3.379,b75e9ac9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,3.274,1355.5,4287661094,3.379,b75e9ac9,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.4,16.6
+exaalt,29,4437610109,CPU,CPU,128,4.382,1012.8,4286340347,3.409,bec32240,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,128,12.765,347.6,4286340347,3.409,bec32240,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,3.585,1237.7,4286340347,3.409,bec32240,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.4,16.6
+exaalt,29,4437610109,CPU,CPU,256,3.511,1264.0,4285706558,3.423,dab998d9,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,256,13.856,320.3,4285706558,3.423,dab998d9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,4.079,1087.9,4285706558,3.423,dab998d9,"entry count OK, CRC compared across device sets",writing the ZIP to disk,81.9,18.1
+exaalt,29,4437610109,CPU,CPU,512,3.544,1252.1,4285486059,3.428,7016d31b,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,512,14.711,301.6,4285486059,3.428,7016d31b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,4.611,962.4,4285486059,3.428,7016d31b,"entry count OK, CRC compared across device sets",writing the ZIP to disk,81.9,18.1
+exaalt,29,4437610109,CPU,CPU,1024,3.414,1299.9,4285526586,3.427,31d1b702,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exaalt,29,4437610109,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,15.661,283.3,4285526586,3.427,31d1b702,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exaalt,29,4437610109,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,6.373,696.3,4285526586,3.427,31d1b702,"entry count OK, CRC compared across device sets",no single stage (well balanced),84.3,15.7
+exaalt,29,4437610109,Windows Explorer ZIP,Windows Explorer,,191.993,23.1,3590830110,19.082,c159595d,entry count OK,,,
+exafel,13,10395718983,CPU,CPU,1,9.001,1154.9,10425789828,-0.289,fb08a67f,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,1,24.566,423.2,10425789828,-0.289,fb08a67f,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,7.585,1370.5,10425789828,-0.289,fb08a67f,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.7,14.3
+exafel,13,10395718983,CPU,CPU,2,9.489,1095.6,10398498277,-0.027,c694b3b6,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,2,24.592,422.7,10398498277,-0.027,c694b3b6,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,6.786,1532.0,10398498277,-0.027,c694b3b6,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.6,14.4
+exafel,13,10395718983,CPU,CPU,4,9.477,1096.9,10383932245,0.113,c249da31,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,4,24.542,423.6,10383932245,0.113,c249da31,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,7.512,1383.9,10383932245,0.113,c249da31,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.7,15.3
+exafel,13,10395718983,CPU,CPU,8,9.469,1097.8,10332827983,0.605,1d2122b3,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,8,24.0,433.2,10332827983,0.605,1d2122b3,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,6.937,1498.7,10332827983,0.605,1d2122b3,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),83.8,16.2
+exafel,13,10395718983,CPU,CPU,16,6.747,1540.7,10259271094,1.313,b8098d07,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,16,24.11,431.2,10259271094,1.313,b8098d07,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,6.691,1553.6,10259271094,1.313,b8098d07,"entry count OK, CRC compared across device sets",writing the ZIP to disk,84.6,15.4
+exafel,13,10395718983,CPU,CPU,32,6.937,1498.7,10213112508,1.757,10332c26,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,32,23.747,437.8,10213112508,1.757,10332c26,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,6.746,1541.0,10213112508,1.757,10332c26,"entry count OK, CRC compared across device sets",writing the ZIP to disk,84.0,16.0
+exafel,13,10395718983,CPU,CPU,64,7.885,1318.5,10188999024,1.989,428e278d,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,64,24.509,424.2,10188999024,1.989,428e278d,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,6.888,1509.3,10188999024,1.989,428e278d,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.5,16.5
+exafel,13,10395718983,CPU,CPU,128,7.584,1370.7,10176876855,2.105,f38060c1,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,128,27.781,374.2,10176876855,2.105,f38060c1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,7.202,1443.5,10176876855,2.105,f38060c1,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.2,16.8
+exafel,13,10395718983,CPU,CPU,256,7.537,1379.3,10171148137,2.16,c07c1f1c,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,256,30.475,341.1,10171148137,2.16,c07c1f1c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,8.362,1243.3,10171148137,2.16,c07c1f1c,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.2,16.8
+exafel,13,10395718983,CPU,CPU,512,7.919,1312.7,10168795833,2.183,f4fd72a5,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,512,31.958,325.3,10168795833,2.183,f4fd72a5,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,9.141,1137.2,10168795833,2.183,f4fd72a5,"entry count OK, CRC compared across device sets",writing the ZIP to disk,81.9,18.1
+exafel,13,10395718983,CPU,CPU,1024,7.754,1340.7,10167652872,2.194,ba63c9d9,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+exafel,13,10395718983,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,33.743,308.1,10167652872,2.194,ba63c9d9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+exafel,13,10395718983,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,10.792,963.3,10167652872,2.194,ba63c9d9,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.5,17.5
+exafel,13,10395718983,Windows Explorer ZIP,Windows Explorer,,451.984,23.0,7768449288,25.273,4c2edd56,entry count OK,,,
+hacc,1547,150164190351,CPU,CPU,1,715.751,209.8,134798221773,10.233,a0d81e43,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,1,408.942,367.2,134798221773,10.233,a0d81e43,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,305.466,491.6,134798221773,10.233,a0d81e43,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.6,17.4
+hacc,1547,150164190351,CPU,CPU,2,238.845,628.7,133593580458,11.035,afe2385f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,2,380.276,394.9,133593580458,11.035,afe2385f,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,241.148,622.7,133593580458,11.035,afe2385f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,80.6,19.4
+hacc,1547,150164190351,CPU,CPU,4,237.184,633.1,132758314938,11.591,17748e40,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,4,342.652,438.2,132758314938,11.591,17748e40,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,287.674,522.0,132758314938,11.591,17748e40,"entry count OK, CRC compared across device sets",writing the ZIP to disk,77.4,22.6
+hacc,1547,150164190351,CPU,CPU,8,224.934,667.6,132193634269,11.967,7e58db34,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,8,367.048,409.1,132193634269,11.967,7e58db34,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,248.238,604.9,132193634269,11.967,7e58db34,"entry count OK, CRC compared across device sets",writing the ZIP to disk,66.4,33.6
+hacc,1547,150164190351,CPU,CPU,16,249.056,602.9,131918578030,12.15,dde8c36f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,16,334.429,449.0,131918578030,12.15,dde8c36f,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,218.893,686.0,131918578030,12.15,dde8c36f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,69.7,30.3
+hacc,1547,150164190351,CPU,CPU,32,232.014,647.2,131813253772,12.221,aa507ef2,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,32,355.708,422.2,131813253772,12.221,aa507ef2,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,248.299,604.8,131813253772,12.221,aa507ef2,"entry count OK, CRC compared across device sets",writing the ZIP to disk,68.0,32.0
+hacc,1547,150164190351,CPU,CPU,64,205.358,731.2,131771049166,12.249,8bec6e59,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,64,327.439,458.6,131771049166,12.249,8bec6e59,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,215.18,697.9,131771049166,12.249,8bec6e59,"entry count OK, CRC compared across device sets",writing the ZIP to disk,67.9,32.1
+hacc,1547,150164190351,CPU,CPU,128,229.869,653.3,131749512140,12.263,a33b42db,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,128,344.306,436.1,131749512140,12.263,a33b42db,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,246.063,610.3,131749512140,12.263,a33b42db,"entry count OK, CRC compared across device sets",writing the ZIP to disk,66.0,34.0
+hacc,1547,150164190351,CPU,CPU,256,238.878,628.6,131741183985,12.269,183dbd25,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,256,363.744,412.8,131741183985,12.269,183dbd25,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,233.182,644.0,131741183985,12.269,183dbd25,"entry count OK, CRC compared across device sets",writing the ZIP to disk,67.6,32.4
+hacc,1547,150164190351,CPU,CPU,512,220.973,679.6,131742122890,12.268,b10e8dc8,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,512,368.554,407.4,131742122890,12.268,b10e8dc8,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,229.323,654.8,131742122890,12.268,b10e8dc8,"entry count OK, CRC compared across device sets",writing the ZIP to disk,67.4,32.6
+hacc,1547,150164190351,CPU,CPU,1024,239.825,626.1,131752954176,12.261,c8f1fb5b,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hacc,1547,150164190351,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,394.425,380.7,131752954176,12.261,c8f1fb5b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hacc,1547,150164190351,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,234.206,641.2,131752954176,12.261,c8f1fb5b,"entry count OK, CRC compared across device sets",writing the ZIP to disk,67.5,32.5
+hacc,1547,150164190351,Windows Explorer ZIP,Windows Explorer,,8857.842,17.0,104580598938,30.356,1b04b9d7,entry count OK,,,
+hurricane-isabel,954,93200575948,CPU,CPU,1,129.539,719.5,62877200687,32.536,65a2c92b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,1,169.573,549.6,62877200687,32.536,65a2c92b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,108.02,862.8,62877200687,32.536,65a2c92b,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.1,16.9
+hurricane-isabel,954,93200575948,CPU,CPU,2,105.856,880.4,62671648716,32.756,4bb213c1,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,2,164.834,565.4,62671648716,32.756,4bb213c1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,109.355,852.3,62671648716,32.756,4bb213c1,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.3,17.7
+hurricane-isabel,954,93200575948,CPU,CPU,4,106.07,878.7,62480652094,32.961,551183ea,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,4,165.244,564.0,62480652094,32.961,551183ea,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,108.03,862.7,62480652094,32.961,551183ea,"entry count OK, CRC compared across device sets",writing the ZIP to disk,78.5,21.5
+hurricane-isabel,954,93200575948,CPU,CPU,8,105.605,882.5,62364449685,33.086,63e98e23,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,8,165.139,564.4,62364449685,33.086,63e98e23,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,107.426,867.6,62364449685,33.086,63e98e23,"entry count OK, CRC compared across device sets",writing the ZIP to disk,75.1,24.9
+hurricane-isabel,954,93200575948,CPU,CPU,16,105.919,879.9,62298395321,33.157,b1d0b259,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,16,164.666,566.0,62298395321,33.157,b1d0b259,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,105.744,881.4,62298395321,33.157,b1d0b259,"entry count OK, CRC compared across device sets",writing the ZIP to disk,75.5,24.5
+hurricane-isabel,954,93200575948,CPU,CPU,32,107.407,867.7,62269281057,33.188,19a29ddd,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,32,165.955,561.6,62269281057,33.188,19a29ddd,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,107.299,868.6,62269281057,33.188,19a29ddd,"entry count OK, CRC compared across device sets",writing the ZIP to disk,74.7,25.3
+hurricane-isabel,954,93200575948,CPU,CPU,64,108.539,858.7,62271566479,33.185,6d2b35a4,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,64,173.604,536.9,62271566479,33.185,6d2b35a4,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,114.947,810.8,62271566479,33.185,6d2b35a4,"entry count OK, CRC compared across device sets",writing the ZIP to disk,70.4,29.6
+hurricane-isabel,954,93200575948,CPU,CPU,128,113.795,819.0,62293908572,33.161,1b760f2f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,128,191.869,485.7,62293908572,33.161,1b760f2f,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,116.7,798.6,62293908572,33.161,1b760f2f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,70.6,29.4
+hurricane-isabel,954,93200575948,CPU,CPU,256,119.579,779.4,62345465301,33.106,900db938,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,256,215.302,432.9,62345465301,33.106,900db938,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,122.984,757.8,62345465301,33.106,900db938,"entry count OK, CRC compared across device sets",writing the ZIP to disk,69.4,30.6
+hurricane-isabel,954,93200575948,CPU,CPU,512,117.636,792.3,62442760838,33.002,45cd5438,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,512,218.876,425.8,62442760838,33.002,45cd5438,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,118.73,785.0,62442760838,33.002,45cd5438,"entry count OK, CRC compared across device sets",writing the ZIP to disk,70.4,29.6
+hurricane-isabel,954,93200575948,CPU,CPU,1024,118.074,789.3,62516960087,32.922,a2c4a387,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+hurricane-isabel,954,93200575948,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,228.518,407.8,62516960087,32.922,a2c4a387,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+hurricane-isabel,954,93200575948,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,120.518,773.3,62516960087,32.922,a2c4a387,"entry count OK, CRC compared across device sets",writing the ZIP to disk,69.1,30.9
+hurricane-isabel,954,93200575948,Windows Explorer ZIP,Windows Explorer,,2712.205,34.4,54489762500,41.535,c8d9e27b,entry count OK,,,
+miranda,111,118078186955,CPU,CPU,1,117.291,1006.7,63905851417,45.878,f7a5d5a3,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,1,192.346,613.9,63905851417,45.878,f7a5d5a3,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,120.347,981.1,63905851417,45.878,f7a5d5a3,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),82.0,18.0
+miranda,111,118078186955,CPU,CPU,2,115.995,1018.0,63672786490,46.076,f5dadb34,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,2,188.802,625.4,63672786490,46.076,f5dadb34,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,118.579,995.8,63672786490,46.076,f5dadb34,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),81.6,18.4
+miranda,111,118078186955,CPU,CPU,4,116.112,1016.9,63589503227,46.146,fe673e5b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,4,186.598,632.8,63589503227,46.146,fe673e5b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,121.138,974.7,63589503227,46.146,fe673e5b,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),76.1,23.9
+miranda,111,118078186955,CPU,CPU,8,116.52,1013.4,63552906754,46.177,f6a988b4,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,8,186.391,633.5,63552906754,46.177,f6a988b4,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,119.051,991.8,63552906754,46.177,f6a988b4,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),66.9,33.1
+miranda,111,118078186955,CPU,CPU,16,117.142,1008.0,63502353822,46.22,088f1c87,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,16,187.468,629.9,63502353822,46.22,088f1c87,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,119.128,991.2,63502353822,46.22,088f1c87,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),69.1,30.9
+miranda,111,118078186955,CPU,CPU,32,116.428,1014.2,63462335345,46.254,9737cca1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,32,181.932,649.0,63462335345,46.254,9737cca1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,119.651,986.9,63462335345,46.254,9737cca1,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),69.7,30.3
+miranda,111,118078186955,CPU,CPU,64,119.445,988.6,63445981758,46.268,3e239c28,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,64,185.542,636.4,63445981758,46.268,3e239c28,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,122.259,965.8,63445981758,46.268,3e239c28,"entry count OK, CRC compared across device sets",writing the ZIP to disk,68.7,31.3
+miranda,111,118078186955,CPU,CPU,128,126.67,932.2,63437450069,46.275,920d328d,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,128,206.135,572.8,63437450069,46.275,920d328d,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,123.213,958.3,63437450069,46.275,920d328d,"entry count OK, CRC compared across device sets",writing the ZIP to disk,68.5,31.5
+miranda,111,118078186955,CPU,CPU,256,132.61,890.4,63434391403,46.278,beb2d429,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,256,225.969,522.5,63434391403,46.278,beb2d429,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,122.335,965.2,63434391403,46.278,beb2d429,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),67.6,32.4
+miranda,111,118078186955,CPU,CPU,512,124.004,952.2,63438557686,46.274,afd9aef3,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,512,234.423,503.7,63438557686,46.274,afd9aef3,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,122.365,965.0,63438557686,46.274,afd9aef3,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),67.3,32.7
+miranda,111,118078186955,CPU,CPU,1024,120.153,982.7,63449500771,46.265,edc82af8,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),100.0,
+miranda,111,118078186955,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,245.514,480.9,63449500771,46.265,edc82af8,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+miranda,111,118078186955,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,122.581,963.3,63449500771,46.265,edc82af8,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),67.7,32.3
+miranda,111,118078186955,Windows Explorer ZIP,Windows Explorer,,3031.043,39.0,53484357703,54.704,b64dfe6c,entry count OK,,,
+nstx-gpi,2,4442428016,CPU,CPU,1,2.187,2031.4,2931029080,34.022,80e8026a,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,1,7.079,627.6,2931029080,34.022,80e8026a,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,2.182,2035.6,2931029080,34.022,80e8026a,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),82.6,17.4
+nstx-gpi,2,4442428016,CPU,CPU,2,1.844,2408.6,2856385305,35.702,318d61d1,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,2,6.578,675.3,2856385305,35.702,318d61d1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,2.055,2161.5,2856385305,35.702,318d61d1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),81.2,18.8
+nstx-gpi,2,4442428016,CPU,CPU,4,1.946,2282.4,2799483307,36.983,5d8ca492,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,4,6.179,719.0,2799483307,36.983,5d8ca492,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,2.218,2002.6,2799483307,36.983,5d8ca492,"entry count OK, CRC compared across device sets",writing the ZIP to disk,80.7,19.3
+nstx-gpi,2,4442428016,CPU,CPU,8,2.022,2197.5,2758974393,37.895,539bda83,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,8,6.046,734.8,2758974393,37.895,539bda83,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,2.088,2128.1,2758974393,37.895,539bda83,"entry count OK, CRC compared across device sets",writing the ZIP to disk,79.0,21.0
+nstx-gpi,2,4442428016,CPU,CPU,16,2.02,2199.7,2731135839,38.522,39b02f9f,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,16,5.736,774.5,2731135839,38.522,39b02f9f,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,2.054,2162.5,2731135839,38.522,39b02f9f,"entry count OK, CRC compared across device sets",writing the ZIP to disk,78.3,21.7
+nstx-gpi,2,4442428016,CPU,CPU,32,1.908,2328.9,2713934424,38.909,1b2a1a72,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,32,5.833,761.6,2713934424,38.909,1b2a1a72,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,2.174,2043.6,2713934424,38.909,1b2a1a72,"entry count OK, CRC compared across device sets",writing the ZIP to disk,78.1,21.9
+nstx-gpi,2,4442428016,CPU,CPU,64,2.098,2117.6,2704405353,39.123,52f54d60,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,64,6.133,724.3,2704405353,39.123,52f54d60,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,2.242,1981.8,2704405353,39.123,52f54d60,"entry count OK, CRC compared across device sets",writing the ZIP to disk,77.8,22.2
+nstx-gpi,2,4442428016,CPU,CPU,128,2.141,2074.7,2699625444,39.231,fba99ddd,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,128,6.223,713.9,2699625444,39.231,fba99ddd,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,2.407,1845.5,2699625444,39.231,fba99ddd,"entry count OK, CRC compared across device sets",writing the ZIP to disk,77.0,23.0
+nstx-gpi,2,4442428016,CPU,CPU,256,2.345,1894.2,2697241673,39.285,2363788e,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,256,6.082,730.4,2697241673,39.285,2363788e,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,2.683,1655.6,2697241673,39.285,2363788e,"entry count OK, CRC compared across device sets",no single stage (well balanced),78.9,21.1
+nstx-gpi,2,4442428016,CPU,CPU,512,2.736,1623.9,2696073677,39.311,da847488,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,512,6.219,714.3,2696073677,39.311,da847488,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,3.181,1396.6,2696073677,39.311,da847488,"entry count OK, CRC compared across device sets",no single stage (well balanced),81.9,18.1
+nstx-gpi,2,4442428016,CPU,CPU,1024,2.691,1651.1,2695506127,39.324,4a125602,"fully inflated, CRCs and entry count OK",no single stage (well balanced),100.0,
+nstx-gpi,2,4442428016,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,7.24,613.6,2695506127,39.324,4a125602,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nstx-gpi,2,4442428016,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,4.364,1018.0,2695506127,39.324,4a125602,"entry count OK, CRC compared across device sets",no single stage (well balanced),75.8,24.2
+nstx-gpi,2,4442428016,Windows Explorer ZIP,Windows Explorer,,162.599,27.3,1703824470,61.647,95543c61,entry count OK,,,
+nwchem,13,19404590830,CPU,CPU,1,28.209,687.9,19278646662,0.649,57e28a64,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,1,44.638,434.7,19278646662,0.649,57e28a64,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,21.156,917.2,19278646662,0.649,57e28a64,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.6,17.4
+nwchem,13,19404590830,CPU,CPU,2,20.701,937.4,19245594281,0.819,7849b02d,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,2,43.593,445.1,19245594281,0.819,7849b02d,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,23.558,823.7,19245594281,0.819,7849b02d,"entry count OK, CRC compared across device sets",writing the ZIP to disk,81.1,18.9
+nwchem,13,19404590830,CPU,CPU,4,22.535,861.1,19247982002,0.807,3646555c,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,4,43.443,446.7,19247982002,0.807,3646555c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,22.538,861.0,19247982002,0.807,3646555c,"entry count OK, CRC compared across device sets",writing the ZIP to disk,76.5,23.5
+nwchem,13,19404590830,CPU,CPU,8,21.815,889.5,19263346516,0.728,be8ce26d,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,8,43.005,451.2,19263346516,0.728,be8ce26d,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,28.277,686.2,19263346516,0.728,be8ce26d,"entry count OK, CRC compared across device sets",writing the ZIP to disk,71.2,28.8
+nwchem,13,19404590830,CPU,CPU,16,21.87,887.3,19277943540,0.653,2dc35132,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,16,43.198,449.2,19277943540,0.653,2dc35132,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,22.313,869.6,19277943540,0.653,2dc35132,"entry count OK, CRC compared across device sets",writing the ZIP to disk,75.8,24.2
+nwchem,13,19404590830,CPU,CPU,32,21.492,902.9,19285546931,0.613,1bfdb15c,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,32,43.429,446.8,19285546931,0.613,1bfdb15c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,22.687,855.3,19285546931,0.613,1bfdb15c,"entry count OK, CRC compared across device sets",writing the ZIP to disk,75.4,24.6
+nwchem,13,19404590830,CPU,CPU,64,21.905,885.9,19289400092,0.594,09e284f5,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,64,45.303,428.3,19289400092,0.594,09e284f5,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,23.492,826.0,19289400092,0.594,09e284f5,"entry count OK, CRC compared across device sets",writing the ZIP to disk,75.1,24.9
+nwchem,13,19404590830,CPU,CPU,128,29.063,667.7,19291706440,0.582,c5a2bec8,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,128,52.248,371.4,19291706440,0.582,c5a2bec8,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,24.052,806.8,19291706440,0.582,c5a2bec8,"entry count OK, CRC compared across device sets",writing the ZIP to disk,74.8,25.2
+nwchem,13,19404590830,CPU,CPU,256,24.718,785.0,19293735012,0.571,2e128c01,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,256,62.258,311.7,19293735012,0.571,2e128c01,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,23.975,809.4,19293735012,0.571,2e128c01,"entry count OK, CRC compared across device sets",writing the ZIP to disk,75.1,24.9
+nwchem,13,19404590830,CPU,CPU,512,23.227,835.4,19296245331,0.558,cb578926,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,512,64.878,299.1,19296245331,0.558,cb578926,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,24.198,801.9,19296245331,0.558,cb578926,"entry count OK, CRC compared across device sets",writing the ZIP to disk,75.1,24.9
+nwchem,13,19404590830,CPU,CPU,1024,25.649,756.6,19300686389,0.535,dd14264c,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+nwchem,13,19404590830,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,65.471,296.4,19300686389,0.535,dd14264c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nwchem,13,19404590830,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,25.367,765.0,19300686389,0.535,dd14264c,"entry count OK, CRC compared across device sets",writing the ZIP to disk,72.3,27.7
+nwchem,13,19404590830,Windows Explorer ZIP,Windows Explorer,,642.49,30.2,18332752876,5.524,084f2941,entry count OK,,,
+nyx,19,6442468312,CPU,CPU,1,3.843,1676.3,6471955468,-0.458,e25e175b,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,1,14.761,436.4,6471955468,-0.458,e25e175b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,4.343,1483.3,6471955468,-0.458,e25e175b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.7,14.3
+nyx,19,6442468312,CPU,CPU,2,3.874,1663.2,6457030253,-0.226,b3a233a1,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,2,14.375,448.2,6457030253,-0.226,b3a233a1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,4.223,1525.5,6457030253,-0.226,b3a233a1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.6,14.4
+nyx,19,6442468312,CPU,CPU,4,4.203,1533.0,6449235106,-0.105,68db570d,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,4,14.406,447.2,6449235106,-0.105,68db570d,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,4.354,1479.8,6449235106,-0.105,68db570d,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.6,15.4
+nyx,19,6442468312,CPU,CPU,8,4.246,1517.4,6445354285,-0.045,00c7b5bf,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,8,14.541,443.1,6445354285,-0.045,00c7b5bf,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,4.361,1477.2,6445354285,-0.045,00c7b5bf,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),83.4,16.6
+nyx,19,6442468312,CPU,CPU,16,4.27,1508.9,6443454868,-0.015,7f920d69,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,16,14.788,435.7,6443454868,-0.015,7f920d69,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,4.296,1499.8,6443454868,-0.015,7f920d69,"entry count OK, CRC compared across device sets",writing the ZIP to disk,84.2,15.8
+nyx,19,6442468312,CPU,CPU,32,4.417,1458.5,6442560210,-0.001,a8eb0497,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,32,15.164,424.9,6442560210,-0.001,a8eb0497,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,4.429,1454.6,6442560210,-0.001,a8eb0497,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.9,16.1
+nyx,19,6442468312,CPU,CPU,64,4.665,1380.9,6442655133,-0.003,9848bfa0,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,64,16.046,401.5,6442655133,-0.003,9848bfa0,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,4.707,1368.8,6442655133,-0.003,9848bfa0,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.3,16.7
+nyx,19,6442468312,CPU,CPU,128,4.746,1357.4,6442548058,-0.001,4803e721,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,128,18.356,351.0,6442548058,-0.001,4803e721,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,4.901,1314.6,6442548058,-0.001,4803e721,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.3,17.7
+nyx,19,6442468312,CPU,CPU,256,8.695,740.9,6442524950,-0.001,39448c21,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,256,21.357,301.7,6442524950,-0.001,39448c21,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,5.326,1209.5,6442524950,-0.001,39448c21,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.3,16.7
+nyx,19,6442468312,CPU,CPU,512,4.939,1304.3,6442935041,-0.007,90e38dab,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,512,22.503,286.3,6442935041,-0.007,90e38dab,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,6.591,977.5,6442935041,-0.007,90e38dab,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.3,16.7
+nyx,19,6442468312,CPU,CPU,1024,4.833,1332.9,6442985879,-0.008,bb4d3bdf,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+nyx,19,6442468312,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,23.013,280.0,6442985879,-0.008,bb4d3bdf,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+nyx,19,6442468312,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,7.767,829.5,6442985879,-0.008,bb4d3bdf,"entry count OK, CRC compared across device sets",no single stage (well balanced),83.4,16.6
+nyx,19,6442468312,Windows Explorer ZIP,Windows Explorer,,278.121,23.2,5786745889,10.178,3925ac34,entry count OK,,,
+qmcpack,7,630746177,CPU,CPU,1,0.472,1335.8,633651041,-0.461,49b2cfef,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,1,1.73,364.6,633651041,-0.461,49b2cfef,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,0.655,963.6,633651041,-0.461,49b2cfef,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.1,14.9
+qmcpack,7,630746177,CPU,CPU,2,0.435,1450.7,632258431,-0.24,98ad77c9,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,2,1.713,368.3,632258431,-0.24,98ad77c9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,0.613,1029.2,632258431,-0.24,98ad77c9,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.2,14.8
+qmcpack,7,630746177,CPU,CPU,4,0.579,1088.5,631493480,-0.118,7da9650c,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,4,1.758,358.9,631493480,-0.118,7da9650c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,0.667,945.5,631493480,-0.118,7da9650c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),83.7,16.3
+qmcpack,7,630746177,CPU,CPU,8,0.477,1322.8,631114439,-0.058,d9143e98,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,8,1.824,345.7,631114439,-0.058,d9143e98,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,0.635,993.8,631114439,-0.058,d9143e98,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.0,16.0
+qmcpack,7,630746177,CPU,CPU,16,0.488,1293.5,630937428,-0.03,5d8256e7,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,16,1.974,319.6,630937428,-0.03,5d8256e7,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,0.671,940.2,630937428,-0.03,5d8256e7,"entry count OK, CRC compared across device sets",writing the ZIP to disk,84.0,16.0
+qmcpack,7,630746177,CPU,CPU,32,0.478,1319.3,630841183,-0.015,1d67aa2c,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,32,2.233,282.5,630841183,-0.015,1d67aa2c,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,0.74,852.8,630841183,-0.015,1d67aa2c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.0,16.0
+qmcpack,7,630746177,CPU,CPU,64,0.569,1108.7,630841183,-0.015,c6823e61,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,64,2.721,231.8,630841183,-0.015,c6823e61,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,0.823,766.5,630841183,-0.015,c6823e61,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.1,15.9
+qmcpack,7,630746177,CPU,CPU,128,0.589,1071.3,630817123,-0.011,1a5ceec9,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,128,2.866,220.0,630817123,-0.011,1a5ceec9,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,1.059,595.7,630817123,-0.011,1a5ceec9,"entry count OK, CRC compared across device sets",no single stage (well balanced),78.8,21.2
+qmcpack,7,630746177,CPU,CPU,256,0.609,1036.5,630805093,-0.009,6a8ba8ce,"fully inflated, CRCs and entry count OK",no single stage (well balanced),100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,256,3.092,204.0,630805093,-0.009,6a8ba8ce,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,1.446,436.2,630805093,-0.009,6a8ba8ce,"entry count OK, CRC compared across device sets",no single stage (well balanced),78.8,21.2
+qmcpack,7,630746177,CPU,CPU,512,0.757,833.0,630799078,-0.008,048bc326,"fully inflated, CRCs and entry count OK",no single stage (well balanced),100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,512,3.254,193.8,630799078,-0.008,048bc326,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,2.316,272.3,630799078,-0.008,048bc326,"entry count OK, CRC compared across device sets",no single stage (well balanced),57.7,42.3
+qmcpack,7,630746177,CPU,CPU,1024,0.965,653.7,630796068,-0.008,78875325,"fully inflated, CRCs and entry count OK",no single stage (well balanced),100.0,
+qmcpack,7,630746177,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,3.908,161.4,630796068,-0.008,78875325,"entry count OK, CRC compared across device sets",no single stage (well balanced),,100.0
+qmcpack,7,630746177,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,3.972,158.8,630796068,-0.008,78875325,"entry count OK, CRC compared across device sets",no single stage (well balanced),15.8,84.2
+qmcpack,7,630746177,Windows Explorer ZIP,Windows Explorer,,22.553,28.0,587851627,6.801,a6ebb113,entry count OK,,,
+s3d,11,55000041902,CPU,CPU,1,64.146,857.4,50866394162,7.516,04767ded,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,1,124.03,443.4,50866394162,7.516,04767ded,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,65.584,838.6,50866394162,7.516,04767ded,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),81.6,18.4
+s3d,11,55000041902,CPU,CPU,2,62.279,883.1,50851421276,7.543,0638830b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,2,121.891,451.2,50851421276,7.543,0638830b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,62.852,875.1,50851421276,7.543,0638830b,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),81.4,18.6
+s3d,11,55000041902,CPU,CPU,4,64.803,848.7,50830555030,7.581,7c67ec67,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,4,119.391,460.7,50830555030,7.581,7c67ec67,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,66.217,830.6,50830555030,7.581,7c67ec67,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),75.2,24.8
+s3d,11,55000041902,CPU,CPU,8,62.998,873.0,50792603991,7.65,14d77971,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,8,123.8,444.3,50792603991,7.65,14d77971,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,78.925,696.9,50792603991,7.65,14d77971,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),70.2,29.8
+s3d,11,55000041902,CPU,CPU,16,63.047,872.4,50781094750,7.671,8a63901a,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,16,118.764,463.1,50781094750,7.671,8a63901a,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,70.712,777.8,50781094750,7.671,8a63901a,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),72.8,27.2
+s3d,11,55000041902,CPU,CPU,32,62.804,875.7,50783533960,7.666,67ca4623,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,32,119.452,460.4,50783533960,7.666,67ca4623,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,68.978,797.4,50783533960,7.666,67ca4623,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),72.2,27.8
+s3d,11,55000041902,CPU,CPU,64,63.194,870.3,50788643765,7.657,c3844236,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,64,122.154,450.3,50788643765,7.657,c3844236,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,63.756,862.7,50788643765,7.657,c3844236,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),73.2,26.8
+s3d,11,55000041902,CPU,CPU,128,89.197,616.6,50791140927,7.653,c2316f7b,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,128,138.052,398.4,50791140927,7.653,c2316f7b,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,65.302,842.2,50791140927,7.653,c2316f7b,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),73.5,26.5
+s3d,11,55000041902,CPU,CPU,256,70.666,778.3,50793629717,7.648,365217f0,"entry count OK, CRC compared across device sets",writing the ZIP to disk,100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,256,150.746,364.9,50793629717,7.648,365217f0,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,68.33,804.9,50793629717,7.648,365217f0,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),72.7,27.3
+s3d,11,55000041902,CPU,CPU,512,84.734,649.1,50796135619,7.643,965a5a03,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,512,156.551,351.3,50796135619,7.643,965a5a03,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,70.679,778.2,50796135619,7.643,965a5a03,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),73.6,26.4
+s3d,11,55000041902,CPU,CPU,1024,64.581,851.6,50797976064,7.64,31125b14,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),100.0,
+s3d,11,55000041902,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,161.669,340.2,50797976064,7.64,31125b14,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+s3d,11,55000041902,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,72.376,759.9,50797976064,7.64,31125b14,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),72.7,27.3
+s3d,11,55000041902,Windows Explorer ZIP,Windows Explorer,,1905.467,28.9,46484400346,15.483,41a5e992,entry count OK,,,
+scale-letkf,28,13547540684,CPU,CPU,1,7.357,1841.4,11995125050,11.459,92a2690c,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,1,28.884,469.0,11995125050,11.459,92a2690c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,9.559,1417.3,11995125050,11.459,92a2690c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.9,15.1
+scale-letkf,28,13547540684,CPU,CPU,2,9.617,1408.7,11941752674,11.853,da8123cc,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,2,28.245,479.6,11941752674,11.853,da8123cc,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,9.941,1362.8,11941752674,11.853,da8123cc,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.3,15.7
+scale-letkf,28,13547540684,CPU,CPU,4,9.978,1357.7,11908878993,12.096,d40dc019,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,4,27.831,486.8,11908878993,12.096,d40dc019,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,10.231,1324.1,11908878993,12.096,d40dc019,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.1,17.9
+scale-letkf,28,13547540684,CPU,CPU,8,10.181,1330.6,11876204121,12.337,48bbe414,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,8,31.488,430.3,11876204121,12.337,48bbe414,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,25.755,526.0,11876204121,12.337,48bbe414,"entry count OK, CRC compared across device sets",writing the ZIP to disk,70.0,30.0
+scale-letkf,28,13547540684,CPU,CPU,16,24.894,544.2,11859494590,12.46,4933cdd7,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,16,27.358,495.2,11859494590,12.46,4933cdd7,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,14.681,922.8,11859494590,12.46,4933cdd7,"entry count OK, CRC compared across device sets",writing the ZIP to disk,77.5,22.5
+scale-letkf,28,13547540684,CPU,CPU,32,9.05,1497.0,11852474250,12.512,d0b614ed,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,32,27.648,490.0,11852474250,12.512,d0b614ed,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,10.251,1321.6,11852474250,12.512,d0b614ed,"entry count OK, CRC compared across device sets",writing the ZIP to disk,80.7,19.3
+scale-letkf,28,13547540684,CPU,CPU,64,9.155,1479.8,11850267241,12.528,8ff424e5,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,64,28.827,470.0,11850267241,12.528,8ff424e5,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,10.149,1334.9,11850267241,12.528,8ff424e5,"entry count OK, CRC compared across device sets",writing the ZIP to disk,80.4,19.6
+scale-letkf,28,13547540684,CPU,CPU,128,9.325,1452.9,11849750052,12.532,e3d94648,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,128,32.5,416.8,11849750052,12.532,e3d94648,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,10.661,1270.7,11849750052,12.532,e3d94648,"entry count OK, CRC compared across device sets",writing the ZIP to disk,80.2,19.8
+scale-letkf,28,13547540684,CPU,CPU,256,10.162,1333.2,11850910244,12.524,62a10562,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,256,35.984,376.5,11850910244,12.524,62a10562,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,11.171,1212.7,11850910244,12.524,62a10562,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.2,17.8
+scale-letkf,28,13547540684,CPU,CPU,512,10.202,1327.9,11853866197,12.502,c18fdfca,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,512,37.523,361.0,11853866197,12.502,c18fdfca,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,11.498,1178.3,11853866197,12.502,c18fdfca,"entry count OK, CRC compared across device sets",writing the ZIP to disk,80.2,19.8
+scale-letkf,28,13547540684,CPU,CPU,1024,13.471,1005.7,11858150307,12.47,44c967a3,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+scale-letkf,28,13547540684,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,39.926,339.3,11858150307,12.47,44c967a3,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+scale-letkf,28,13547540684,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,17.922,755.9,11858150307,12.47,44c967a3,"entry count OK, CRC compared across device sets",reading the source files from disk (the devices were waiting for data),72.3,27.7
+scale-letkf,28,13547540684,Windows Explorer ZIP,Windows Explorer,,536.084,25.3,10056558710,25.768,f112dda1,entry count OK,,,
+xgc,58,3067218515,CPU,CPU,1,1.682,1823.9,2611860803,14.846,a8300121,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,1,6.351,483.0,2611860803,14.846,a8300121,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1,2.004,1530.7,2611860803,14.846,a8300121,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.2,14.8
+xgc,58,3067218515,CPU,CPU,2,1.688,1817.3,2603245831,15.127,30dcb42c,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,2,6.319,485.4,2603245831,15.127,30dcb42c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,2,1.948,1574.2,2603245831,15.127,30dcb42c,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),85.1,14.9
+xgc,58,3067218515,CPU,CPU,4,1.824,1681.4,2599623202,15.245,60d045c0,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,4,6.41,478.5,2599623202,15.245,60d045c0,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,4,2.024,1515.3,2599623202,15.245,60d045c0,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.1,15.9
+xgc,58,3067218515,CPU,CPU,8,1.957,1567.6,2599086483,15.262,5f3aa553,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,8,6.535,469.4,2599086483,15.262,5f3aa553,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,8,2.008,1527.2,2599086483,15.262,5f3aa553,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),83.7,16.3
+xgc,58,3067218515,CPU,CPU,16,1.793,1710.4,2601409042,15.187,9cac4969,"fully inflated, CRCs and entry count OK",compression (the devices are the bottleneck),100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,16,6.738,455.2,2601409042,15.187,9cac4969,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,16,2.011,1525.4,2601409042,15.187,9cac4969,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),84.7,15.3
+xgc,58,3067218515,CPU,CPU,32,1.855,1653.5,2607867994,14.976,e78d8a92,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,32,7.02,437.0,2607867994,14.976,e78d8a92,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,32,2.066,1484.3,2607867994,14.976,e78d8a92,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.6,16.4
+xgc,58,3067218515,CPU,CPU,64,2.115,1450.2,2622305741,14.505,eeae64d1,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,64,7.673,399.8,2622305741,14.505,eeae64d1,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,64,2.162,1418.8,2622305741,14.505,eeae64d1,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.6,16.4
+xgc,58,3067218515,CPU,CPU,128,2.327,1318.0,2651953494,13.539,2026ddcd,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,128,8.718,351.8,2651953494,13.539,2026ddcd,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,128,2.334,1314.2,2651953494,13.539,2026ddcd,"entry count OK, CRC compared across device sets",writing the ZIP to disk,83.0,17.0
+xgc,58,3067218515,CPU,CPU,256,2.069,1482.6,2659323631,13.299,e3a21808,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,256,9.75,314.6,2659323631,13.299,e3a21808,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,256,2.816,1089.3,2659323631,13.299,e3a21808,"entry count OK, CRC compared across device sets",writing the ZIP to disk,82.5,17.5
+xgc,58,3067218515,CPU,CPU,512,2.521,1216.7,2659379621,13.297,288559e4,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,512,10.132,302.7,2659379621,13.297,288559e4,"entry count OK, CRC compared across device sets",compression (the devices are the bottleneck),,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,512,4.089,750.1,2659379621,13.297,288559e4,"entry count OK, CRC compared across device sets",no single stage (well balanced),82.6,17.4
+xgc,58,3067218515,CPU,CPU,1024,9.117,336.4,2659667933,13.287,ddd98902,"fully inflated, CRCs and entry count OK",writing the ZIP to disk,100.0,
+xgc,58,3067218515,GPU,NVIDIA GeForce RTX 2070 SUPER,1024,11.096,276.4,2659667933,13.287,ddd98902,"entry count OK, CRC compared across device sets",writing the ZIP to disk,,100.0
+xgc,58,3067218515,CPU+GPU,CPU+NVIDIA GeForce RTX 2070 SUPER,1024,5.252,584.0,2659667933,13.287,ddd98902,"entry count OK, CRC compared across device sets",no single stage (well balanced),82.7,17.3
+xgc,58,3067218515,Windows Explorer ZIP,Windows Explorer,,95.931,32.0,2480528928,19.128,0c9ce0cd,entry count OK,,,

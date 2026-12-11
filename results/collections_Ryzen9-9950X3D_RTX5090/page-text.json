@@ -1,0 +1,10 @@
+{
+  "machine": "AMD Ryzen 9 9950X3D (16 cores, 32 threads), NVIDIA GeForce RTX 5090, 62 GB RAM, Windows 11 Pro",
+  "how_tested": "Four real collections from D:\\EXPERIMENT, each compressed as one whole folder: Collection 1 (5.2 GB, 25,273 files: Visual Studio Build Tools and Windows SDK), Collection 2 (15.3 GB, 19,293 files: apps and two small games), Collection 3 (59.5 GB, 114 files: one game) and Collection 4 (103.2 GB, 8,049 files: four games). Every chunk size from 1 KiB to 1 MiB (OCLZIP_CHUNK_KB) was run on three device sets: CPU (AMD Ryzen 9 9950X3D), GPU (NVIDIA GeForce RTX 5090) and CPU + GPU. The integrated Radeon GPU (gfx1036) was left out on purpose, so ALL was not run. ZIP only: no .ocpk runs. One compression at a time with nothing else heavy running. The data was read from D: (Crucial T700 4 TB NVMe) and the archives were written to C: (Crucial T705 1 TB NVMe), then deleted after each run. Collections up to 16 GiB were read once before their first run, so no device paid alone for a cold read. Windows Defender stayed on. Each archive's CRC-32 was compared across device sets at the same chunk size, and the CPU ZIPs of Collections 1 and 2 were fully decompressed and checked. After all oclzip runs, each collection was zipped once with Windows' own Explorer \"Send to &gt; Compressed (zipped) folder\" (timed inside PowerShell). Explorer refuses file names with \"..\" or characters outside plain ASCII, so 57 such files (44 in Collection 1, 13 in Collection 2) were renamed first. Only their names changed, not their contents.",
+  "reps": "one run per cell",
+  "devnames": {
+    "CPU": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "GPU": "NVIDIA GeForce RTX 5090",
+    "CPU_GPU": "AMD Ryzen 9 9950X3D + NVIDIA GeForce RTX 5090"
+  }
+}

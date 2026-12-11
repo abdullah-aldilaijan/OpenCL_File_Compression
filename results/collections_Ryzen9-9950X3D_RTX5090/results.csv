@@ -1,0 +1,137 @@
+﻿collection,files,source_bytes,device_set,device_arg,chunk_kib,seconds,mb_per_s,archive_bytes,space_saved_pct,archive_crc32,identical_to_cpu_zip,fully_inflated_ok,entry_count_ok,limited_by,share_cpu_pct,share_gpu_pct,share_igpu_pct,warnings,exit_code,error,finished_at
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,1,3.191,1750.3,3040571938,45.565,d4a8dcd2,True,True,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 21:53:05
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,1,4.751,1175.8,3040571938,45.565,d4a8dcd2,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 21:53:14
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,1,2.813,1986.0,3040571938,45.565,d4a8dcd2,True,,,compression (the devices are the bottleneck),85.0,15.0,0.0,,0,,2026-12-03 21:54:12
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,2,2.116,2640.2,2805681951,49.771,73b8e2c7,True,True,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 21:54:34
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,2,4.277,1306.1,2805681951,49.771,73b8e2c7,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 21:54:43
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,2,2.21,2527.9,2805681951,49.771,73b8e2c7,True,,,compression (the devices are the bottleneck),85.4,14.6,0.0,,0,,2026-12-03 21:55:30
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,4,1.581,3533.8,2636009830,52.808,1958dc0c,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 21:55:49
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,4,4.042,1381.8,2636009830,52.808,1958dc0c,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 21:55:57
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,4,2.119,2635.8,2636009830,52.808,1958dc0c,True,,,compression (the devices are the bottleneck),85.3,14.7,0.0,,0,,2026-12-03 21:56:40
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,8,1.465,3812.6,2520268902,54.88,12a7aa9f,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 21:56:57
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,8,3.784,1476.0,2520268902,54.88,12a7aa9f,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 21:57:05
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,8,2.018,2768.2,2520268902,54.88,12a7aa9f,True,,,the reader thread (copying data into batches); the devices were waiting for data,85.2,14.8,0.0,,0,,2026-12-03 21:57:55
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,16,1.418,3938.1,2441022566,56.299,88daea62,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 21:58:12
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,16,3.704,1508.2,2441022566,56.299,88daea62,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 21:58:19
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,16,1.95,2865.0,2441022566,56.299,88daea62,True,,,the reader thread (copying data into batches); the devices were waiting for data,85.1,14.9,0.0,,0,,2026-12-03 21:58:58
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,32,1.404,3977.7,2384106089,57.318,2528415f,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 21:59:14
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,32,3.712,1504.9,2384106089,57.318,2528415f,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 21:59:22
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,32,1.963,2846.0,2384106089,57.318,2528415f,True,,,the reader thread (copying data into batches); the devices were waiting for data,85.3,14.7,0.0,,0,,2026-12-03 21:59:59
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,64,1.428,3911.8,2353376918,57.868,a598ec86,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 22:00:15
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,64,3.792,1472.9,2353376918,57.868,a598ec86,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:00:23
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,64,2.04,2738.7,2353376918,57.868,a598ec86,True,,,the reader thread (copying data into batches); the devices were waiting for data,85.3,14.7,0.0,,0,,2026-12-03 22:01:01
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,128,1.424,3923.0,2339545906,58.116,ba377af3,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 22:01:17
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,128,4.166,1340.7,2339545906,58.116,ba377af3,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:01:25
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,128,2.614,2136.9,2339545906,58.116,ba377af3,True,,,compression (the devices are the bottleneck),85.4,14.6,0.0,,0,,2026-12-03 22:02:04
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,256,1.445,3865.4,2332678173,58.239,e310c86f,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 22:02:23
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,256,5.148,1085.1,2332678173,58.239,e310c86f,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:02:32
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,256,3.43,1628.4,2332678173,58.239,e310c86f,True,,,compression (the devices are the bottleneck),84.6,15.4,0.0,,0,,2026-12-03 22:03:16
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,512,1.507,3705.7,2329220044,58.301,4be6cd6b,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 22:03:37
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,512,9.3,600.6,2329220044,58.301,4be6cd6b,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:03:50
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,512,3.92,1425.0,2329220044,58.301,4be6cd6b,True,,,compression (the devices are the bottleneck),84.7,15.3,0.0,,0,,2026-12-03 22:04:42
+Collection 1 - 5.2 GB,25273,5585742321,CPU,CPU,1024,1.574,3549.6,2327883606,58.325,f93a8dd9,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 22:05:08
+Collection 1 - 5.2 GB,25273,5585742321,GPU,NVIDIA,1024,17.991,310.5,2327883606,58.325,f93a8dd9,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:05:30
+Collection 1 - 5.2 GB,25273,5585742321,CPU_GPU,CPU+NVIDIA,1024,6.767,825.4,2327883606,58.325,f93a8dd9,True,,,compression (the devices are the bottleneck),84.1,15.9,0.0,,0,,2026-12-03 22:06:37
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,1,8.103,2022.6,9412907915,42.569,1e08948b,True,True,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:09:02
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,1,16.333,1003.5,9412907915,42.569,1e08948b,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:09:33
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,1,14.347,1142.4,9412907915,42.569,1e08948b,True,,,writing the ZIP to disk,83.8,16.2,0.0,,0,,2026-12-03 22:12:29
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,2,13.929,1176.7,9032253327,44.891,8f16d654,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:13:38
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,2,14.67,1117.2,9032253327,44.891,8f16d654,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:14:05
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,2,15.4,1064.3,9032253327,44.891,8f16d654,True,,,writing the ZIP to disk,83.4,16.6,0.0,,0,,2026-12-03 22:16:39
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,4,10.051,1630.6,8761300808,46.545,df8b9d4c,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:17:39
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,4,13.94,1175.8,8761300808,46.545,df8b9d4c,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:18:05
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,4,14.797,1107.6,8761300808,46.545,df8b9d4c,True,,,writing the ZIP to disk,82.1,17.9,0.0,,0,,2026-12-03 22:20:28
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,8,10.56,1552.0,8572045439,47.699,bb362fbb,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:21:30
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,8,23.262,704.6,8572045439,47.699,bb362fbb,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:22:06
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,8,9.506,1724.1,8572045439,47.699,bb362fbb,True,,,writing the ZIP to disk,73.5,26.5,0.0,,0,,2026-12-03 22:24:18
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,16,6.572,2494.1,8434190065,48.54,f9a7797c,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:25:09
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,16,12.697,1290.9,8434190065,48.54,f9a7797c,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:25:34
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,16,7.242,2263.1,8434190065,48.54,f9a7797c,True,,,writing the ZIP to disk,81.7,18.3,0.0,,0,,2026-12-03 22:27:39
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,32,6.517,2514.8,8341754607,49.104,848ca86b,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:28:29
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,32,14.461,1133.4,8341754607,49.104,848ca86b,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:28:57
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,32,6.458,2538.0,8341754607,49.104,848ca86b,True,,,writing the ZIP to disk,80.9,19.1,0.0,,0,,2026-12-03 22:30:59
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,64,8.601,1905.5,8295423998,49.387,a69c2a33,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:31:51
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,64,12.383,1323.6,8295423998,49.387,a69c2a33,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:32:16
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,64,12.379,1324.1,8295423998,49.387,a69c2a33,True,,,writing the ZIP to disk,72.5,27.5,0.0,,0,,2026-12-03 22:34:23
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,128,6.161,2660.3,8274582911,49.514,f14a8ff7,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:35:14
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,128,11.041,1484.4,8274582911,49.514,f14a8ff7,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:35:38
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,128,6.991,2344.4,8274582911,49.514,f14a8ff7,True,,,writing the ZIP to disk,83.2,16.8,0.0,,0,,2026-12-03 22:37:39
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,256,20.191,811.8,8265101327,49.572,87368274,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:38:47
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,256,11.58,1415.4,8265101327,49.572,87368274,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:39:12
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,256,8.812,1859.9,8265101327,49.572,87368274,True,,,writing the ZIP to disk,81.1,18.9,0.0,,0,,2026-12-03 22:41:18
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,512,7.835,2092.0,8261919597,49.591,8ba99a2b,True,True,,writing the ZIP to disk,,,,,0,,2026-12-03 22:42:21
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,512,16.858,972.2,8261919597,49.591,8ba99a2b,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:42:51
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,512,7.525,2177.9,8261919597,49.591,8ba99a2b,True,,,compression (the devices are the bottleneck),85.1,14.9,0.0,,0,,2026-12-03 22:45:05
+Collection 2 - 15.3 GB,19293,16389916830,CPU,CPU,1024,3.906,4196.3,8261961667,49.591,a09cf132,True,True,,the reader thread (copying data into batches); the devices were waiting for data,,,,,0,,2026-12-03 22:45:12
+Collection 2 - 15.3 GB,19293,16389916830,GPU,NVIDIA,1024,28.133,582.6,8261961667,49.591,a09cf132,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:45:52
+Collection 2 - 15.3 GB,19293,16389916830,CPU_GPU,CPU+NVIDIA,1024,14.848,1103.9,8261961667,49.591,a09cf132,True,,,writing the ZIP to disk,84.5,15.5,0.0,,0,,2026-12-03 22:46:10
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,1,47.75,1338.6,42687585038,33.216,242b29f9,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:47:02
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,1,90.916,703.1,42687585038,33.216,242b29f9,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:48:53
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,1,45.033,1419.4,42687585038,33.216,242b29f9,True,,,writing the ZIP to disk,83.6,16.4,0.0,,0,,2026-12-03 22:49:58
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,2,42.549,1502.2,41831500316,34.555,2e2f38cd,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:51:01
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,2,76.289,837.8,41831500316,34.555,2e2f38cd,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 22:52:37
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,2,54.634,1169.9,41831500316,34.555,2e2f38cd,True,,,writing the ZIP to disk,82.3,17.7,0.0,,0,,2026-12-03 22:53:50
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,4,41.531,1539.1,41263820095,35.443,6e10ecf5,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:54:52
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,4,88.473,722.5,41263820095,35.443,6e10ecf5,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:56:40
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,4,58.07,1100.7,41263820095,35.443,6e10ecf5,True,,,writing the ZIP to disk,82.6,17.4,0.0,,0,,2026-12-03 22:57:57
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,8,85.425,748.2,40903528354,36.007,b2a26fde,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 22:59:41
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,8,61.321,1042.4,40903528354,36.007,b2a26fde,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 23:01:02
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,8,38.38,1665.4,40903528354,36.007,b2a26fde,True,,,writing the ZIP to disk,74.1,25.9,0.0,,0,,2026-12-03 23:01:59
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,16,49.234,1298.3,40649367341,36.405,4f48e01c,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:03:08
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,16,55.645,1148.7,40649367341,36.405,4f48e01c,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 23:04:23
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,16,50.872,1256.5,40649367341,36.405,4f48e01c,True,,,writing the ZIP to disk,78.5,21.5,0.0,,0,,2026-12-03 23:05:33
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,32,51.239,1247.5,40457164678,36.705,ecea3c9d,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:06:42
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,32,68.414,934.3,40457164678,36.705,ecea3c9d,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:08:10
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,32,56.895,1123.5,40457164678,36.705,ecea3c9d,True,,,writing the ZIP to disk,69.6,30.4,0.0,,0,,2026-12-03 23:09:26
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,64,34.536,1850.8,40373196152,36.837,5c31e613,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:10:19
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,64,73.657,867.8,40373196152,36.837,5c31e613,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:11:52
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,64,53.457,1195.7,40373196152,36.837,5c31e613,True,,,writing the ZIP to disk,75.1,24.9,0.0,,0,,2026-12-03 23:13:03
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,128,31.003,2061.7,40345055054,36.881,babbcb69,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:13:53
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,128,49.745,1284.9,40345055054,36.881,babbcb69,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 23:15:02
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,128,67.635,945.1,40345055054,36.881,babbcb69,True,,,writing the ZIP to disk,73.9,26.1,0.0,,0,,2026-12-03 23:16:27
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,256,39.282,1627.2,40345686445,36.88,308c1ad2,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:17:25
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,256,48.658,1313.6,40345686445,36.88,308c1ad2,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:18:33
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,256,51.865,1232.4,40345686445,36.88,308c1ad2,True,,,writing the ZIP to disk,76.6,23.4,0.0,,0,,2026-12-03 23:19:42
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,512,48.207,1325.9,40361507553,36.855,e117b373,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:20:49
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,512,64.415,992.3,40361507553,36.855,e117b373,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:22:12
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,512,69.727,916.7,40361507553,36.855,e117b373,True,,,writing the ZIP to disk,71.0,29.0,0.0,,0,,2026-12-03 23:23:40
+Collection 3 - 59.5 GB,114,63918855021,CPU,CPU,1024,45.49,1405.1,40392674762,36.806,c591646f,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:24:43
+Collection 3 - 59.5 GB,114,63918855021,GPU,NVIDIA,1024,82.59,773.9,40392674762,36.806,c591646f,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:26:24
+Collection 3 - 59.5 GB,114,63918855021,CPU_GPU,CPU+NVIDIA,1024,51.043,1252.3,40392674762,36.806,c591646f,True,,,writing the ZIP to disk,81.5,18.5,0.0,,0,,2026-12-03 23:27:33
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,1,93.096,1190.6,92011959024,16.987,14dc9d59,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 23:29:25
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,1,162.176,683.5,92011959024,16.987,14dc9d59,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 23:32:48
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,1,110.447,1003.6,92011959024,16.987,14dc9d59,True,,,writing the ZIP to disk,82.1,17.9,0.0,,0,,2026-12-03 23:35:18
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,2,101.443,1092.6,91325738730,17.606,0d0dc70e,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:37:41
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,2,200.168,553.7,91325738730,17.606,0d0dc70e,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 23:41:41
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,2,104.383,1061.9,91325738730,17.606,0d0dc70e,True,,,writing the ZIP to disk,80.9,19.1,0.0,,0,,2026-12-03 23:44:06
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,4,106.098,1044.7,90872338394,18.015,00c09ab7,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:46:33
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,4,166.496,665.7,90872338394,18.015,00c09ab7,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-03 23:49:59
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,4,128.264,864.2,90872338394,18.015,00c09ab7,True,,,writing the ZIP to disk,78.6,21.4,0.0,,0,,2026-12-03 23:52:47
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,8,161.708,685.4,90552429519,18.304,896afb52,True,,,writing the ZIP to disk,,,,,0,,2026-12-03 23:56:09
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,8,221.895,499.5,90552429519,18.304,896afb52,True,,,compression (the devices are the bottleneck),,,,,0,,2026-12-04 00:00:30
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,8,99.607,1112.8,90552429519,18.304,896afb52,True,,,writing the ZIP to disk,63.5,36.5,0.0,,0,,2026-12-04 00:02:50
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,16,91.684,1208.9,90324555091,18.509,475c5390,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:05:02
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,16,161.8,685.0,90324555091,18.509,475c5390,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:08:24
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,16,76.462,1449.6,90324555091,18.509,475c5390,True,,,writing the ZIP to disk,70.1,29.9,0.0,,0,,2026-12-04 00:10:21
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,32,94.671,1170.8,90179686575,18.64,81b62d3e,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:12:36
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,32,153.81,720.6,90179686575,18.64,81b62d3e,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:15:49
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,32,72.354,1531.9,90179686575,18.64,81b62d3e,True,,,writing the ZIP to disk,71.8,28.2,0.0,,0,,2026-12-04 00:17:42
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,64,111.416,994.8,90121945313,18.692,db903fe2,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:20:13
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,64,154.788,716.1,90121945313,18.692,db903fe2,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:23:27
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,64,114.528,967.8,90121945313,18.692,db903fe2,True,,,writing the ZIP to disk,70.0,30.0,0.0,,0,,2026-12-04 00:26:00
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,128,105.399,1051.6,90117761878,18.696,abe96eb5,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:28:26
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,128,143.662,771.5,90117761878,18.696,abe96eb5,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:31:29
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,128,128.417,863.1,90117761878,18.696,abe96eb5,True,,,writing the ZIP to disk,68.9,31.1,0.0,,0,,2026-12-04 00:34:17
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,256,125.611,882.4,90165561797,18.653,91c3bcae,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:37:02
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,256,126.185,878.4,90165561797,18.653,91c3bcae,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:39:49
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,256,109.547,1011.8,90165561797,18.653,91c3bcae,True,,,writing the ZIP to disk,70.7,29.3,0.0,,0,,2026-12-04 00:42:18
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,512,84.418,1313.0,90289242905,18.541,70963b89,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:44:22
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,512,115.057,963.3,90289242905,18.541,70963b89,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:46:58
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,512,107.567,1030.4,90289242905,18.541,70963b89,True,,,writing the ZIP to disk,72.6,27.4,0.0,,0,,2026-12-04 00:49:26
+Collection 4 - 103.2 GB,8049,110840151202,CPU,CPU,1024,91.39,1212.8,90532639336,18.321,860299a0,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:51:37
+Collection 4 - 103.2 GB,8049,110840151202,GPU,NVIDIA,1024,121.255,914.1,90532639336,18.321,860299a0,True,,,writing the ZIP to disk,,,,,0,,2026-12-04 00:54:18
+Collection 4 - 103.2 GB,8049,110840151202,CPU_GPU,CPU+NVIDIA,1024,76.807,1443.1,90532639336,18.321,860299a0,True,,,writing the ZIP to disk,75.7,24.3,0.0,,0,,2026-12-04 00:56:15
+Collection 1 - 5.2 GB,25273,5585742321,Windows Explorer ZIP,Send to > Compressed (zipped) folder,,241.94,23.1,1737351765,68.897,,,,True,,,,,,0,,2026-12-04 07:09:34
+Collection 2 - 15.3 GB,19293,16389916830,Windows Explorer ZIP,Send to > Compressed (zipped) folder,,264.871,61.9,6794296701,58.546,,,,True,,,,,,0,,2026-12-04 07:14:04
+Collection 3 - 59.5 GB,114,63918855021,Windows Explorer ZIP,Send to > Compressed (zipped) folder,,1137.868,56.2,35781581192,44.02,,,,True,,,,,,0,,2026-12-04 07:33:04
+Collection 4 - 103.2 GB,8049,110840151202,Windows Explorer ZIP,Send to > Compressed (zipped) folder,,2112.821,52.5,85449862810,22.907,,,,True,,,,,,0,,2026-12-04 08:08:26
